@@ -1,0 +1,143 @@
+/* looks.css: eight finished colour and type worlds. Take one block, delete the others.
+ *
+ * references/direction.md helps to choose, references/looks/ has a recipe for each.
+ * Two numbers make a look yours:
+ *   --h   hue of the accent, found in the subject (0 to 360, the OKLCH circle)
+ *   --n   hue of the greys, usually the accent's opposite or neighbour
+ * Lightness and strength are chosen so that every text pair passes at every hue;
+ * tests/looks.test.mjs checks it. If you change a lightness, run color.mjs check again.
+ *
+ * --ground page            --ink    text                   --accent     the one signal
+ * --tile   things on it    --soft   second text, 4.5:1     --on-accent  text on it
+ * --raised floating        --quiet  large text only, 3:1   --accent-ink the signal as text
+ * --well   sunken          --faint  marks, never text      --invert     the strongest surface
+ * --line   separation      --edge   outlines of controls   --on-invert  text on it
+ */
+
+/* 1  Instrument. A quiet grey bench, near-white tiles, black working parts, one hot signal.
+ *    Dashboards, planning, operations, settings: tools that are open all day. */
+[data-look="instrument"] {
+  color-scheme: light;
+  --h: 36; --n: 130;
+  --ground: oklch(0.912 0.004 var(--n)); --tile: oklch(0.96 0.003 var(--n)); --raised: oklch(0.99 0.002 var(--n)); --well: oklch(0.93 0.004 var(--n));
+  --line: oklch(0.885 0.005 var(--n)); --edge: oklch(0.6 0.008 var(--n)); --faint: oklch(0.77 0.007 var(--n));
+  --ink: oklch(0.2 0.006 var(--n)); --soft: oklch(0.475 0.009 var(--n)); --quiet: oklch(0.565 0.009 var(--n));
+  --invert: oklch(0.2 0.006 var(--n)); --on-invert: oklch(0.985 0.002 var(--n));
+  --accent: oklch(0.7 0.2 var(--h)); --on-accent: oklch(0.2 0.045 var(--h)); --accent-ink: oklch(0.48 0.16 var(--h));
+  --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 300; --w-figure: 300; --w-text: 400; --w-strong: 500; --track: -0.04em; --lead: 1.02;
+  --size-display: clamp(2.5rem, 1rem + 4.2vw, 4.75rem);
+  --r-tile: 28px; --r-part: 12px; --r-control: 99px; --seam: 6px; --pad: 24px;
+}
+
+/* 2  Scope. Near black, hairlines, one lit colour, numbers in tabular figures. The map, the
+ *    curve or the machine fills the frame. Monitoring, markets, energy, night work, media tools. */
+[data-look="scope"] {
+  color-scheme: dark;
+  --h: 128; --n: 250;
+  --ground: oklch(0.155 0.006 var(--n)); --tile: oklch(0.195 0.007 var(--n)); --raised: oklch(0.25 0.008 var(--n)); --well: oklch(0.13 0.005 var(--n));
+  --line: oklch(0.285 0.008 var(--n)); --edge: oklch(0.56 0.01 var(--n)); --faint: oklch(0.4 0.01 var(--n));
+  --ink: oklch(0.955 0.004 var(--n)); --soft: oklch(0.72 0.012 var(--n)); --quiet: oklch(0.6 0.012 var(--n));
+  --invert: oklch(0.965 0.004 var(--n)); --on-invert: oklch(0.17 0.006 var(--n));
+  --accent: oklch(0.87 0.19 var(--h)); --on-accent: oklch(0.2 0.045 var(--h)); --accent-ink: oklch(0.87 0.17 var(--h));
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 300; --w-figure: 300; --w-text: 400; --w-strong: 500; --track: -0.035em; --lead: 1.04;
+  --size-display: clamp(2.5rem, 1.1rem + 3.6vw, 4.25rem);
+  --r-tile: 14px; --r-part: 8px; --r-control: 8px; --seam: 4px; --pad: 20px;
+}
+
+/* 3  Window. One photograph is the room; the interface is glass and white cards in it.
+ *    Travel, hospitality, property, food, cars, events. Needs a real, strong photograph. */
+[data-look="window"] {
+  color-scheme: light;
+  --h: 62; --n: 75;
+  --ground: oklch(0.945 0.006 var(--n)); --tile: oklch(0.985 0.003 var(--n)); --raised: oklch(1 0 0); --well: oklch(0.92 0.007 var(--n));
+  --line: oklch(0.89 0.008 var(--n)); --edge: oklch(0.6 0.012 var(--n)); --faint: oklch(0.78 0.01 var(--n));
+  --ink: oklch(0.22 0.01 var(--n)); --soft: oklch(0.48 0.014 var(--n)); --quiet: oklch(0.57 0.014 var(--n));
+  --invert: oklch(0.22 0.012 var(--n)); --on-invert: oklch(0.985 0.004 var(--n));
+  --accent: oklch(0.78 0.14 var(--h)); --on-accent: oklch(0.21 0.04 var(--h)); --accent-ink: oklch(0.48 0.11 var(--h));
+  --display: "Manrope", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 400; --w-figure: 300; --w-text: 400; --w-strong: 600; --track: -0.04em; --lead: 1.04;
+  --size-display: clamp(3rem, 1rem + 6vw, 6.5rem);
+  --r-tile: 32px; --r-part: 20px; --r-control: 99px; --seam: 8px; --pad: 24px;
+}
+
+/* 4  One hue. A single hue from almost black to almost white; everything is the brand.
+ *    Money, culture, member apps, anything whose colour people should remember. */
+[data-look="hue"] {
+  color-scheme: light;
+  --h: 158; --n: var(--h);
+  --ground: oklch(0.945 0.022 var(--h)); --tile: oklch(0.98 0.01 var(--h)); --raised: oklch(0.995 0.004 var(--h)); --well: oklch(0.905 0.035 var(--h));
+  --line: oklch(0.87 0.035 var(--h)); --edge: oklch(0.58 0.06 var(--h)); --faint: oklch(0.77 0.06 var(--h));
+  --ink: oklch(0.255 0.055 var(--h)); --soft: oklch(0.455 0.06 var(--h)); --quiet: oklch(0.55 0.07 var(--h));
+  --invert: oklch(0.29 0.07 var(--h)); --on-invert: oklch(0.965 0.025 var(--h));
+  --accent: oklch(0.83 0.15 var(--h)); --on-accent: oklch(0.23 0.055 var(--h)); --accent-ink: oklch(0.455 0.1 var(--h));
+  --display: "Onest", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 400; --w-figure: 300; --w-text: 400; --w-strong: 500; --track: -0.045em; --lead: 1;
+  --size-display: clamp(3rem, 1rem + 5.4vw, 6rem);
+  --r-tile: 36px; --r-part: 18px; --r-control: 99px; --seam: 8px; --pad: 28px;
+}
+
+/* 5  Paper and object. Bright paper, hairline cells, the thing itself cut out, large, with a
+ *    real shadow. Shops, crafts, food, beauty, print, small makers. Needs product pictures. */
+[data-look="paper"] {
+  color-scheme: light;
+  --h: 262; --n: 95;
+  --ground: oklch(0.975 0.004 var(--n)); --tile: oklch(0.955 0.006 var(--n)); --raised: oklch(1 0 0); --well: oklch(0.935 0.007 var(--n));
+  --line: oklch(0.875 0.007 var(--n)); --edge: oklch(0.6 0.01 var(--n)); --faint: oklch(0.8 0.008 var(--n));
+  --ink: oklch(0.185 0.006 var(--n)); --soft: oklch(0.485 0.01 var(--n)); --quiet: oklch(0.58 0.01 var(--n));
+  --invert: oklch(0.185 0.006 var(--n)); --on-invert: oklch(0.985 0.003 var(--n));
+  --accent: oklch(0.51 0.21 var(--h)); --on-accent: oklch(0.99 0.004 var(--h)); --accent-ink: oklch(0.48 0.19 var(--h));
+  --display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 400; --w-figure: 400; --w-text: 400; --w-strong: 500; --track: -0.035em; --lead: 1.02;
+  --size-display: clamp(3rem, 0.8rem + 6.2vw, 6.5rem);
+  --r-tile: 0px; --r-part: 0px; --r-control: 0px; --seam: 0px; --pad: 20px;
+}
+
+/* 6  Soft light. A pale room with one grainy field of light that changes with the content.
+ *    Assistants, wellbeing, sleep, learning, music: things that listen or calm. */
+[data-look="light"] {
+  color-scheme: light;
+  --h: 28; --n: 285;
+  --ground: oklch(0.965 0.005 var(--n)); --tile: oklch(0.99 0.003 var(--n)); --raised: oklch(1 0 0); --well: oklch(0.94 0.007 var(--n));
+  --line: oklch(0.905 0.008 var(--n)); --edge: oklch(0.61 0.015 var(--n)); --faint: oklch(0.8 0.012 var(--n));
+  --ink: oklch(0.235 0.018 var(--n)); --soft: oklch(0.49 0.02 var(--n)); --quiet: oklch(0.58 0.02 var(--n));
+  --invert: oklch(0.235 0.018 var(--n)); --on-invert: oklch(0.985 0.004 var(--n));
+  --accent: oklch(0.76 0.155 var(--h)); --on-accent: oklch(0.22 0.045 var(--h)); --accent-ink: oklch(0.49 0.14 var(--h));
+  --display: "Figtree", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 400; --w-figure: 300; --w-text: 400; --w-strong: 500; --track: -0.035em; --lead: 1.06;
+  --size-display: clamp(2.75rem, 1.1rem + 4.6vw, 5.25rem);
+  --r-tile: 36px; --r-part: 22px; --r-control: 99px; --seam: 10px; --pad: 28px;
+}
+
+/* 7  Big voice. Type is the picture: one grotesque at poster size, one flat colour, a strict
+ *    grid, photographs in hard rectangles. Studios, media, exhibitions, campaigns, festivals. */
+[data-look="voice"] {
+  color-scheme: light;
+  --h: 27; --n: 0;
+  --ground: oklch(0.985 0 var(--n)); --tile: oklch(0.955 0 var(--n)); --raised: oklch(1 0 0); --well: oklch(0.925 0 var(--n));
+  --line: oklch(0.82 0 var(--n)); --edge: oklch(0.58 0 var(--n)); --faint: oklch(0.78 0 var(--n));
+  --ink: oklch(0.15 0 var(--n)); --soft: oklch(0.47 0 var(--n)); --quiet: oklch(0.58 0 var(--n));
+  --invert: oklch(0.15 0 var(--n)); --on-invert: oklch(0.985 0 var(--n));
+  --accent: oklch(0.64 0.235 var(--h)); --on-accent: oklch(0.14 0.02 var(--h)); --accent-ink: oklch(0.5 0.19 var(--h));
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 500; --w-figure: 500; --w-text: 400; --w-strong: 500; --track: -0.05em; --lead: 0.86;
+  --size-display: clamp(3.75rem, 14.5vw, 15.5rem);
+  --r-tile: 0px; --r-part: 0px; --r-control: 0px; --seam: 1px; --pad: 20px;
+}
+
+/* 8  Stage. Black room, one object, one edge of light. Few words, large and calm.
+ *    Hardware, launches, sound, cars, film. Needs a strong object or a strong light. */
+[data-look="stage"] {
+  color-scheme: dark;
+  --h: 230; --n: 265;
+  --ground: oklch(0.1 0.004 var(--n)); --tile: oklch(0.16 0.006 var(--n)); --raised: oklch(0.225 0.008 var(--n)); --well: oklch(0.07 0.003 var(--n));
+  --line: oklch(0.27 0.008 var(--n)); --edge: oklch(0.56 0.01 var(--n)); --faint: oklch(0.38 0.01 var(--n));
+  --ink: oklch(0.965 0.003 var(--n)); --soft: oklch(0.72 0.01 var(--n)); --quiet: oklch(0.58 0.012 var(--n));
+  --invert: oklch(0.975 0.003 var(--n)); --on-invert: oklch(0.14 0.005 var(--n));
+  --accent: oklch(0.83 0.12 var(--h)); --on-accent: oklch(0.18 0.04 var(--h)); --accent-ink: oklch(0.85 0.1 var(--h));
+  --display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --text: var(--display);
+  --w-display: 300; --w-figure: 200; --w-text: 400; --w-strong: 500; --track: -0.04em; --lead: 1;
+  --size-display: clamp(3.25rem, 1rem + 6.8vw, 7.5rem);
+  --r-tile: 28px; --r-part: 16px; --r-control: 99px; --seam: 8px; --pad: 28px;
+}

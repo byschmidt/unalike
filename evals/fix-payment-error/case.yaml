@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-payment-error
+expected_outcome: |
+  Only the payment error state changes: cause, reassurance, way out, marked field, kept input. Everything else on the page stays as it was. Other problems may be mentioned in a line or two.
+context:
+  scaffold_script: place-files.sh

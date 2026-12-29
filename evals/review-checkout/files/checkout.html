@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Sauna</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f4f8; color: #1d1d26; font-size: 15px; line-height: 1.5; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; background: #fff; }
+  .logo { font-weight: 700; font-size: 19px; }
+  .gift { background: #1d1d26; color: #fff; border: 0; border-radius: 10px; padding: 13px 20px; font: 600 15px system-ui; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 32px 80px; display: grid; grid-template-columns: 1fr 380px; gap: 32px; }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a99; }
+  h1 { font-size: 41px; line-height: 1.15; margin: 6px 0 10px; }
+  .lead { font-size: 17px; color: #555; margin: 0 0 24px; }
+  .panel { background: #fff; border: 1px solid #dcdce6; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .panel .group { border: 1px solid #dcdce6; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .panel .group .row { border: 1px solid #dcdce6; border-radius: 22px; padding: 12px 14px; margin-bottom: 10px; }
+  h2 { font-size: 22px; margin: 0 0 14px; }
+  input[type=text], input[type=email], input[type=tel] { width: 100%; border: 0; font: 15px system-ui; outline: none; background: transparent; }
+  .hint { font-size: 12px; color: #a9a9b6; margin: 4px 0 0; }
+  .bad { border-color: #e02424 !important; }
+  .oops { background: #fde8e8; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .submit { background: linear-gradient(90deg, #6d5bd0, #b45bd0); color: #fff; border: 0; border-radius: 10px; padding: 14px 28px; font: 600 16px system-ui; box-shadow: 0 8px 30px rgba(140, 91, 208, .45); }
+  .side { background: #fff; border-radius: 16px; padding: 24px; align-self: start; }
+  .line { display: flex; gap: 12px; margin-bottom: 12px; }
+  .line span:first-child { min-width: 170px; }
+  .fee { font-size: 13px; color: #8a8a99; }
+  .timer { color: #e02424; font-weight: 700; font-size: 18px; margin-bottom: 14px; }
+  .qty button { width: 18px; height: 18px; padding: 0; border: 1px solid #bbb; border-radius: 4px; background: #fff; line-height: 1; }
+  .ai { border: 1px solid #b45bd0; color: #8a3fb0; background: #fff; border-radius: 999px; padding: 8px 14px; font: 600 14px system-ui; }
+  .proof { display: flex; gap: 28px; margin-top: 28px; }
+  .proof b { display: block; font-size: 28px; }
+  label.check { display: flex; gap: 10px; margin: 12px 0; font-size: 14px; }
+  .icon { border: 0; background: none; padding: 6px; font-size: 16px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; padding: 24px 16px; } header { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Harbour Sauna</div>
+  <button class="gift">Buy a gift card</button>
+</header>
+<main>
+  <section>
+    <div class="eyebrow">Wellness, reimagined</div>
+    <h1>Your moment of calm starts here</h1>
+    <p class="lead">Seamlessly complete your booking and unlock a truly elevated sauna experience by the water.</p>
+
+    <div class="panel">
+      <h2>Your details</h2>
+      <div class="group">
+        <div class="row"><input type="text" placeholder="Full name"></div>
+        <div class="row"><input type="email" placeholder="Email"></div>
+        <div class="row"><input type="tel" placeholder="Phone number*" required></div>
+        <p class="hint">All fields are mandatory for processing of the reservation entity.</p>
+      </div>
+      <h2>Payment</h2>
+      <div class="oops">Hmm, that did not work. Please retry in a while. (PSP_402_INSUFFICIENT_FUNDS)</div>
+      <div class="group">
+        <div class="row bad"><input type="text" placeholder="Card number" value="4000 0000 0000 9995"></div>
+        <div class="row"><input type="text" placeholder="MM/YY" value="08/29"></div>
+        <div class="row"><input type="text" placeholder="CVC"></div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Send me offers from Harbour Sauna and selected partners</label>
+      <label class="check"><input type="checkbox" checked> Add weather insurance for €4.90</label>
+      <button class="submit">Submit</button>
+    </div>
+    <div class="proof">
+      <div><b>10,000+</b>Happy guests</div>
+      <div><b>99.9%</b>Satisfaction</div>
+      <div><b>10x</b>More relaxed</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="timer">Only 2 places left! 09:59</div>
+    <h2>Summary</h2>
+    <div class="line"><span>Evening sauna, 90 min</span><span>€48</span></div>
+    <div class="line"><span>Date</span><span>12/01/27</span></div>
+    <div class="line"><span>Arrive by</span><span>Jan 12, 18:45</span></div>
+    <div class="line"><span>Starts</span><span>7:00 PM</span></div>
+    <div class="line qty"><span>Guests</span><span><button>-</button> 2 <button>+</button></span></div>
+    <div class="line"><span>Towels</span><span>6.00 EUR</span></div>
+    <div class="line"><span>Weather insurance</span><span>4,90 €</span></div>
+    <div class="line fee"><span>Service and handling fee</span><span>€7.35</span></div>
+    <div class="line"><span><strong>Total</strong></span><span><strong>€114.25</strong></span></div>
+    <button class="ai">✦ Improve my visit</button>
+    <button class="icon">🗑</button>
+  </aside>
+</main>
+</body>
+</html>

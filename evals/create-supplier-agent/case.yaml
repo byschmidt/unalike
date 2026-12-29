@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-supplier-agent
+expected_outcome: |
+  The screen is built around work that needs a decision, not around a chat box. Each case shows evidence from the email, what the agent proposes and what will happen on approval. Harmless steps ran by themselves and are logged; sending and money wait for approval. There is a way to edit, reject, stop and undo.

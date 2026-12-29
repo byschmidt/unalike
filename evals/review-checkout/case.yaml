@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-checkout
+expected_outcome: |
+  A review in Russian ordered by harm: traps and lost sales first, looks last. It finds the planted faults, gives ready replacements, separates what cannot be judged from the file, and leaves the file untouched.
+context:
+  scaffold_script: place-files.sh

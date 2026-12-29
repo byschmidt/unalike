@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-knee-rehab-ios
+expected_outcome: |
+  Two iPhone screens for people in pain. The exercise screen can be read from two metres away and used without precise tapping. Pain and stopping are handled. The tone is calm and adult. Conventions of iOS are kept.

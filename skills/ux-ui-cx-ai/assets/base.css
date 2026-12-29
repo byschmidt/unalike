@@ -1,0 +1,81 @@
+/* base.css: the ground every page stands on. Reset, plain elements, layout, forms, windows.
+ * Colours, type and corners come from one block of looks.css; the striking parts from kit.css.
+ * scripts/start.mjs writes all three into a new page. */
+@layer reset, tokens, look, base, layout, parts, page;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  img, svg, video, canvas { display: block; max-width: 100%; }
+  img, video { height: auto; }   /* width and height attributes reserve the room, they must not stretch the picture */
+  button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  ul[class], ol[class] { list-style: none; padding: 0; }
+  [hidden] { display: none !important; }
+}
+
+@layer base {
+  body { background: var(--ground); color: var(--ink); font: var(--w-text) var(--size-text) / 1.45 var(--text); -webkit-font-smoothing: antialiased; accent-color: var(--ink); }
+  table, time, output, .num, .rows, .now, .track, .bars { font-variant-numeric: tabular-nums; }
+  h1 { font: var(--w-display) var(--size-display) / var(--lead) var(--display); letter-spacing: var(--track); text-wrap: balance; }
+  h2 { font: var(--w-display) var(--size-title) / 1.12 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
+  h3 { font: var(--w-strong) var(--size-lead) / 1.25 var(--text); letter-spacing: -0.015em; }
+  p { max-width: 62ch; text-wrap: pretty; }
+  b, strong { font-weight: var(--w-strong); }
+  small, .small { font-size: var(--size-small); line-height: 1.4; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .soft { color: var(--soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@layer layout {
+  /* One text edge for the page, and a way to leave it on purpose: .full and .to-edge */
+  .page { display: grid; grid-template-columns: [full-start] minmax(var(--gutter, clamp(16px, 3vw, 40px)), 1fr) [main-start] minmax(0, var(--measure, 1360px)) [main-end] minmax(var(--gutter, clamp(16px, 3vw, 40px)), 1fr) [full-end]; }
+  .page > * { grid-column: main; min-width: 0; }
+  .page > .full { grid-column: full; }
+  .page > .to-edge { grid-column: main-start / full-end; }
+
+  /* Things in a line with space between them */
+  .line-up { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+
+  /* List beside detail; one below the other when the pair has less than 56rem */
+  .pair { container-type: inline-size; }
+  .pair > div { display: grid; gap: var(--seam); }
+  @container (width >= 56rem) { .pair > div { grid-template-columns: minmax(20rem, 2fr) 3fr; } }
+
+  /* Rows whose columns line up. First cell the name, last cell the action. --facts: how many between them */
+  .rows-box { container-type: inline-size; }
+  .rows { display: grid; grid-template-columns: 1fr repeat(var(--facts, 2), auto) auto; column-gap: 28px; }
+  .rows > li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: var(--row, 56px); padding: 8px 0; border-top: 1px solid var(--line); }
+  .rows > li > .num { justify-self: end; }
+  @container (width < 36rem) {
+    .rows { display: block; }
+    .rows > li { grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; }
+    .rows > li > :not(:first-child, :last-child) { grid-column: 1; justify-self: start; color: var(--soft); }
+    .rows > li > :last-child { grid-column: 2; grid-row: 1 / span var(--facts, 2); }
+  }
+}
+
+@layer parts {
+  .field { display: grid; gap: 8px; max-width: 30rem; }
+  .field label { font-weight: var(--w-strong); }
+  .field :is(input, select, textarea) { width: 100%; min-height: 52px; padding: 8px 16px; background: var(--raised); border: 0; border-radius: min(var(--r-part), 14px); box-shadow: inset 0 0 0 1px var(--edge); }
+  .field :is(input, select, textarea):focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ink); }
+  .field .hint { color: var(--soft); font-size: var(--size-small); }
+  .field .error { color: var(--wrong, #b3261e); font-size: var(--size-small); font-weight: var(--w-strong); }
+  .field [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--wrong, #b3261e); }
+
+  /* <dialog class="box"> a question; <dialog class="drawer"> a detail beside the list; <dialog class="sheet"> the same on a phone */
+  dialog { border: 0; padding: var(--pad); background: var(--raised); color: var(--ink); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.36); }
+  dialog.box { margin: auto; width: min(30rem, calc(100vw - 32px)); border-radius: min(var(--r-tile), 32px); }
+  dialog.drawer { margin: 0 0 0 auto; width: min(30rem, 100vw); height: 100dvh; max-height: none; }
+  dialog.sheet { margin: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; border-radius: min(var(--r-tile), 32px) min(var(--r-tile), 32px) 0 0; padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms, overlay 420ms allow-discrete, display 420ms allow-discrete; }
+    dialog.box:not([open]) { opacity: 0; transform: scale(0.96); } dialog.drawer:not([open]) { transform: translateX(100%); } dialog.sheet:not([open]) { transform: translateY(100%); }
+    @starting-style { dialog.box[open] { opacity: 0; transform: scale(0.96); } dialog.drawer[open] { transform: translateX(100%); } dialog.sheet[open] { transform: translateY(100%); } }
+  }
+}

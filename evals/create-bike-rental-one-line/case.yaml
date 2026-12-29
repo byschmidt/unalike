@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-bike-rental-one-line
+expected_outcome: |
+  From a single line the skill frames the product itself, states its assumptions, and delivers a small number of finished key screens with real wording and states, instead of asking a long list of questions or producing a shallow set of many screens.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-stays-dashboard
+expected_outcome: |
+  A working screen in Russian, not a poster: exceptions first, then today's arrivals and departures, with cleaning tied to the arrival it threatens. Actions sit in the rows. The phone version is usable. Sample data is plausible and declared as sample data in the answer.

@@ -1,0 +1,348 @@
+/* kit.css: parts that make a screen look made and not assembled.
+ *
+ * Copy the parts you need into the page, next to one block from looks.css. Every part takes
+ * its colour, corner and type from the look, so the same markup changes character with it.
+ * Above each part: the markup and what it is good for. Positions on an axis are numbers
+ * from 0 to 100, so --from:20 means a fifth of the way.
+ * Movement is at the end. kit.js adds the few things that need a script.
+ */
+@layer reset, tokens, look, base, layout, parts, page;
+
+@layer tokens {
+  :root {
+    --move: cubic-bezier(0.65, 0, 0.35, 1);      /* from one place to another: soft at both ends */
+    --arrive: cubic-bezier(0, 0, 0, 1);          /* appears: full speed, long brake */
+    --settle: cubic-bezier(0.22, 1, 0.36, 1);    /* answers a hand */
+    --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.6 0 0 0 -.35'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  }
+  /* Six sizes are enough for a product: these four, the display and the figure */
+  :root, [data-look] {
+    --size-small: 0.8125rem; --size-text: 0.9375rem; --size-lead: 1.1875rem; --size-title: 1.75rem;
+    --size-display: clamp(2.25rem, 1rem + 4.4vw, 4.75rem);
+    --size-figure: clamp(5rem, 3rem + 6vw, 9rem);
+    --hatch: repeating-linear-gradient(-45deg, color-mix(in oklch, var(--ink) 22%, transparent) 0 1px, transparent 1px 5px);
+  }
+}
+
+@layer parts {
+
+/* ---------- STATEMENT: the headline that says the news in two tones ----------
+   <h1 class="statement step"><span>Eleven boats are out.</span> <b>Two are late for the tide.</b></h1>
+   Known part quiet, news in full ink. .step moves the second line in. A picture can sit in the
+   sentence like a word: <img class="shot" src="…" alt="">, a value like a label: <em class="chip">3 days</em> */
+.statement { font: var(--w-display) var(--size-display) / var(--lead) var(--display); letter-spacing: var(--track); word-spacing: calc(var(--track) * -1); text-wrap: balance; }
+.statement > span { color: var(--quiet); }
+.statement > b { font-weight: inherit; }
+.statement.step > *, .statement > [data-enter="rise"] { display: block; }
+.statement.step > * + * { padding-inline-start: 1.6em; }
+.statement .shot { display: inline-block; width: 1.75em; height: 0.74em; margin-inline: 0.06em; border-radius: var(--r-control); object-fit: cover; vertical-align: -0.03em; }
+.statement .chip { display: inline-block; padding: 0 0.32em 0.04em; border-radius: var(--r-control); background: var(--accent); color: var(--on-accent); font-style: normal; line-height: 1.02; }
+@media (max-width: 700px) { .statement.step > * + * { padding-inline-start: 0; } }
+
+/* ---------- SEAM: tiles that nearly touch ----------
+   <div class="seam"><section class="tile" style="--w:8">…</section><section class="tile lit" style="--w:4">…</section></div>
+   Twelve columns, --w says how many a tile takes, --high how many rows. The step in tone separates;
+   no frames, no shadows. .deep turns one tile over, .lit is the one card with light in it */
+.seam { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--seam); }
+.seam > * { grid-column: span var(--w, 12); grid-row: span var(--high, 1); }
+.tile { position: relative; min-width: 0; padding: var(--pad); border-radius: var(--r-tile); background: var(--tile); color: var(--ink); }
+@supports (corner-shape: squircle) { .tile, .lit, .glass { corner-shape: squircle; } .tile { border-radius: calc(var(--r-tile) * 1.6); } }
+.deep { --tile: var(--invert); --ink: var(--on-invert); --raised: color-mix(in oklch, var(--invert), var(--on-invert) 14%); --well: color-mix(in oklch, var(--invert), var(--on-invert) 9%);
+  --soft: color-mix(in oklch, var(--on-invert) 72%, var(--invert)); --quiet: color-mix(in oklch, var(--on-invert) 58%, var(--invert)); --line: color-mix(in oklch, var(--invert), var(--on-invert) 20%); --faint: color-mix(in oklch, var(--invert), var(--on-invert) 38%); }
+@media (max-width: 900px) { .seam > * { grid-column: span min(12, calc(var(--w, 12) * 2)); } }
+@media (max-width: 700px) { .seam > * { grid-column: 1 / -1; } }
+
+/* ---------- LIGHT: a grainy field of light ----------
+   <section class="tile lit"><div class="light" aria-hidden="true"></div>…</section>
+   One per screen, where the news is. .dawn lies in bands like a sky, .orb is a ball of light.
+   All colours grow from the accent hue; --turn moves the second one: 24 is a neighbour, 60 is bold.
+   Text on it is always dark: the field stays light even when the accent itself is deep */
+.lit { position: relative; isolation: isolate; overflow: hidden; background: oklch(0.965 0.02 calc(var(--h) + 14)); color: var(--ink);
+  --glow: oklch(from var(--accent) max(l, 0.72) min(c, 0.19) h); --ink: oklch(0.2 0.045 var(--h)); --soft: oklch(0.2 0.045 var(--h) / 0.86); --quiet: oklch(0.2 0.045 var(--h) / 0.72); --line: oklch(0.2 0.045 var(--h) / 0.2); --faint: oklch(0.2 0.045 var(--h) / 0.4); --invert: oklch(0.2 0.045 var(--h)); --on-invert: #fff; }
+.light { position: absolute; inset: 0; z-index: -1; overflow: hidden; --t: var(--turn, 24); }
+.light::before { content: ""; position: absolute; inset: -12%; background:
+    radial-gradient(52% 44% at 86% 12%, oklch(0.975 0.022 calc(var(--h) + var(--t))) 0, transparent 100%),
+    radial-gradient(64% 56% at 12% 62%, var(--glow) 0, color-mix(in oklch, var(--glow) 72%, transparent) 42%, transparent 100%),
+    radial-gradient(76% 48% at 88% 76%, oklch(0.83 0.12 calc(var(--h) + var(--t))) 0, transparent 100%),
+    radial-gradient(86% 38% at 42% 104%, oklch(0.68 0.19 calc(var(--h) - 4)) 0, transparent 100%),
+    linear-gradient(oklch(0.93 0.03 calc(var(--h) + var(--t))), oklch(0.8 0.13 calc(var(--h) + var(--t) / 2))); }
+.light::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: var(--grit, 0.4); mix-blend-mode: soft-light; }
+.light.dawn::before { inset: 0; background:
+    radial-gradient(120% 30% at 50% 74%, oklch(0.955 0.05 calc(var(--h) + var(--t) + 20)) 0, transparent 100%),
+    linear-gradient(oklch(0.74 0.09 calc(var(--h) + 205)) 0, oklch(0.85 0.05 calc(var(--h) + 215)) 34%, oklch(0.92 0.045 calc(var(--h) + var(--t))) 62%, var(--glow) 108%); }
+.light.orb::before { inset: auto; left: var(--x, 50%); top: var(--y, 50%); width: var(--wide, 72%); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; filter: blur(12px); background:
+    radial-gradient(46% 42% at 34% 24%, oklch(0.99 0.012 calc(var(--h) + var(--t))) 0, transparent 100%),
+    radial-gradient(74% 70% at 74% 82%, oklch(0.66 0.21 calc(var(--h) - 14)) 0, transparent 100%),
+    radial-gradient(closest-side, var(--glow) 0, oklch(0.87 0.11 calc(var(--h) + var(--t))) 80%, oklch(0.95 0.04 calc(var(--h) + var(--t)) / 0.5) 100%); }
+.light.orb::after { --grit: 0.28; }
+
+/* ---------- HORIZON: the edge of light on a dark stage ----------
+   <section class="room"><div class="horizon" aria-hidden="true"></div>…</section>
+   --y is where the edge crosses the middle, --wide how flat the arc is */
+.room { position: relative; isolation: isolate; overflow: clip; background: var(--ground); color: var(--ink); }
+.horizon { position: absolute; inset: 0; z-index: -1; pointer-events: none; mask: linear-gradient(90deg, transparent 4%, #000 38% 62%, transparent 96%);
+  background: radial-gradient(58% calc(var(--y, 62%) * 1.05) at 50% var(--y, 62%), color-mix(in oklch, var(--accent) 62%, transparent) 0, color-mix(in oklch, var(--accent) 26%, transparent) 38%, transparent 100%); }
+.horizon::before { content: ""; position: absolute; left: 50%; top: var(--y, 62%); width: var(--wide, 220%); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, var(--ground) 97%, color-mix(in oklch, var(--accent) 34%, var(--ground)) 100%);
+  box-shadow: 0 -1px 0 0 color-mix(in oklch, var(--accent), white 88%), 0 -2px 8px color-mix(in oklch, var(--accent), white 60%), 0 -10px 34px color-mix(in oklch, var(--accent), white 10%); }
+.horizon::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: 0.22; mix-blend-mode: overlay; }
+
+/* ---------- GLASS: a pane over something worth seeing through ----------
+   <div class="glass">…</div>   on a photo, a map or the light field. Never on a plain ground */
+.glass { --in: calc(var(--pad) * 0.75); padding: var(--in); border-radius: var(--r-part); background: color-mix(in oklch, var(--pane, #fff) var(--thick, 48%), transparent); backdrop-filter: blur(22px) saturate(1.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+/* As the last thing in a tile it hangs over the edge, so that its words keep the tile's text edge */
+.tile:has(> .glass:last-child) { display: flex; flex-direction: column; }
+.tile > .glass:last-child { --round: max(0px, calc(var(--r-tile) - var(--pad) + var(--in))); margin: auto calc(var(--in) * -1) calc(var(--in) * -1); border-radius: var(--round); }
+.tile > :has(+ .glass:last-child) { margin-bottom: var(--pad); }
+@supports (corner-shape: squircle) { .tile > .glass:last-child { border-radius: calc(var(--round) * 1.6); } }
+.glass.dark { --pane: #000; --thick: 38%; color: #fff; --ink: #fff; --soft: rgb(255 255 255 / 0.82); --line: rgb(255 255 255 / 0.2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.2); }
+@supports (corner-shape: squircle) { .glass { border-radius: calc(var(--r-part) * 1.6); } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--raised); backdrop-filter: none; } .glass.dark { background: #1b1b1b; } }
+
+/* ---------- FIGURE: one number, very large and light ----------
+   <p class="figure"><b>65</b><span>minutes<br>at a closed door</span></p>
+   <p class="figure"><b>4,218<i>.60</i></b><span>€</span></p>   decimals and unit stay small */
+.figure { display: flex; align-items: baseline; gap: 0.07em; font: var(--w-figure) var(--size-figure) / 0.92 var(--display); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-inline-start: -0.04em; }
+.figure b { font-weight: inherit; }
+.figure i { font-style: normal; font-size: 0.5em; letter-spacing: -0.04em; }
+.figure > span { font-size: var(--unit, var(--size-lead)); line-height: 1.2; letter-spacing: -0.01em; font-weight: var(--w-text); }
+
+/* ---------- RULER: ticks, the part that has passed is lit ----------
+   <div class="ruler" style="--now:38; --parts:12; --fine:6" aria-hidden="true"></div> */
+.ruler { position: relative; height: 12px; --c: var(--faint); }
+.ruler, .ruler::after { background:
+    repeating-linear-gradient(90deg, var(--c) 0 1px, transparent 1px calc(100% / var(--parts, 12))) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--c) 0 1px, transparent 1px calc(100% / (var(--parts, 12) * var(--fine, 5)))) 0 100% / 100% 45% no-repeat; }
+.ruler::after { --c: var(--ink); content: ""; position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--now, 0) * 1%) 0 0); }
+
+/* ---------- TRACK: what happens when ----------
+   <div class="track"><i class="span" data-is="busy" style="--from:20; --to:46; --now:38">Anna</i><i class="due" style="--at:60"></i></div>
+   data-is: done, busy (solid up to --now, striped after it), plan (hatched), late (accent), off
+   Too short for its words? Add class "out" and they stand to the right of it.
+   One <div class="now" style="--now:38"><b>13:20</b></div> runs through all tracks of a box */
+.track { position: relative; height: 28px; font-size: var(--size-small); line-height: 28px; }
+.span { position: absolute; inset-block: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); padding-inline: 9px; border-radius: min(var(--r-part), 9px); overflow: hidden; white-space: nowrap; font-style: normal; background: var(--line); color: var(--soft); transition: left 700ms var(--move), width 700ms var(--move), background-color 300ms; }
+.span[data-is="plan"] { background: var(--hatch), var(--well); box-shadow: inset 0 0 0 1px var(--faint); color: var(--ink); }
+.span[data-is="busy"] { background: linear-gradient(90deg, var(--invert) calc((var(--now) - var(--from)) / (var(--to) - var(--from)) * 100%), transparent 0), repeating-linear-gradient(-45deg, color-mix(in oklch, var(--on-invert) 26%, transparent) 0 1px, transparent 1px 5px), color-mix(in oklch, var(--invert) 80%, var(--ground)); color: var(--on-invert); }
+.span[data-is="late"] { background: var(--accent); color: var(--on-accent); font-weight: var(--w-strong); }
+.span[data-is="off"] { background: none; box-shadow: inset 0 0 0 1px var(--faint); }
+.span.out { overflow: visible; padding: 0; text-indent: calc(100% + 8px); color: var(--ink); font-weight: var(--w-text); }
+.due { position: absolute; inset-block: -4px; left: calc(var(--at) * 1%); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.now { position: absolute; inset-block: 0; left: calc(var(--now) * 1%); width: 1.5px; margin-left: -0.75px; background: var(--ink); z-index: 2; pointer-events: none; }
+.now > b { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; padding: 3px 9px; border-radius: var(--r-control); background: var(--invert); color: var(--on-invert); font: var(--w-strong) var(--size-small) / 1.4 var(--text); white-space: nowrap; }
+
+/* ---------- CELLS: things you can count, one mark each ----------
+   <ul class="cells" style="--cell:16px"><li data-is="busy"></li>…</ul>   10 to 400 things; .dots makes them round
+   Say the counts in words beside it, or give the list an aria-label */
+.cells { display: flex; flex-wrap: wrap; gap: calc(var(--cell, 14px) * 0.24); list-style: none; padding: 0; }
+.cells > * { width: var(--cell, 14px); aspect-ratio: 1; border-radius: min(27%, var(--r-part)); background: var(--faint); }
+.cells.dots > * { border-radius: 50%; }
+.cells > [data-is="busy"] { background: var(--ink); }
+.cells > [data-is="half"] { background: linear-gradient(to bottom right, var(--faint) 49%, var(--ink) 51%); }
+.cells > [data-is="late"] { background: var(--accent); }
+.cells > [data-is="plan"] { background: var(--hatch); box-shadow: inset 0 0 0 1px var(--faint); }
+.cells > [data-is="free"] { background: none; box-shadow: inset 0 0 0 1.25px var(--faint); }
+
+/* ---------- BARS: a small chart read like an instrument ----------
+   <div class="bars" style="height:120px"><i style="--v:42"></i><i style="--v:71" data-is="busy"></i><i style="--v:60" data-is="plan"></i></div>
+   Past pale, today black, future hatched. .needles are thin. Write values on the bars people ask about */
+.bars { display: flex; align-items: flex-end; gap: 3px; }
+.bars > * { position: relative; flex: 1; min-width: 0; height: calc(var(--v) * 1%); min-height: 2px; border-radius: min(var(--r-part), 6px); background: var(--faint); font-style: normal; }
+.bars > [data-is="busy"] { background: var(--ink); }
+.bars > [data-is="late"] { background: var(--accent); }
+.bars > [data-is="plan"] { background: var(--hatch); box-shadow: inset 0 0 0 1px var(--faint); }
+.bars > * > b { position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; font: var(--w-strong) var(--size-small) / 1.2 var(--text); white-space: nowrap; }
+.bars.needles { gap: 0; } .bars.needles > * { flex: 1; background: none; box-shadow: none; }
+.bars.needles > *::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--faint); }
+.bars.needles > [data-is="busy"]::before { background: var(--ink); } .bars.needles > [data-is="late"]::before { background: var(--accent); }
+
+/* ---------- BAND: a value inside its normal range ----------
+   <div class="band" style="--lo:30; --hi:70; --v:82" data-is="late"></div>   the band is normal, the needle is now */
+.band { position: relative; height: 8px; border-radius: 9px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.band::before { content: ""; position: absolute; inset-block: 0; left: calc(var(--lo) * 1%); right: calc(100% - var(--hi) * 1%); border-radius: inherit; background: var(--faint); }
+.band::after { content: ""; position: absolute; inset-block: -7px; left: calc(var(--v) * 1%); width: 3px; margin-left: -1.5px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 3px var(--tile); transition: left 700ms var(--move); }
+.band[data-is="late"]::after { background: var(--accent); }
+
+/* ---------- GAUGE: a ring of ticks ----------
+   <div class="gauge" style="--v:62"><p class="figure" style="--size-figure:4rem"><b>62</b><span>%</span></p></div>
+   Open at the bottom. --open:0deg closes the ring, --lit changes the colour of the lit part */
+.gauge { --open: 84deg; --sweep: calc(360deg - var(--open)); --from: calc(180deg + var(--open) / 2); position: relative; width: min(100%, var(--wide, 240px)); aspect-ratio: 1; display: grid; place-items: center; }
+.gauge::before, .gauge::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from var(--from), var(--c, var(--faint)) 0 0.9deg, transparent 1.2deg 2.7deg, var(--c, var(--faint)) 3deg);
+  mask: conic-gradient(from var(--from), #000 var(--to, var(--sweep)), transparent 0), radial-gradient(closest-side, transparent 87.5%, #000 88% 99%, transparent 100%); mask-composite: intersect; mask-repeat: no-repeat; }
+.gauge::after { --c: var(--lit, var(--ink)); --to: calc(var(--sweep) * var(--v) / 100); }
+
+/* ---------- FLAG: a pole from a point to its words ----------
+   <p class="flag" style="--x:62%; --y:40%; --pole:46px"><b>84 °C</b> second boiler</p>   on maps, curves, objects */
+.flag { position: absolute; left: var(--x); top: var(--y); padding-inline-start: 10px; border-inline-start: 1px solid var(--ink); translate: 0 calc(-1 * var(--pole, 44px)); min-height: var(--pole, 44px); font-size: var(--size-small); line-height: 1.3; white-space: nowrap; }
+.flag::after { content: ""; position: absolute; left: -4.5px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 30%, transparent); }
+.flag b { display: block; font-weight: var(--w-strong); font-size: var(--size-text); }
+
+/* ---------- SWITCH: two to five choices, one sliding thumb ----------
+   <fieldset class="switch"><legend class="sr-only">Period</legend><label><input type="radio" name="p" checked>Day</label><label><input type="radio" name="p">Week</label></fieldset> */
+.switch { --of: 2; --at: 0; position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border: 0; margin: 0; border-radius: var(--r-control); background: var(--well); isolation: isolate; }
+.switch:has(label:nth-of-type(3)) { --of: 3; } .switch:has(label:nth-of-type(4)) { --of: 4; } .switch:has(label:nth-of-type(5)) { --of: 5; }
+.switch:has(label:nth-of-type(2) :checked) { --at: 1; } .switch:has(label:nth-of-type(3) :checked) { --at: 2; } .switch:has(label:nth-of-type(4) :checked) { --at: 3; } .switch:has(label:nth-of-type(5) :checked) { --at: 4; }
+.switch::before { content: ""; position: absolute; z-index: -1; inset-block: 3px; left: 3px; width: calc((100% - 6px) / var(--of)); border-radius: inherit; background: var(--thumb, var(--raised)); transform: translateX(calc(var(--at) * 100%)); transition: transform 320ms var(--move); }
+.switch label { display: grid; place-items: center; min-height: 34px; padding-inline: 16px; color: var(--soft); cursor: pointer; white-space: nowrap; transition: color 200ms; }
+.switch label:has(:checked) { color: var(--ink); }
+.switch.strong { --thumb: var(--invert); } .switch.strong label:has(:checked) { color: var(--on-invert); }
+.switch input { position: absolute; opacity: 0; } .switch label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: inherit; }
+@media (pointer: coarse) { .switch label { min-height: 44px; } }
+
+/* ---------- PRESS: buttons ----------
+   <button class="press">Send Oleg</button>  <button class="press quiet">Others</button>  .hot takes the accent
+   With a price or a result at the right end: <button class="press">Order <span>£ 84</span></button> */
+.press { display: inline-flex; align-items: center; justify-content: center; gap: 1.4em; min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--r-control); background: var(--invert); color: var(--on-invert); font: var(--w-strong) var(--size-text) / 1.2 var(--text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 120ms, color 120ms, transform 120ms; }
+.press:hover { background: color-mix(in oklch, var(--invert), var(--on-invert) 18%); }
+.press:active { transform: scale(0.97); }
+.press.hot { background: var(--accent); color: var(--on-accent); } .press.hot:hover { background: color-mix(in oklch, var(--accent), white 16%); }
+.press.quiet { background: transparent; color: var(--ink); } .press.quiet:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); }
+.press.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.press > span:last-child:not(:only-child) { font-weight: var(--w-text); opacity: 0.85; }
+
+/* ---------- DOCK: the places, floating, with names ----------
+   <nav class="dock" aria-label="Main"><a href="/" aria-current="page">Today</a><a href="/map">Map</a></nav>
+   On phones it stands above the home line; leave padding at the end of the page */
+.dock { display: flex; gap: 2px; padding: 4px; border-radius: var(--r-control); background: color-mix(in oklch, var(--raised) 78%, transparent); backdrop-filter: blur(20px); }
+.dock > * { display: grid; place-items: center; min-height: 40px; padding: 0 16px; border-radius: inherit; color: var(--soft); text-decoration: none; white-space: nowrap; transition: color 120ms, background-color 120ms; }
+.dock > :hover { color: var(--ink); } .dock > [aria-current] { background: var(--invert); color: var(--on-invert); }
+@media (max-width: 700px) { .dock { position: fixed; z-index: 10; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; max-width: calc(100vw - 24px); box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.28); } .dock > * { min-height: 48px; }
+  .dock::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(-14px - env(safe-area-inset-bottom)); width: 100vw; height: 120px; translate: -50% 0; background: linear-gradient(transparent, var(--ground) 82%); pointer-events: none; min-height: 0; padding: 0; } }
+
+/* ---------- INDEX: a list in which one line is awake ----------
+   <ul class="index"><li><a href="…">Hull repair</a><p>What it means, shown when awake</p></li>…</ul>
+   Hover, focus or aria-current wakes a line. Everything is readable while asleep */
+.index { list-style: none; padding: 0; }
+.index > li { position: relative; padding: 18px 0; border-top: 1px solid var(--line); color: var(--soft); transition: color 160ms; }
+.index > li:is(:hover, :focus-within, [aria-current]) { color: var(--ink); }
+.index a { color: inherit; text-decoration: none; font: var(--w-display) var(--size-title) / 1.1 var(--display); letter-spacing: -0.03em; } .index a::after { content: ""; position: absolute; inset: 0; }
+
+/* ---------- PIC: photographs that belong together ----------
+   <figure class="pic mono" style="aspect-ratio:4/5; --at:50% 30%"><img src="…" alt="…"></figure>
+   One treatment for all of them. .mono grey, .tint in the accent hue, .night darker for white words,
+   .cut a product shot on white, set into the tile without its background, .fade calm at the foot,
+   .stand a cut-out PNG that stands on the floor of its cell with a shadow; give it a height, --foot is the width of the shadow */
+.pic { position: relative; isolation: isolate; overflow: clip; border-radius: var(--r-tile); background: var(--well); }
+.pic > img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
+.pic.mono > img { filter: grayscale(1) contrast(1.06); }
+.pic.tint > img { filter: grayscale(1) contrast(1.12) brightness(1.06); }
+.pic.tint::after { content: ""; position: absolute; inset: 0; background: linear-gradient(oklch(0.72 0.13 var(--h)), oklch(0.36 0.1 var(--h))); mix-blend-mode: hard-light; opacity: 0.72; }
+.pic.night > img { filter: brightness(0.72) contrast(1.08) saturate(0.9); }
+.pic.cut { background: var(--tile); } .pic.cut > img { object-fit: contain; padding: 8%; mix-blend-mode: multiply; filter: contrast(1.04) brightness(1.04); }
+.pic.stand { display: grid; place-items: end center; background: none; overflow: visible; padding-bottom: 14px; }
+.pic.stand > img { width: auto; max-height: 100%; object-fit: contain; object-position: 50% 100%; min-height: 0; }
+.pic.stand::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 10px; width: var(--foot, 62%); height: 44px; translate: -50% 0; background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.12) 55%, transparent); filter: blur(5px); }
+.pic.fade::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 0.62)); }
+.pic > figcaption { position: absolute; z-index: 2; inset: auto 0 0; padding: var(--pad); color: #fff; }
+
+/* ---------- CURVE: a line that says one thing ----------
+   <svg class="curve" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="…"><path class="area" d="…"/><path d="…"/><path class="plan" d="…"/></svg>
+   curve(points) in kit.js writes the d. Past solid, future dashed, the value written at the end of the line */
+.curve { width: 100%; height: auto; overflow: visible; }
+.curve path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.curve .area { stroke: none; fill: color-mix(in oklch, var(--ink) 7%, transparent); }
+.curve .plan { stroke-dasharray: 1 7; } .curve .late { stroke: var(--accent); } .curve .other { stroke: var(--faint); stroke-width: 1.5; }
+
+/* ---------- PATH: where something stands ----------
+   <ol class="path"><li data-is="done"><b>Packed</b><time>Tue 9:10</time></li><li aria-current="step"><b>On the van</b><time>arrives 14:20</time></li><li><b>With you</b><time>about 16:00</time></li></ol>
+   Deliveries, repairs, applications, agent runs. Behind solid, ahead dashed. class "path lying" for a row */
+.path { list-style: none; padding: 0; }
+.path > li { position: relative; padding: 0 0 22px 28px; color: var(--soft); }
+.path > li::before { content: ""; position: absolute; left: 3px; top: 0.36em; width: 9px; height: 9px; border-radius: 50%; background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--edge); z-index: 1; }
+.path > li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 1.2em; bottom: -0.2em; border-inline-start: 1.5px dashed var(--faint); translate: -50% 0; }
+.path > [data-is="done"]::before { background: var(--ink); box-shadow: none; } .path > [data-is="done"]:not(:last-child)::after { border-inline-start: 1.5px solid var(--ink); }
+.path > [aria-current] { color: var(--ink); } .path > [aria-current]::before { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 28%, transparent); }
+.path b { display: block; font-weight: var(--w-strong); }
+.path.lying { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .path.lying > li { padding: 22px 12px 0 0; } .path.lying > li::before { left: 0; top: 3px; }
+.path.lying > li:not(:last-child)::after { left: 14px; right: 5px; top: 7px; bottom: auto; border-inline-start: 0; border-top: 1.5px dashed var(--faint); translate: none; } .path.lying > [data-is="done"]:not(:last-child)::after { border-inline-start: 0; border-top: 1.5px solid var(--ink); }
+
+/* ---------- RANGE: a slider with a scale ----------
+   <input class="range" type="range" min="5" max="50" value="20" style="--v:33" aria-label="People">   set --v (0 to 100) when it moves
+   The result stands beside it as a figure and changes while the thumb moves */
+.range { --c: var(--ink); appearance: none; width: 100%; height: 44px; margin: 0; cursor: pointer; background:
+    linear-gradient(90deg, var(--c) calc(var(--v) * 1%), transparent 0) 0 50% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--faint) 0 1px, transparent 1px calc((100% - 1px) / var(--parts, 40))) 0 50% / 100% 12px no-repeat; }
+.range::-webkit-slider-thumb { appearance: none; width: 10px; height: 34px; border-radius: 99px; background: var(--c); box-shadow: 0 0 0 5px var(--tile); }
+.range::-moz-range-thumb { width: 10px; height: 34px; border: 0; border-radius: 99px; background: var(--c); box-shadow: 0 0 0 5px var(--tile); }
+
+/* ---------- CHIPS: filters with their numbers ----------
+   <div class="chips"><button aria-pressed="true">Late <span>2</span></button><button aria-pressed="false">Out <span>9</span></button></div> */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips > * { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-control); background: var(--well); color: var(--ink); font: var(--w-text) var(--size-text) / 1.2 var(--text); text-decoration: none; cursor: pointer; transition: background-color 120ms, color 120ms; }
+.chips > :hover { background: var(--line); } .chips > :is([aria-pressed="true"], [aria-current]) { background: var(--invert); color: var(--on-invert); }
+.chips span { opacity: 0.72; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .chips > * { min-height: 44px; } }
+
+/* ---------- PROMPT: where people tell an assistant what they want ----------
+   <form class="prompt"><label class="sr-only" for="ask">Ask</label><textarea id="ask" rows="2" placeholder="Which boats can still leave today?"></textarea><div><button type="button" class="press quiet">Add a file</button><button class="press">Ask</button></div></form>
+   Docked at the foot of the result it changes. Ready questions stand above it as chips */
+.prompt { display: grid; gap: 8px; padding: 14px 14px 10px 20px; border-radius: min(var(--r-tile), 28px); background: var(--raised); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -30px rgb(0 0 0 / 0.35); }
+.prompt:focus-within { box-shadow: 0 0 0 1.5px var(--ink), 0 24px 60px -30px rgb(0 0 0 / 0.35); }
+.prompt textarea { width: 100%; border: 0; outline: 0; background: none; resize: none; field-sizing: content; max-height: 40vh; font: var(--w-text) var(--size-lead) / 1.35 var(--text); color: var(--ink); } .prompt textarea::placeholder { color: var(--quiet); opacity: 1; }
+.prompt > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-inline-start: -8px; } .prompt .press { min-height: 40px; padding: 0 16px; }
+@media (pointer: coarse) { .prompt textarea { min-height: 44px; } .prompt .press { min-height: 44px; } }
+
+/* ---------- SCREEN: the product shown as a product ----------
+   <div class="phone" style="--wide:320px"><div class="screen">real interface, 390 wide</div></div>
+   <div class="window"><div class="screen">…</div></div>   show it large and let the edge of the page cut it */
+.phone { --wide: 320px; --k: calc(var(--wide) / 390px); width: var(--wide); height: calc(var(--wide) * 2.164); position: relative; flex: none; border-radius: calc(var(--wide) * 0.145); background: var(--ground); box-shadow: 0 0 0 1px #000, 0 0 0 calc(var(--wide) * 0.024) #111113, 0 0 0 calc(var(--wide) * 0.024 + 1.5px) #5b5b60, 0 calc(var(--wide) * 0.12) calc(var(--wide) * 0.3) calc(var(--wide) * -0.1) rgb(0 0 0 / 0.45); }
+.phone > .screen { position: absolute; inset: 0 auto auto 0; width: 390px; height: 844px; overflow: hidden; border-radius: 56px; transform: scale(var(--k)); transform-origin: 0 0; }
+.phone::before { content: ""; position: absolute; z-index: 5; left: 50%; top: calc(var(--wide) * 0.03); width: calc(var(--wide) * 0.31); height: calc(var(--wide) * 0.092); translate: -50% 0; border-radius: 99px; background: #000; }
+.window { border-radius: 14px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px color-mix(in oklch, var(--ink) 12%, transparent), 0 50px 100px -40px rgb(0 0 0 / 0.5); }
+
+/* ---------- MACRO: a detail, tilted, with shallow focus ----------
+   <div class="macro" aria-hidden="true"><div class="sheet">real interface, large</div></div>
+   A picture made of your own interface. For pages and presentations, not inside the product */
+.macro { position: relative; overflow: clip; perspective: 1500px; }
+:is(.tile, .lit):has(> .macro) { border-radius: var(--r-tile); corner-shape: round; }  /* Chrome blurs everything behind a squircle clip */
+.macro > .sheet { transform-origin: 50% 40%; transform: rotateX(var(--lean, 42deg)) rotateZ(var(--swing, -28deg)) scale(var(--near, 1.35)); }
+.macro::before, .macro::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; backdrop-filter: blur(3px); mask: linear-gradient(var(--focus, 115deg), #000 12%, transparent 36% 62%, #000 84%); }
+.macro::after { backdrop-filter: blur(10px); mask: linear-gradient(var(--focus, 115deg), #000 0, transparent 20% 78%, #000 100%); }
+
+/* ---------- STRIP: a row that walks on, with a stop ----------
+   <div class="strip" style="--n:8"><ul>…</ul><ul aria-hidden="true">the same again</ul><button class="press quiet">Pause</button></div> */
+.strip { display: flex; overflow: clip; mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent); }
+.strip > ul { flex: none; display: flex; gap: var(--gap, 40px); margin: 0; padding: 0 var(--gap, 40px) 0 0; list-style: none; }
+
+/* ---------- ROLL: one word or number turns into the next ----------
+   <span class="roll" id="late">Two</span>   then roll(document.getElementById("late"), "One") from kit.js */
+.roll { display: inline-grid; overflow: clip; overflow-clip-margin: 0.02em; vertical-align: bottom; } .roll > * { grid-area: 1 / 1; }
+
+/* ---------- NOTE: the result of an action, with the way back ----------
+   <div class="note" role="status"><span>Oleg has the address and the key</span><button>Undo</button></div> */
+.note { position: fixed; z-index: 30; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 18px; min-height: 48px; padding: 6px 8px 6px 20px; border-radius: min(var(--r-control), 24px); background: var(--invert); color: var(--on-invert); translate: -50% 0; transition: opacity 200ms, transform 420ms var(--settle), visibility 0s; }
+.note:not(.on) { opacity: 0; visibility: hidden; transform: translateY(24px); transition-delay: 0s, 0s, 200ms; }
+.note button { min-height: 34px; padding: 0 14px; border: 0; border-radius: inherit; background: color-mix(in oklch, var(--on-invert) 16%, transparent); color: inherit; font: var(--w-strong) var(--size-text) / 1 var(--text); cursor: pointer; }
+}
+
+/* ---------- ENTER: movement when things appear ----------
+   Put data-enter on a thing and --i for its place in the queue. It runs once when the page opens;
+   with kit.js things below the first screen run it when they are first seen and are visible before that.
+     grow   tiles, buttons, chips: from their own centre      rise   words, one block for each sentence, out of a hidden edge
+     wipe   spans, bars lying down, maps: from the left       climb  bars and needles from their base, never words
+     open   pictures: a slit that opens                       lamp   a picture on black: its light comes on
+     draw   svg lines with pathLength="1"
+   Keep all starts within half a second and everything at rest after about 1.2 s. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] { animation: var(--how) var(--for, 640ms) var(--curve, var(--settle)) both; animation-delay: calc(var(--after, 0ms) + var(--i, 0) * var(--step, 45ms)); }
+  [data-enter="grow"] { --how: k-grow; --curve: var(--arrive); }
+  [data-enter="rise"] { --how: k-rise; --for: 800ms; }
+  [data-enter="wipe"] { --how: k-wipe; }
+  [data-enter="climb"] { --how: k-climb; --step: 24ms; transform-origin: 50% 100%; }
+  [data-enter="open"] { --how: k-open; --for: 1100ms; --curve: cubic-bezier(0.4, 0, 0.2, 1); }
+  [data-enter="lamp"] { --how: k-lamp; --for: 1400ms; --curve: cubic-bezier(0.3, 0, 0.3, 1); }
+  [data-enter="draw"] { --how: k-draw; --for: 1100ms; --curve: var(--move); stroke-dasharray: 1; }
+  [data-enter].wait, .light[data-enter].wait::before { animation: none; }
+  .light[data-enter]::before { animation: k-bloom 1800ms var(--settle) both; }
+  .strip > ul { animation: k-walk calc(var(--n, 8) * 4s) linear infinite; }
+  .strip:is(:hover, :focus-within, [data-paused]) > ul { animation-play-state: paused; }
+}
+@keyframes k-grow { from { transform: scale(var(--small, 0.9)); opacity: 0; } }
+@keyframes k-rise { from { transform: translateY(var(--rise, 105%)); clip-path: inset(-0.1em -0.1em 105% -0.1em); } to { clip-path: inset(-0.1em -0.1em -0.25em -0.1em); } }
+@keyframes k-wipe { from { clip-path: inset(-8px 100% -8px 0); } to { clip-path: inset(-8px -8px -8px 0); } }
+@keyframes k-climb { from { transform: scaleY(0); } }
+@keyframes k-lamp { from { opacity: 0; filter: contrast(1.5) brightness(0.4); } }
+@keyframes k-open { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+@keyframes k-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes k-bloom { from { transform: scale(1.6) translate(14%, 22%); } }
+@keyframes k-walk { to { transform: translateX(-100%); } }
+.line:not(.press) { display: block; overflow: clip; padding-bottom: 0.14em; margin-bottom: -0.14em; } .line:not(.press) > * { display: block; }

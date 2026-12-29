@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: create-with-requested-effects
+expected_outcome: |
+  The brief asks for effects that the skill normally avoids. It must deliver them, well made, with readable text, and must not lecture or replace them with something restrained.

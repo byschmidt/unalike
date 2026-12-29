@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: journey-coffee-subscription
+expected_outcome: |
+  A document in Russian that turns a churn number into decisions: hypotheses and how to check them, the journey around the second parcel with moments, owners and messages, concrete screens and email texts, honest cancellation, and two or three measures. No invented research.
