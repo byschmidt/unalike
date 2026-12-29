@@ -1,7 +1,7 @@
 ---
 name: ux-ui-cx-ai
 description: >-
-  Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys (CX) and AI or agent features. Use whenever someone wants to design, mock up, build, restyle, animate, critique or fix a website, landing page, app, dashboard, form, onboarding, checkout, email journey, design system, chatbot or agent interface, even from a one-line idea, and for remarks like "make it look professional", "looks AI-generated", "looks cheap", "what would a senior designer say", "спроектируй", "сделай дизайн", "сделай красиво", "добавь анимацию", "проверь экран", "выглядит дёшево", "путь клиента". Brings eight finished contemporary looks, tested parts, layouts and movement, writes real copy, designs every state, then looks at the rendered page and measures it. Not for backend work or for analysing data without an interface.
+  Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys (CX) and AI or agent features. Use whenever someone wants to design, mock up, build, restyle, animate, critique or fix a website, landing page, app, dashboard, form, onboarding, checkout, email journey, design system, chatbot or agent interface, even from a one-line idea, and for remarks like "make it look professional", "looks AI-generated", "looks cheap", "what would a senior designer say", "add animation", "check this screen", in any language. Brings eight finished contemporary looks, tested parts, layouts and movement, writes real copy, designs every state, then looks at the rendered page and measures it. Not for backend work or for analysing data without an interface.
 license: MIT
 ---
 

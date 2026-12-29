@@ -2,15 +2,11 @@
 
 A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
-![Four phone screens of a bike rental app: choosing a bicycle by height, the way to the stand, minutes left on the ride, the closed rental](docs/bikes.webp)
-
-*"An app for renting bikes, make a design", asked in Russian. The names and prices are sample data.*
-
 ![A yellow poster page with a clock at 9:06 and a slider for the number of people in the office](docs/espresso.webp)
 
 *"One page website for two people in Leeds who service and rent espresso machines, no photos yet".*
 
-Both pages were made by an agent that had only this skill and the request. Nobody edited them by hand.
+The page was made by an agent that had only this skill and the request. Nobody edited them by hand.
 
 It covers four disciplines that usually live in separate tools:
 
@@ -18,8 +14,6 @@ It covers four disciplines that usually live in separate tools:
 - **UI**: eight finished looks, type, colour, layout, pictures, movement, code
 - **CX**: the journey around the screen, emails, support, waiting, cancelling
 - **AI**: assistants and agents that people can check, correct and stop
-
-[По-русски](README.ru.md)
 
 ## Install
 

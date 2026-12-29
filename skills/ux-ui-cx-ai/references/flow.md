@@ -160,7 +160,7 @@ Fill in this table before drawing the pretty case. Skip rows only when they cann
 - Confirmations name the object and the loss: "Delete the Atlas project? Its 14 files go for all members." Buttons: "Delete project" and "Keep project".
 - Empty states and errors carry the product's voice least of all. People there are not in the mood.
 - If a text has to explain the interface, change the interface.
-- Short labels can double or triple in other languages. Try it with German or Russian.
+- Short labels can double or triple in other languages. Try it with German or Finnish.
 
 ## Check it without users, then with them
 

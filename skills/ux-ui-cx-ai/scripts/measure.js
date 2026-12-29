@@ -303,7 +303,7 @@
   const strongLabels = [...new Set(strong.map((e) => clean(e.innerText) || accName(e)))].filter(Boolean);
   facts.strongButtonsOnFirstScreen = strongLabels.slice(0, 8);
   if (strongLabels.length > 1) note('F2', `${strongLabels.length} equally strong buttons on the first screen`, null, strongLabels.slice(0, 6).join(' / '));
-  const VAGUE = /^(submit|ok|okay|confirm|click here|learn more|read more|get started|continue|yes|no|go|отправить|ок|подтвердить|подробнее|узнать больше|начать|да|нет)$/i;
+  const VAGUE = /^(submit|ok|okay|confirm|click here|learn more|read more|get started|continue|yes|no|go)$/i;
   const isButton = (e) => /^(BUTTON|SUMMARY)$/.test(e.tagName) || e.getAttribute('role') === 'button' || buttonLike.includes(e);
   controls.forEach((e) => {
     const label = clean(e.innerText || e.value || '');
@@ -474,10 +474,10 @@
     if (/[✦✧✨⋆✶✴]/u.test(t.text)) note('I3', 'sparkle used as a sign for AI', t.el);
     if (/(\d[\d.,\s]*[km]?\+|\b99[.,]9+\s?%|\b\d+x\b)/i.test(t.text) && t.text.length < 60) note('W5', 'claim that needs a source', t.el);
     if (/lorem ipsum|\bjohn doe\b|\bjane doe\b|\bacme\b|example\.com/i.test(t.text)) note('W5', 'placeholder left in', t.el);
-    if (/^(good (morning|afternoon|evening)|welcome back|hello|hi)\b|^(доброе утро|добрый (день|вечер)|привет|здравствуйте|с возвращением)/i.test(t.text) && t.y < VH) note('W8', 'the screen opens with a greeting', t.el);
+    if (/^(good (morning|afternoon|evening)|welcome back|hello|hi)\b/i.test(t.text) && t.y < VH) note('W8', 'the screen opens with a greeting', t.el);
   });
   document.querySelectorAll('svg[class*=spark i], [data-lucide*=spark i], [class*=sparkle i]').forEach((e) => shown(e) && note('I3', 'sparkle used as a sign for AI', e));
-  const FILLER = /\b(seamless(ly)?|effortless(ly)?|unlock|supercharge|elevate|empower|revolutioni[sz]e|cutting[- ]edge|game[- ]chang(er|ing)|next[- ]level|world[- ]class|all-in-one|streamline|leverage|delve|reimagined?|unleash|transform your)\b|бесшовн|без усилий|раскро(й|йте) потенциал|на новый уровень|инновационн|уникальн(ое|ый) решени|революцион/i;
+  const FILLER = /\b(seamless(ly)?|effortless(ly)?|unlock|supercharge|elevate|empower|revolutioni[sz]e|cutting[- ]edge|game[- ]chang(er|ing)|next[- ]level|world[- ]class|all-in-one|streamline|leverage|delve|reimagined?|unleash|transform your)\b/i;
   visibleTexts.forEach((t) => { const m = t.text.match(FILLER); if (m) note('W3', 'word that would fit any product', t.el, m[0]); });
 
   /* ---------- numbers in tables ---------- */
@@ -486,7 +486,7 @@
     if (rows.length < 2) return;
     [...rows[0].children].forEach((_, col) => {
       const cells = rows.map((r) => r.children[col]).filter(Boolean);
-      const numeric = cells.filter((c) => /^[-+−]?[$€£₽¥]?\s?[\d.,\s\u00a0\u202f]+\s?([%$€£₽¥]|kg|km|h|кг|км|ч)?$/.test(clean(c.innerText)) && /\d/.test(c.innerText));
+      const numeric = cells.filter((c) => /^[-+−]?[$€£₽¥]?\s?[\d.,\s\u00a0\u202f]+\s?([%$€£₽¥]|kg|km|h)?$/.test(clean(c.innerText)) && /\d/.test(c.innerText));
       if (numeric.length < cells.length * 0.8 || numeric.length < 2) return;
       const s = css(numeric[0]);
       if (!/right|end/.test(s.textAlign)) note('D4', 'column of numbers not aligned right', numeric[0]);

@@ -21,8 +21,8 @@ test('only pictures without copyright get through', () => {
 test('a font file is taken only for alphabets the page uses', () => {
   assert.ok(covers('U+0000-00FF, U+0131', 'Hello'));
   assert.ok(!covers('U+0301, U+0400-045F', 'Hello'));
-  assert.ok(covers('U+0301, U+0400-045F', 'Привет'));
-  assert.ok(covers('U+04??', 'Привет'));
+  assert.ok(covers('U+0301, U+0400-045F', '\u0416'));
+  assert.ok(covers('U+04??', '\u0416'));
 });
 
 test('packs local pictures, styles and scripts into one file', () => {

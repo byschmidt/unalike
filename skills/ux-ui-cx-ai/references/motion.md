@@ -122,7 +122,7 @@ const follow = (box, out, values) => {
 .pic > .seen, .pic > .range { position: absolute; inset: 0; height: 100%; }
 ```
 
-**A drum of words** past a fixed arrow, for four to six things a product covers, which also stand in a plain list. 600 ms of travel, a new word every 750, neighbours tilt and fade. It runs through once and rests on the last word, or follows the row people choose. Reduced: direct.
+**A drum of words** past a fixed arrow, for four to six things a product covers, which also stand in a plain list. 600 ms of travel, a new word every 750, neighbours tilt and fade. It runs through once and rests on the last word, or follows the row people choose. Reduced: it stands.
 
 ```css
 .drum { position: relative; height: 7em; overflow: clip; padding-inline-start: 1.4em; font-size: clamp(2rem, 9vw, 4rem); white-space: nowrap; }
@@ -134,7 +134,7 @@ const follow = (box, out, values) => {
 ```js
 const turnTo = (at) => [...words.children].forEach((li, i) => li.style.setProperty('--d', i - at));
 turnTo(0); words.classList.add('drum');
-for (let i = 1; i < words.children.length; i++) setTimeout(turnTo, i * 750, i);
+if (!still()) for (let i = 1; i < words.children.length; i++) setTimeout(turnTo, i * 750, i);
 ```
 
 ### Answer

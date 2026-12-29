@@ -2,7 +2,7 @@
 
 Open this while you build, not after. Most of it costs nothing at the start and weeks at the end. Rules served: X1 to X5, C2, C3, T5, S8, M3, W10.
 
-Contents: [From the first line](#from-the-first-line), [Numbers](#numbers), [Keys for each part](#keys-for-each-part), [What a screen reader hears](#what-a-screen-reader-hears), [Test it in ten minutes](#test-it-in-ten-minutes), [Hard days](#hard-days), [iPhone and iPad](#iphone-and-ipad), [Android](#android), [The web on a phone](#the-web-on-a-phone), [Other languages](#other-languages), [Russian](#russian), [The law](#the-law)
+Contents: [From the first line](#from-the-first-line), [Numbers](#numbers), [Keys for each part](#keys-for-each-part), [What a screen reader hears](#what-a-screen-reader-hears), [Test it in ten minutes](#test-it-in-ten-minutes), [Hard days](#hard-days), [iPhone and iPad](#iphone-and-ipad), [Android](#android), [The web on a phone](#the-web-on-a-phone), [Other languages](#other-languages), [The law](#the-law)
 
 ## From the first line
 
@@ -139,20 +139,8 @@ An app that lives on both platforms keeps its words, colours and structure, and 
 - Dates, numbers, money and lists come from `Intl` with the reader's locale, region included: Germany writes 1.234,50, German-speaking Switzerland 1'234.50. Write out the month where 03/04 could be read two ways.
 - Names have one field and no rules. Addresses differ by country, postcodes contain letters, phone numbers have different lengths.
 - Right-to-left: `dir="rtl"` and logical properties (`margin-inline-start`). Mirror arrows and progress, do not mirror clocks, logos, music controls and numbers.
-- Flags stand for countries, not for languages. Write each language in itself: Deutsch, Українська, العربية.
+- Flags stand for countries, not for languages. Write each language in itself: Deutsch, Ελληνικά, العربية.
 - Check the typeface in every script, and check sorting.
-
-## Russian
-
-- «Ёлочки» outside, „лапки“ inside. Long dash with spaces, a non-breaking one before it. En dash in ranges without spaces: 10–12.
-- Non-breaking space after one-letter prepositions and conjunctions, between number and unit, before «г.» and «₽».
-- Sums: 12 490 ₽, comma for decimals. Dates: 5 мая 2027, 05.05.2027. Time: 14:30.
-- Plurals: 1 заявка, 2 заявки, 5 заявок, 21 заявка, 1,5 заявки. «Заявок: 5» avoids the question.
-- Leave a good third more width than for English: Russian words are longer and the letters wider.
-- Buttons in the infinitive: «Оплатить», «Отправить заявку». Sentence case, never Every Word With A Capital.
-- «Вы» in a small letter in interface texts to many people. No mixing of «ты» and «вы».
-- Gender: «Аня добавила», or a form without it: «Добавлено: Аня».
-- Write ё where its absence changes the meaning or the name: все/всё, Семёнов.
 
 ## The law
 

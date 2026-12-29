@@ -200,7 +200,7 @@ Fix: "Backups" instead of a promise about sleeping well. On a landing page, say 
 
 **W3 No words that fit any product** (look)
 Check: put a competitor's name into the sentence. Does it become false?
-Why: if it stays true, it says nothing about you. The usual ones: seamless, effortless, unlock, elevate, supercharge, empower, cutting-edge, next-level; "not just X but Y"; three adjectives in a row. In Russian: «бесшовный», «без усилий», «раскройте потенциал», «на новый уровень», «инновационный».
+Why: if it stays true, it says nothing about you. The usual ones: seamless, effortless, unlock, elevate, supercharge, empower, cutting-edge, next-level; "not just X but Y"; three adjectives in a row. Every language has its own set.
 Fix: replace it with what the product does, in a verb and a noun.
 
 **W4 The reader's own words** (look)
@@ -237,7 +237,7 @@ Fix: delete it, or move the fact into the heading. Orientation such as "Step 2 o
 **W10 The marks belong to the language** (look)
 Check: are there only characters this language needs, set by its own rules?
 Why: ornaments made of symbols are noise, and foreign quotation marks look careless.
-Fix: no decorative signs. Follow the language: in Russian the long dash and «ёлочки» are correct, so keep them, with non-breaking spaces before the dash, between number and unit, and after short prepositions.
+Fix: no decorative signs. Follow the language: in German and French other quotes and spaced dashes are correct, so keep them. Non-breaking space between number and unit.
 
 ## L. Layout
 

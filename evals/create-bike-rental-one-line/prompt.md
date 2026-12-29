@@ -5,4 +5,4 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-приложение для проката велосипедов, сделай дизайн
+an app for renting bikes, make a design

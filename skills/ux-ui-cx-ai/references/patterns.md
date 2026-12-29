@@ -1,6 +1,6 @@
 # Patterns: a form for each need
 
-Open this when you know the need and look for its form. Each entry begins with the question in somebody's head and the kit parts for `start.mjs --parts`. Sizes are named as in [craft.md](craft.md#type). On a phone targets have 44 px and all is one column, unless an entry says otherwise. The chosen one of a group turns to `--invert`: `chips` and `dock` do it, `switch` with the class `strong`, a picture takes a 2 px outline in `--ink`, 3 px away. Trouble takes the accent. If that is green, define `--wrong` in red and use it instead. Whole screens: [layouts.md](layouts.md). Movement: [motion.md](motion.md).
+Open this when you know the need and look for its form. Each entry begins with the question in somebody's head and the kit parts for `start.mjs --parts`. Sizes are named as in [craft.md](craft.md#type). On a phone targets have 44 px and all is one column, unless an entry says otherwise. The chosen one of a group turns to `--invert`: `chips` and `dock` do it, `switch` with the class `strong`, a picture takes a 2 px outline in `--ink`, 4 px away. Trouble takes the accent. If that is green, define `--wrong` in red and use it instead. Whole screens: [layouts.md](layouts.md). Movement: [motion.md](motion.md).
 
 Contents: [Know at a glance](#know-at-a-glance), [See time](#see-time), [Find and compare](#find-and-compare), [Decide](#decide), [Act safely](#act-safely), [Wait and follow](#wait-and-follow), [Recover](#recover), [Learn and begin](#learn-and-begin), [Trust a machine](#trust-a-machine), [Pay and buy](#pay-and-buy), [Come back](#come-back)
 
@@ -38,11 +38,11 @@ Is all well, and what now? (`statement,figure`)
 
 Where is it, and how is it? (`flag,glass`)
 
-**Form.** A map, plan or kiln fills the window, nearly colourless, two thirds free. Its panel, 320 to 400 px wide, floats 16 px from one edge, tools of 40 px from another. Named readings hang on a `flag`, six at most. Only the chosen one keeps the accent dot, the others take `--ink`.
+**Form.** A map, plan or kiln fills the window, nearly colourless, two thirds free. Its panel, 320 to 400 px wide, floats 16 px from one edge, tools of 40 px from another. Up to six named readings hang on a `flag`. Only the chosen one keeps the accent dot.
 
-**Behaviour.** The panel also lists every part, for the keyboard. Pressing a part or its line moves it to the middle of the free area. On a phone the object keeps the upper half and one reading, a sheet the rest.
+**Behaviour.** The panel lists every part, for the keyboard. Pressing either brings the part to the middle of the free area. On a phone the object keeps the upper half and one reading, a sheet the rest.
 
-**Trap.** Points drift when the picture is cropped. Put both in one box with the picture's ratio, larger than the window, and place the points in percent of it.
+**Trap.** Points drift when the picture is cropped. Give both one box with the picture's ratio, larger than the window, and place points in percent.
 
 ### Exceptions loud, the rest quiet
 
@@ -78,9 +78,9 @@ How many, and how many are bad? (`cells`)
 
 ### Time is a place
 
-What happens when, and does it fit? (`track`)
+What happens when, and does it fit? (`track,ruler,flag`)
 
-**Form.** Names in a column of 240 to 300 px, rows of 32 to 48 px. One layer over all rows, as wide as the time axis, holds the now line with its clock. The axis begins shortly before now, so that the plan gets most of the room. Past is pale, present black up to the line, plan hatched, delay in the accent with "+20 min". Known events are flags on the axis.
+**Form.** Names in a column of 240 to 300 px, rows of 32 to 48 px, the hours on top as a `ruler` with words. One layer over all rows holds the now line with its clock, a quarter to a third from the left. Past is pale, present black up to the line, plan hatched, delay in the accent with "+20 min". Events are flags on the axis.
 
 **Behaviour.** The whole row opens its detail. On a phone it is today's list with the now line between two entries.
 
@@ -120,7 +120,7 @@ I check one and want the next. (`press`)
 
 ### A catalogue that counts
 
-How much is there, and what will I get? (`chips`)
+How much is there, and what will I get? (`chips,switch`)
 
 **Form.** The name in display size, the total small and raised beside it, below it the kinds as chips with counts. Filters in a column of 240 px, on a phone in a sheet whose button says "Show 14 posters". The button that opens it counts the active filters.
 
@@ -138,7 +138,7 @@ What does this mean in my case? (`range,figure`)
 
 **Behaviour.** The result follows the thumb, without button or spinner. At a limit it says which one and why.
 
-**Trap.** A gain without its assumptions. Print the formula and the date of its prices below, and call it an estimate.
+**Trap.** A gain without its assumptions. Print the formula and the date of its prices, and call it an estimate.
 
 ### Advice with evidence and price
 
@@ -156,7 +156,7 @@ Why should I, and what will it cost me? (`seam,bars,press,note`)
 
 What exactly will happen, and for how much? (`press`)
 
-**Form.** The first button says "Review". The next view, a column of 480 px, repeats everything in rows of 40 to 48 px, label left, value right: who, what, when, every fee, the total last, in title size. One sentence says until when it can be undone. The button repeats act and sum: "Book the pilot, £420".
+**Form.** The first button says "Review". The next view, a column of 480 px, repeats everything in rows of 40 to 48 px: who, what, when, every fee, the total last, in title size. One sentence says what cannot be undone, or until when it can. The button repeats act and sum: "Book the pilot, £420".
 
 **Behaviour.** A price that ran out is replaced and shown again.
 
@@ -164,13 +164,13 @@ What exactly will happen, and for how much? (`press`)
 
 ### A yes that takes a second
 
-This is rare, final and must never happen by accident. (`press`)
+This must never happen by accident. (`press`)
 
-**Form.** A block of its own, 24 px from daily buttons, with one line on what follows. The control is a `press line`, 56 to 64 px high, and says "Hold to stop press 2". While held it fills from the left with a tint of `--ink` that keeps the words legible, for about a second.
+**Form.** A block of its own, 24 px from daily buttons, with one line on what follows. The control is a `press line`, 56 to 64 px high, and says "Hold to stop press 2". While held it fills from the left with 18% `--ink`, for about a second.
 
 **Behaviour.** A short press by mouse, key or screen reader changes the words to "Press again to stop press 2", and the second press does it. A held key and two quick presses count as one, leaving resets it.
 
-**Trap.** Used daily, it is held without thinking.
+**Trap.** Used daily, it is held without thinking. Keep it rare.
 
 ## Wait and follow
 
@@ -210,7 +210,7 @@ Can I still trust this?
 
 One thing broke, the rest works. (`seam,press`)
 
-**Form.** The card keeps place, size and last value. One line replaces its footer: what broke, since when, what is missing because of it. Beside it the repair: "Reconnect oven 2" (`press line`). Only this line has colour.
+**Form.** The card keeps place, size and last value. One line replaces its footer: what broke, since when, what is missing because of it. Beside it, on a phone below it, the repair: "Reconnect oven 2" (`press line`). Only this line has colour.
 
 **Behaviour.** The button shows the attempt, success says "Connected, 14:32". Failed again: offer the way by hand.
 
@@ -234,7 +234,7 @@ What will be here, and how does it start? (`seam,press`)
 
 **Form.** The section keeps title, size and place. In it one to three examples in real size, marked "Example", a sentence on what will appear and when, and one button. A counter starts as its normal card, at 0 with open marks.
 
-**Behaviour.** "Remove examples" stands beside the word as a quiet button. The first real entry replaces them too.
+**Behaviour.** Below the button a quiet "Remove examples". The first real entry replaces them too.
 
 **Trap.** Examples taken for real. The word marks them, paleness does not. A failure must not look empty: [flow.md](flow.md#states).
 
@@ -268,9 +268,9 @@ Change exactly this. (`press`)
 
 **Form.** A bar of 40 to 48 px, 8 px above the chosen object, in running text below the last chosen line. The selection keeps its tint and marks at both ends. At most five tools as words, the rest under "More". For several rows the bar heads the list and begins with the count: "6 trams selected".
 
-**Behaviour.** It comes when the selection rests, is a `role="toolbar"`, and Escape gives the focus back. After a change, old and new stay visible until one is taken. On a phone it spans the width above the keyboard, with three tools and "More".
+**Behaviour.** It comes when the selection rests, as a `role="toolbar"`. Escape gives the focus back. After a change, old and new stay visible until one is taken. On a phone it spans the width above the keyboard, with three tools and "More".
 
-**Trap.** Tools for the whole file among them.
+**Trap.** Tools for the whole file among them. Those stay in the header.
 
 ### A guess looks like a guess
 

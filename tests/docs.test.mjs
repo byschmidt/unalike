@@ -10,7 +10,7 @@ const skill = join(root, 'skills/ux-ui-cx-ai');
 const read = (p) => readFileSync(p, 'utf8');
 const inside = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? inside(join(folder, e.name)) : [join(folder, e.name)]));
 const references = inside(join(skill, 'references'));
-const texts = [join(skill, 'SKILL.md'), ...references, ...['README.md', 'README.ru.md', 'CONTRIBUTING.md'].map((f) => join(root, f))];
+const texts = [join(skill, 'SKILL.md'), ...references, ...['README.md', 'CONTRIBUTING.md'].map((f) => join(root, f))];
 const withoutCode = (s) => s.replace(/```[\s\S]*?```/g, '');
 const rules = [...read(join(skill, 'references/rules.md')).matchAll(/^\*\*([A-Z]\d+) /gm)].map((m) => m[1]);
 

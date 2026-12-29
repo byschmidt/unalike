@@ -2,12 +2,12 @@
 
 Sixty-eight free families from Google Fonts, sorted by look, job and voice. Weights, axes and scripts were read from Google Fonts' own metadata on 30 December 2026; the voices are our judgement.
 
-Contents: [How to choose](#how-to-choose), [By look](#by-look), [Large and light](#large-and-light), [Pairing](#pairing), [Loading](#loading), [Text and interface](#text-and-interface), [Display](#display-with-width-or-attitude), [Serif](#serif), [Monospace](#monospace), [Russian](#when-the-interface-speaks-russian)
+Contents: [How to choose](#how-to-choose), [By look](#by-look), [Large and light](#large-and-light), [Pairing](#pairing), [Loading](#loading), [Text and interface](#text-and-interface), [Display](#display-with-width-or-attitude), [Serif](#serif), [Monospace](#monospace)
 
 ## How to choose
 
 1. Write the voice as two adjectives and one "not": "exact, friendly, not cute".
-2. Check the languages first. No Cyrillic in the table means that Russian, Ukrainian or Bulgarian text silently falls back to another font.
+2. Check the languages first. No Cyrillic or Greek in the table means that such text silently falls back to another font.
 3. Pick three candidates: two from the row of your look, one from outside it.
 4. Set the real headline, a real number and one real paragraph in each, at the real size, and look at them side by side.
 5. Take the one you can defend in a sentence. If two are equally good, let `scripts/draw.mjs` decide: your habit would take the same one every time.
@@ -63,7 +63,7 @@ Hold up at 14 to 18 px in tables and paragraphs. Most of them also go large and 
 | TikTok Sans | compact, contemporary, sturdy at every size; consumer apps, headlines with long words | 300 to 900 | optical size, width 75 to 150 | Cyrillic, Greek | no |
 | Manrope | open and wide, geometric; property, travel, finance | 200 to 800 | none | Cyrillic, Greek | no |
 | Onest | soft, even, slightly rounded; calm product screens | 100 to 900 | none | Cyrillic | no |
-| Golos Text | open and official without being cold, made for Russian first; public services, dense rows | 400 to 900 | none | Cyrillic | no |
+| Golos Text | open and official without being cold, public services, dense rows | 400 to 900 | none | Cyrillic | no |
 | Sofia Sans | friendly engineer, with sisters from normal to extra condensed; transport, sport, retail | 1 to 1000 | none | Cyrillic, Greek | yes |
 | Mulish | round and light on its feet; wellbeing, learning | 200 to 1000 | none | Cyrillic | yes |
 | Jost | geometry of the 1920s; culture, hospitality, architecture | 100 to 900 | none | Cyrillic | yes |
@@ -147,7 +147,3 @@ For code, identifiers and machine output. A small mono label on everything is a 
 | Martian Mono | wide and solid, adjustable width; machines, night looks | 100 to 800 | width 75 to 112.5 | Cyrillic | no |
 | IBM Plex Mono | typewriter memory; receipts, records | 100, 200, 300, 400, 500, 600, 700 | none | Cyrillic | yes |
 | Red Hat Mono | round and friendly; docs | 300 to 700 | none | none | yes |
-
-## When the interface speaks Russian
-
-Set a real Russian sentence before deciding. Д, Ж, Л, Ф, Щ, Ы and the italic т and д show quickly whether the Cyrillic was drawn with care. Russian headlines are longer and carry fewer tall letters, so they look wider and heavier: one size smaller, or a narrower family, and tracking a little less tight (-0.03em where Latin takes -0.045em).

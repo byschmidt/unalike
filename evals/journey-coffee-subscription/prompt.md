@@ -5,4 +5,4 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Продаём кофе по подписке, посылка раз в две недели, Германия и США. Примерно треть людей отменяет после второй посылки. Спроектируй, что с этим делать: путь клиента, экраны и письма. Нужен документ, с которым команда сможет начать работать в понедельник
+We sell coffee by subscription, a parcel every two weeks, Germany and the US. About a third of people cancel after the second parcel. Design what to do about it: the customer journey, screens and emails. We need a document the team can start working from on Monday

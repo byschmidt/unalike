@@ -5,6 +5,6 @@ timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-посмотри экран checkout.html перед запуском. что не так и что исправить? файл не меняй
+look at checkout.html before we launch. what is wrong and what should we fix? don't change the file
 
 Input files: checkout.html

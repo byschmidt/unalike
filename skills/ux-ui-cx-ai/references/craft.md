@@ -90,12 +90,12 @@ Tables, dashboards and charts in depth: [data.md](data.md).
 
 - **Six sizes are enough**: small, text, lead, title, display, figure. Between title and display there is a gap, and the gap is what makes it look designed.
 - **Light means large.** Weight 300 from 48 px, 200 from 120 px. Below 24 px stay at 400 and 500. Three weights at most.
-- **Tight means large.** Tracking belongs to the typeface: check pairs like "rn", "ll", "То" at the real size. Tight tracking also eats the spaces between words; give them back with `word-spacing` (the part `statement` does it).
+- **Tight means large.** Tracking belongs to the typeface: check pairs like "rn", "ll", "To" at the real size. Tight tracking also eats the spaces between words; give them back with `word-spacing` (the part `statement` does it).
 - Fluid size: `clamp(2.25rem, 1rem + 4.2vw, 4.75rem)`. Keep a rem part, so that browser zoom still enlarges it.
 - `text-wrap: balance` for headings, `text-wrap: pretty` for paragraphs. Break display lines by meaning if you can.
 - Line length 45 to 75 characters: `max-width: 62ch`.
 - Sentence case. Capitals only for codes and names that are written so.
-- Accents, umlauts, Й and descenders need room at a line height under 0.95: look at the real words in every language.
+- Accents, umlauts and descenders need room at a line height under 0.95: look at the real words in every language.
 - These values are for Latin, Greek and Cyrillic. Arabic is never spaced out. Arabic, Hindi, Thai, Chinese and Japanese want about a tenth more line height; Japanese has at most 40 characters in a line and no italics.
 
 ### By language
@@ -104,7 +104,6 @@ Tables, dashboards and charts in depth: [data.md](data.md).
 |---|---|---|---|---|
 | English | "…" or curly, consistently | sparingly | 1,234.50 | sentence case for headings and buttons |
 | German | „…“ | spaced en dash | 1.234,50 | words up to a third longer, compounds need hyphenation: `hyphens: auto` with `lang` |
-| Russian | «…», inside „…“ | long dash with spaces, non-breaking before it | 1 234,50 | about a quarter longer than English, up to 40% wider on screen; no single letters left at line ends |
 | French | « … » with thin non-breaking spaces | spaced | 1 234,50 | thin space before ; : ! ? |
 
 Set `lang` on the page and on foreign passages: hyphenation, quotes and screen readers depend on it.
