@@ -27,7 +27,7 @@ If you can search, look at the trade itself: its tools, its forms, its units. An
 
 ## 2. Take a look
 
-Eight looks are finished in [`assets/looks.css`](../assets/looks.css): colour roles with every contrast proven at every hue, type, corners, spacing. Each has a recipe with compositions, sizes and faults. Read only the one you take.
+Eight looks are finished in [`assets/looks.css`](../assets/looks.css): colour roles with every contrast proven at every hue, type, corners, spacing. Each has a recipe with compositions, sizes and faults. Read only the one you take, or the two you compare.
 
 | Look | What you see | Right for | It cannot live without |
 |---|---|---|---|
@@ -58,7 +58,7 @@ The values in the file are a safe start. Two projects in the same look must not 
 | Decision | How |
 |---|---|
 | **Hue** | From the subject in its real light, or the brand's colour. If the first idea is the obvious one (green for nature, blue for water and trust), take the second thing in the picture: the orange of the lane rope, not the blue of the pool. Bright yellow is strong as the whole ground of a poster page in Big voice. It is also the first idea of many (warning signs, sticky notes), so take it for a reason and not twice in a row, and never fill the rows of a work tool with it. Set `--h` |
-| **Greys** | Pure, or leaning a hair towards the accent or its opposite. Set `--n` |
+| **Greys** | Pure, or leaning a hair towards the accent or its opposite. Set `--n` (`--grey` in `start.mjs`) |
 | **Typeface** | Three candidates from the recipe or from [typefaces.md](typefaces.md). Set the real headline and a real number in each and look. Check every language the product speaks |
 | **Corners** | One family for everything: `sharp`, `small`, `soft` or `round`. It changes the character more than the colour does |
 | **Density** | How much one screen carries: a tool for all day holds more than a page seen once |

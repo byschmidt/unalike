@@ -68,7 +68,7 @@ The right column is watched once. For a tool it is the ceiling, not the aim: a p
 **The first screen.** One `rise` per sentence, one `--i` per row of tiles. The total follows its bars: `--after` is their number times 24 ms. From 20 bars on, a smaller `--step` keeps the wave under 480. The main picture waits until it can be painted. Reduced: all stand.
 
 ```html
-<h1 class="statement" style="--step:90ms"><span data-enter="rise">Nine trams are out.</span> <b data-enter="rise" style="--i:1">One has no driver at noon.</b></h1>
+<h1 class="statement" style="--step:90ms; --after:80ms"><span data-enter="rise">Nine trams are out.</span> <b data-enter="rise" style="--i:1">One has no driver at noon.</b></h1>
 <div class="bars" style="height:160px"><i data-enter="climb" style="--v:42"></i><i data-enter="climb" style="--v:71; --i:1"></i></div>
 <p class="figure"><b data-enter="rise" style="--after:48ms">86</b><span>trips</span></p>
 ```

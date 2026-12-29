@@ -29,6 +29,8 @@ What gives a default away is less its name than its setting: a common grotesque 
 | Big voice | Archivo, Special Gothic, Mona Sans, Big Shoulders, Anybody, Boldonse | Sofia Sans Extra Condensed, Roboto Flex, Science Gothic, Oswald, Unbounded |
 | Stage | Hanken Grotesk, Zalando Sans SemiExpanded, Albert Sans, Host Grotesk | Inter Tight, Jost, Manrope, Geologica |
 
+A starting point, not a fence: a face from another row is fine when it suits the subject and has the weights the look needs.
+
 ## Large and light
 
 A headline of 80 px in weight 300 needs a family that is really drawn thin. Many stop at 400, and the browser does not tell you.

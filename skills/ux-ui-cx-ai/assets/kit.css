@@ -42,12 +42,12 @@
 /* ---------- SEAM: tiles that nearly touch ----------
    <div class="seam"><section class="tile" style="--w:8">…</section><section class="tile lit" style="--w:4">…</section></div>
    Twelve columns, --w says how many a tile takes, --high how many rows. The step in tone separates;
-   no frames, no shadows. .deep turns one tile over, .lit is the one card with light in it */
+   no frames, no shadows. .deep turns one tile, or a whole section, over, .lit is the one card with light in it */
 .seam { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--seam); }
 .seam > * { grid-column: span var(--w, 12); grid-row: span var(--high, 1); }
 .tile { position: relative; min-width: 0; padding: var(--pad); border-radius: var(--r-tile); background: var(--tile); color: var(--ink); }
 @supports (corner-shape: squircle) { .tile, .lit, .glass { corner-shape: squircle; } .tile { border-radius: calc(var(--r-tile) * 1.6); } }
-.deep { --tile: var(--invert); --ink: var(--on-invert); --raised: color-mix(in oklch, var(--invert), var(--on-invert) 14%); --well: color-mix(in oklch, var(--invert), var(--on-invert) 9%);
+.deep { background: var(--invert); color: var(--on-invert); --tile: var(--invert); --ink: var(--on-invert); --raised: color-mix(in oklch, var(--invert), var(--on-invert) 14%); --well: color-mix(in oklch, var(--invert), var(--on-invert) 9%);
   --soft: color-mix(in oklch, var(--on-invert) 72%, var(--invert)); --quiet: color-mix(in oklch, var(--on-invert) 58%, var(--invert)); --line: color-mix(in oklch, var(--invert), var(--on-invert) 20%); --faint: color-mix(in oklch, var(--invert), var(--on-invert) 38%); }
 @media (max-width: 900px) { .seam > * { grid-column: span min(12, calc(var(--w, 12) * 2)); } }
 @media (max-width: 700px) { .seam > * { grid-column: 1 / -1; } }
@@ -194,6 +194,7 @@
 .press { display: inline-flex; align-items: center; justify-content: center; gap: 1.4em; min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--r-control); background: var(--invert); color: var(--on-invert); font: var(--w-strong) var(--size-text) / 1.2 var(--text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 120ms, color 120ms, transform 120ms; }
 .press:hover { background: color-mix(in oklch, var(--invert), var(--on-invert) 18%); }
 .press:active { transform: scale(0.97); }
+.deep .press:not(.hot, .quiet, .line) { background: var(--on-invert); color: var(--invert); } .deep .press:not(.hot, .quiet, .line):hover { background: color-mix(in oklch, var(--on-invert), var(--invert) 14%); }
 .press.hot { background: var(--accent); color: var(--on-accent); } .press.hot:hover { background: color-mix(in oklch, var(--accent), white 16%); }
 .press.quiet { background: transparent; color: var(--ink); } .press.quiet:hover { background: color-mix(in oklch, var(--ink) 8%, transparent); }
 .press.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }

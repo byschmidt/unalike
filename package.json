@@ -1,6 +1,6 @@
 {
   "name": "ux-ui-cx-ai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Tests for the UX UI CX AI design skill. Nothing here is needed to use the skill.",
   "type": "module",

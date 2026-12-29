@@ -104,6 +104,7 @@ Give a state one source and let CSS read it: `<section data-state="loading">`, `
 - In a mock-up make every state reachable: a query such as `?state=error`, or a small switch outside the design that is clearly not part of it.
 - An empty list and a failed request must not run through the same branch.
 - `:user-invalid` marks a field only after people have touched it.
+- A form in a file without a server cannot send by itself. Open the visitor's email with everything written, offer the text to copy as well, leave one marked place for a real address, and tell the client. Never show "Sent" when nothing was sent.
 - Keep entries on reload (`sessionStorage` is enough for a form), and put filters and tabs into the address.
 - Ignore the second press while the first is running, keep the width of the button, and change its text: "Sending…".
 - Data from outside is shown as text, never as HTML.

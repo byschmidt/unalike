@@ -2,11 +2,21 @@
 
 A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
+![Four phone screens of a bike hire app: choosing a bicycle by height, the way to the stand, minutes left on the ride, the finished hire](docs/bikes.webp)
+
+*"An app for renting bikes, make a design."*
+
+![The morning screen of a manager with forty flats: a scale of the day, three late cleans first, one lit card with the next step](docs/flats.webp)
+
+*"A working screen for a manager who runs 40 short-let flats. She has to know within a minute what today brings."*
+
 ![A yellow poster page with a clock at 9:06 and a slider for the number of people in the office](docs/espresso.webp)
 
-*"One page website for two people in Leeds who service and rent espresso machines, no photos yet".*
+![The same firm with a photograph of a green espresso machine, cut out of its background](docs/espresso-photo.webp)
 
-The page was made by an agent that had only this skill and the request. Nobody edited them by hand.
+*"One page website for two people in Leeds who service and rent espresso machines." One request, made twice: without photographs and with a free one.*
+
+All four were made by agents that worked with this skill. The espresso pages are first results. The bike app was then put into English, and the flats screen was translated and revised once after a remark about its colour. Requests are shortened, names and figures are sample data. The photograph is CC0, from the [WordPress Photo Directory](https://wordpress.org/photos/photo/97767858db/).
 
 It covers four disciplines that usually live in separate tools:
 

@@ -14,7 +14,7 @@ The distance between a decent page and a very good one is mostly a matter of val
 | The number that matters | 24 to 36 px, bold | 96 to 180 px, light, its unit a fifth of the size |
 | Sizes | 14, 16, 18, 20, 24, 32, 40 | 13, 15, 19, 28 and then a jump to 72 or more |
 | Tiles | white, border and shadow, 24 px apart | 3 to 7% lighter or darker than the ground, 4 to 10 px apart, no border, no shadow |
-| Colour | the accent on buttons, icons, links, badges and tints | one colour in one or two places, 3 to 10% of the first screen. Or, on a page and never in a tool, it floods one whole block |
+| Colour | the accent on buttons, icons, links, badges and tints | one colour in one or two places, 3 to 10% of the first screen, counting only strong colour, as `look.mjs` does. Or, on a page and never in a tool, it floods one whole block |
 | Corners | 6 here, 8 there, 12, 16 | one decision for the product: 0, 14 or 28 px and more, inner ones smaller by the gap |
 | The fold | a first screen that ends neatly | something large is cut by it |
 | Pictures | several, small, rounded | one, over 50 to 100% of the screen, or none |

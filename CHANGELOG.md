@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Everything is in English now. The skill still answers in your language.
+- `look.mjs` waits for pictures further down the page, so they are no longer blank in the screenshots.
+- `.deep` works for any section, and a plain button on it can be seen.
+- New advice: forms without a server, typefaces from another look's list, how strong colour is counted.
+- Four examples in the README.
+
 ## 1.0.0
 
 First public version.

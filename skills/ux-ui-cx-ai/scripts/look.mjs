@@ -266,6 +266,8 @@ const lookAt = async (width, scheme) => {
   const { onPicture, ...report } = await run(beside('measure.js'));
   const { cssContentSize } = await page('Page.getLayoutMetrics');
   step('screenshots');
+  // Pictures further down wait for a visitor to scroll; here nobody does
+  await run(`Promise.race([new Promise((done) => setTimeout(done, 5000)), Promise.all([...document.images].map((i) => { i.loading = 'eager'; i.decoding = 'sync'; return i.decode().catch(() => {}); }))]).then(() => true)`);
   const name = `${width}${scheme === 'dark' ? '-dark' : ''}`;
   const shots = [];
   const full = Math.ceil(cssContentSize.height);
