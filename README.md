@@ -30,6 +30,10 @@ Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues
 
 ## More examples
 
+![A cat with orange eyes at 05:02, 38 minutes until the feeder opens, beside it the evening plan and the morning after](docs/pictures/cat.webp)
+
+*"An app for people whose cat wakes them up at five in the morning, make a design."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/cat/). Two more from the same day: [running from January to March](https://byschmidt.github.io/ux-ui-cx-ai/examples/run/) and [a weekend on the Moon](https://byschmidt.github.io/ux-ui-cx-ai/examples/moon/).
+
 ![A coffee roasting screen: the batch climbs an upright scale of degrees, what is missing to the profile is red, the lit part says 2:25 to first crack](docs/pictures/roast.webp)
 
 *"A working screen for the person who roasts coffee in a small roastery, 14 batches a day on one machine. They have to see while they work whether this batch is going right and what comes next."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/roast/)
@@ -38,11 +42,11 @@ Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues
 
 *"Website for a small public observatory run by volunteers. People book an evening at the telescope, and they are disappointed when it is cloudy."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/observatory/)
 
-**The small windows are designed too.** These three have 67, 51 and 68 places and cases, from the refused card to the cloudy evening, and each one opens.
+**The small windows are designed too.** The charging app, the roastery and the observatory have 67, 51 and 68 places and cases, from the refused card to the cloudy evening, and each one opens.
 
 ![Six small windows: a refused card, a parking fee, a silent probe, a stopped batch, an evening that is full, a red pass for the dark](docs/pictures/windows.webp)
 
-Made by agents that worked with version 1.3.0, one request and one attempt each. Names, places, prices and figures are sample data. The Moon is by NASA's Scientific Visualization Studio.
+Made by agents that worked with version 1.3.0, one request and one attempt each; the cat app went back once with three remarks. Names, places, prices and figures are sample data. The cat is from the WordPress Photo Directory, CC0, the Moon by NASA's Scientific Visualization Studio.
 
 ## What it covers
 
