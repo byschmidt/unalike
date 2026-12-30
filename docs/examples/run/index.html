@@ -252,8 +252,8 @@
 
   /* the bench: one winter over the whole width, three screens hang from their days */
   .bench { position: relative; border-radius: var(--r-tile); background: var(--tile); padding: 14px 12px 12px; }
-  .stand { position: relative; display: grid; grid-template-columns: 350px minmax(0, 1fr) 350px 350px; gap: var(--seam); margin-top: 10px; }
-  .stand > :nth-child(1) { grid-column: 1; } .stand > .deal { grid-column: 2; grid-row: 1; } .stand > .now { grid-column: 3; } .stand > .last { grid-column: 4; }
+  .stand { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); margin-top: 10px; }
+  .stand .phone { overflow: clip; }
 
   /* the winter as an instrument */
   .winter { position: relative; --unit-h: 3.6px; margin-inline: 14px; font-variant-numeric: tabular-nums; }
@@ -306,7 +306,7 @@
   .big { display: flex; align-items: baseline; gap: 8px; font: 300 7.5rem/.8 var(--display); letter-spacing: -0.06em; margin-left: -0.05em; font-variant-numeric: tabular-nums; }
   .big span { font: 400 var(--size-lead)/1.2 var(--text); letter-spacing: -0.01em; }
   .big.mid { font-size: 5.25rem; }
-  .screen p.big, .over p.big, .deal p.big { line-height: .8; }
+  .screen p.big, .over p.big { line-height: .8; }
 
   /* the shoe stands on the week */
   .shoe { position: relative; height: 196px; margin-top: 2px; z-index: 3; pointer-events: none; flex: none; }
@@ -378,10 +378,6 @@
   .ghost, .week li .ghost { color: transparent; border-radius: 10px; background: var(--well); }
   .screen ::placeholder { color: var(--quiet); }
 
-  .deal { align-self: end; padding: 0 20px 22px 12px; max-width: 330px; }
-  .deal .big { font-size: 8.75rem; margin-bottom: 20px; }
-  .deal p { font-size: var(--size-lead); line-height: 1.32; letter-spacing: -.01em; }
-  .deal p + p { font-size: var(--size-text); color: var(--soft); margin-top: 8px; line-height: 1.42; letter-spacing: 0; }
 
   .mini { display: flex; align-items: end; gap: 3px; height: 96px; } .mini i { flex: 1; height: calc(var(--m) / 22 * 100%); border-radius: 2px 2px 0 0; background: var(--on-invert); } .mini i.skip { background: none; border: 1px dashed var(--faint); } .mini i.q { background: var(--accent); }
   .offer { margin: 0 -10px; padding: 16px 14px 8px; border-radius: 22px; background: color-mix(in oklch, var(--invert), var(--on-invert) 12%); }
@@ -389,7 +385,7 @@
   .push-note { margin: 26px -8px 0; padding: 14px 14px 8px; border-radius: 24px; background: color-mix(in oklch, var(--invert), var(--on-invert) 14%); }
   .push-note .twin { grid-template-columns: 1fr 1fr; margin-top: 12px; }
 
-  .more { padding: 46px 14px 16px; } .more h2 { font-size: clamp(2.4rem, 3.3vw, 3.7rem); letter-spacing: -.04em; line-height: 1.04; } .more h2 span { color: var(--quiet); }
+  .more { padding: 46px 14px 16px; } .more h2 { font-size: min(3vw, 3.4rem); letter-spacing: -.04em; line-height: 1.04; } .more h2 span { color: var(--quiet); } .more { display: flex; justify-content: space-between; align-items: last baseline; gap: 24px 48px; } .more p { flex: 0 0 19rem; line-height: 1.42; color: var(--soft); } .more p b { color: var(--ink); }
   .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); }
   .four .phone { height: 744px; overflow: clip; }
   .foot { display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: space-between; padding: 18px 14px 0; font-size: var(--size-small); color: var(--soft); }
@@ -397,9 +393,12 @@
   .note { z-index: 40; }
 
   @media (min-width: 1300px) {
-    .now .shoe { height: 236px; } .now .shoe img { width: 650px; right: -26px; bottom: -44px; }
+    .now .shoe { height: 236px; } .now .shoe img { width: min(124%, 28rem); min-width: 27rem; right: -46px; bottom: -36px; }
   }
-  @media (min-width: 1300px) and (max-width: 1400px) { .stand { grid-template-columns: 326px minmax(0, 1fr) 326px 326px; } .top h1 { font-size: 3.3vw; } .now .shoe img { width: 560px; bottom: -40px; } .deal .big { font-size: 7rem; } .deal { padding-right: 0; } }
+  @media (min-width: 1300px) and (max-width: 1400px) { .top h1 { font-size: 3.3vw; } }
+
+  @media (min-width: 1300px) { .stand .say { font-size: calc(var(--size-say) * .97); } .four .shoe img { width: 392px; right: -44px; bottom: -32px; } }
+  @media (min-width: 1300px) and (max-width: 1439px) { .stand .say, .four .say { font-size: calc(var(--size-say) * .85); } .now .shoe { height: 216px; } .now .shoe img { min-width: 0; width: 25rem; } .over .press { padding-inline: 14px; } }
 
   /* below that the app itself, one screen at a time */
   @media (max-width: 1299px) {
@@ -446,13 +445,13 @@
     <div class="stand">
       <div class="phone" data-phone="A" data-home="set-up"></div>
       <div class="phone now" data-phone="B" data-home="today"></div>
+      <div class="phone" data-phone="D" data-home="run"></div>
       <div class="phone last" data-phone="C" data-home="march"></div>
-      <aside class="deal"><p class="big">£12</p><p>once, on 1 March, and only if you are still running.</p><p>Quit before that and it was free. We would rather have the £12.</p></aside>
     </div>
   </section>
-  <section class="more"><h2><span>Skipping is allowed.</span> Quitting comes with a return date.</h2></section>
+  <section class="more"><h2><span>Skipping is allowed.</span> Quitting comes with a return date.</h2><p><b>£12, once.</b> On 1 March, and only if you are still running. Quit before that and it was free. We would rather have the £12.</p></section>
   <div class="four">
-    <div class="phone" data-phone="D" data-home="run"></div>
+    <div class="phone" data-phone="H" data-home="done"></div>
     <div class="phone" data-phone="E" data-home="not-today"></div>
     <div class="phone" data-phone="F" data-home="quit" data-under="settings"></div>
     <div class="phone" data-phone="G" data-home="today-after-nine-days"></div>
@@ -732,7 +731,7 @@ class Phone {
 const note = (t, b, u) => notice(t, b, u);
 let quiet = false;
 const phones = $$('.phone').map((e) => new Phone(e)), by = Object.fromEntries(phones.map((p) => [p.el.dataset.phone, p]));
-const news = () => { $('#news').innerHTML = `<span>You usually quit running in ${mon(P.mean)}.</span> <b>So ${mon(P.mean)} is the easy part.</b>`; $('#band').innerHTML = winter() + `<i class="pole" style="--x:0"></i><i class="pole" style="--x:${X(P.today)}"></i><i class="pole" style="--x:100"></i>`; const b = $('.phone.now').getBoundingClientRect(), k = $$('.pole')[1], x = k.getBoundingClientRect().left; k.hidden = x < b.left + 30 || x > b.right - 30; $('#band').setAttribute('role', 'img'); $('#band').setAttribute('aria-label', says()); };
+const news = () => { $('#news').innerHTML = `<span>You usually quit running in ${mon(P.mean)}.</span> <b>So ${mon(P.mean)} is the easy part.</b>`; $('#band').innerHTML = winter() + `<i class="pole" style="--x:0"></i><i class="pole" style="--x:${X(P.today)}"></i><i class="pole" style="--x:100"></i>`; const b = $('[data-phone=D]').getBoundingClientRect(), k = $$('.pole')[1], x = k.getBoundingClientRect().left; k.hidden = x < b.left + 30 || x > b.right - 30; $('#band').setAttribute('role', 'img'); $('#band').setAttribute('aria-label', says()); };
 const tell = (from) => { P = plan(); news(); if (!single()) for (const p of phones) if (p !== from) p.draw(); };
 
 const NOW = { run: 22, 'run-walking': 82, 'run-paused': 82, 'run-time-is-up': 240, 'end-this-run': 82, 'done-short': 82 };

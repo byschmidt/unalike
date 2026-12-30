@@ -46,7 +46,7 @@ Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues
 
 ![Six small windows: a refused card, a parking fee, a silent probe, a stopped batch, an evening that is full, a red pass for the dark](docs/pictures/windows.webp)
 
-Made by agents that worked with version 1.3.0, one request and one attempt each; the cat app went back once with three remarks. Names, places, prices and figures are sample data. The cat is from the WordPress Photo Directory, CC0, the Moon by NASA's Scientific Visualization Studio.
+Made by agents that worked with version 1.3.0, one request and one attempt each; the cat app and the running app went back once after remarks. Names, places, prices and figures are sample data. The cat is from the WordPress Photo Directory, CC0, the Moon by NASA's Scientific Visualization Studio.
 
 ## What it covers
 
