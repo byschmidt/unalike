@@ -15,7 +15,7 @@
  * for advertising, and tell the client where every picture came from.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, appendFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -119,4 +119,4 @@ const main = async () => {
   console.log(shots.length ? `\nOpen the sheet and choose with your eyes:\n  ${shots.join('\n  ')}\nThen: node photo.mjs --take 3,11${opt.to ? ` --to ${opt.to}` : ''}` : `\nNo browser here: open ${pathToFileURL(page)} yourself, then --take the numbers.`);
 };
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) await main();

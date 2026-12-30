@@ -17,9 +17,9 @@ The room is black, one thing is lit. Few words, a lot of dark, and an edge of li
 
 ## Three first screens
 
-**The horizon.** The edge of a very large dark sphere crosses the screen at 62% of its height with light behind it (`horizon`). The sentence stands above it in the middle or at the left, two tones, one white button. It needs no photograph and suits a launch, a sound, a service at night.
+**The horizon.** The edge of a very large dark sphere crosses the screen at 62% of its height with light behind it (`horizon`). The sentence stands above it in the middle or at the left, one white button. It needs no photograph and suits a launch, a sound, a service at night.
 
-**The object.** The thing on the axis, wider than two thirds of the screen, its foot cut by the fold. The sentence above it on the black, 120 to 140 px, in two tones. One flag on the detail that makes it special. In the lower corners, on its floor, two lines of facts at the left and the act at the right: the free times, the price, one button.
+**The object.** The thing on the axis, wider than two thirds of the screen, its foot cut by the fold. The sentence above it on the black, 120 to 140 px. One flag on the detail that makes it special. In the lower corners, on its floor, two lines of facts at the left and the act at the right: the free times, the price, one button.
 
 **The number.** One figure of 240 px, the unit small, one sentence. Then the next chapter. Good for a machine whose argument is a measure: 14 hours, 38 dB, 0.2 mm.
 

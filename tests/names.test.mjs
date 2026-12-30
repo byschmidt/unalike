@@ -11,12 +11,7 @@ const css = read('assets/kit.css') + read('assets/base.css');
 const parts = [...read('assets/kit.css').matchAll(/^\/\* -+ ([A-Z]+)(?::| -)/gm)].map((m) => m[1].toLowerCase());
 
 test('typefaces in the tables exist and speak the scripts they claim', () => {
-  const [, byLook, tables] = read('references/typefaces.md').match(/## By look([\s\S]*?)\n## [\s\S]*?(### Text and interface[\s\S]*)/);
-  for (const row of byLook.match(/^\| [A-Z].*$/gm).slice(1)) {
-    const [, latin, cyrillic] = row.split('|').slice(1).map((c) => c.trim());
-    for (const name of latin.split(', ')) assert.ok(font(name), `${name} is not in FONTS`);
-    for (const name of cyrillic.split(', ')) assert.ok(font(name)?.cyrillic, `${name} has no Cyrillic`);
-  }
+  const [, tables] = read('references/typefaces.md').match(/(### Text and interface[\s\S]*)/);
   const rows = tables.match(/^\| (?!Family|---).*$/gm).map((r) => r.split('|').slice(1, -1).map((c) => c.trim()));
   assert.ok(rows.length >= 60);
   for (const [name, , , , scripts] of rows) {

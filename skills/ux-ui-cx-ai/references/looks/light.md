@@ -11,13 +11,13 @@ A pale room and one field of light with fine grain. The light is the only colour
 | Room | 96.5% light with a breath of violet or the accent's opposite; tiles 99% |
 | The field | one per screen, from 30 to 100% of it. Neighbouring hues, 20 to 60 degrees apart, light end 97%, strong end 68 to 76%, grain at 28 to 40% |
 | Corners | 36 px, parts 22, controls round |
-| Headline | 68 to 84 px, weight 400, line height 1.06, two tones |
+| Headline | 68 to 84 px, weight 400, line height 1.06 |
 | Figure on the light | 96 to 144 px, weight 300, almost black in the accent's hue |
 | Space | generous: 28 px inside tiles, half of the screen may stay empty |
 
 ## Three first screens
 
-**Somebody listens.** An orb of 420 to 560 px, right of the middle or behind the lower half of the headline. Left the sentence, two tones. At the foot, in the middle, the prompt, 640 px wide, with three ready questions above it. The orb answers: calm while waiting, tighter while listening, brighter when the answer comes.
+**Somebody listens.** An orb of 420 to 560 px, right of the middle or behind the lower half of the headline. Left the sentence. At the foot, in the middle, the prompt, 640 px wide, with three ready questions above it. The orb answers: calm while waiting, tighter while listening, brighter when the answer comes.
 
 **The day as light.** The field fills the screen as a sky (`light dawn`) and stands for the hour or the result. On its calm part one figure and one sentence, below it a curve over the day, a white tile hanging over the edge with the next step.
 

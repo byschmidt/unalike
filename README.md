@@ -2,26 +2,32 @@
 
 A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
-![Four phone screens of a bike hire app: choosing a bicycle by height, the way to the stand, minutes left on the ride, the finished hire](docs/bikes.webp)
+![A lit swimming pool at night whose steps carry the words ankle, shin, knee, thigh, hip and waist in their tiles](docs/swim.webp)
 
-*"An app for renting bikes, make a design."*
+*"Swimming lessons for adults who never learned. They are ashamed."*
 
-![The morning screen of a manager with forty flats: a scale of the day, three late cleans first, one lit card with the next step](docs/flats.webp)
+![Three hundred yarns hanging from one knitting needle, longer strands for more stock](docs/wool.webp)
 
-*"A working screen for a manager who runs 40 short-let flats. She has to know within a minute what today brings."*
+*"Wool shop in a small town, 300 yarns. People want to see what we have before they drive over."*
 
-![A yellow poster page with a clock at 9:06 and a slider for the number of people in the office](docs/espresso.webp)
+![A doormat in front of a shut door that reads: open for 85 pounds](docs/locks.webp)
 
-![The same firm with a photograph of a green espresso machine, cut out of its background](docs/espresso-photo.webp)
+*"Locksmith, day and night, just me. People stand outside their door and are afraid of being ripped off."*
 
-*"One page website for two people in Leeds who service and rent espresso machines." One request, made twice: without photographs and with a free one.*
+![The front desk of a vet practice: waiting time as rolls of bandage, one blue strip for the cat that must not wait](docs/vet.webp)
 
-All four were made by agents that worked with this skill. The espresso pages are first results. The bike app was then put into English, and the flats screen was translated and revised once after a remark about its colour. Requests are shortened, names and figures are sample data. The photograph is CC0, from the [WordPress Photo Directory](https://wordpress.org/photos/photo/97767858db/).
+*"Start screen for a vet practice: who is waiting, who is next, which animal must not wait."*
+
+![Four more first screens: a chimney sweep, a night bakery, a river ferry, a chess club](docs/four.webp)
+
+*A chimney sweep, a night bakery, a car ferry, a chess club.*
+
+First screens by agents that worked with this skill, one attempt each, nobody chose between versions. The pool and the doormat were rendered with Blender. Requests are shortened; names, prices and figures are sample data.
 
 It covers four disciplines that usually live in separate tools:
 
 - **UX**: flows, forms, navigation, every state from empty to offline
-- **UI**: eight finished looks, type, colour, layout, pictures, movement, code
+- **UI**: ideas, type, colour, layout, pictures, movement, code
 - **CX**: the journey around the screen, emails, support, waiting, cancelling
 - **AI**: assistants and agents that people can check, correct and stop
 
@@ -64,15 +70,21 @@ It answers in your language.
 
 ## What it does differently
 
-**The subject decides what you see, a finished look decides how it is made.** The largest thing on the screen is the real object, number, plan or sentence of your business, and never a costume of it. Ground, type, corners, light and spacing come from one of eight contemporary looks whose values were worked out beforehand, with contrast proven at every hue. Hue, greys, typeface, corners and density are then moved until it belongs to you.
+**A mood board before a page.** For a new product the skill first builds a board in your browser: two or three rough first screens, each with another idea from your subject. You choose one, then palette, typeface, form, rhythm, movement and pictures inside it, and see each change at once. The board makes a short brief, and that is what gets built. Nobody there to choose? Say "decide for me".
 
-**It starts at a level and not at zero.** Twenty-eight small parts, such as a figure at 140 px, a time strip, a scale with ticks, a field of light with grain, a pane of glass, a device around your real screen, are written, tested and take on the character of the look. Layouts come with measures, movement with curves and durations.
+**Chance against habit.** A model that chooses from its own list takes the same entry nearly every time, and a thousand pages get one face. So a small script deals the starting points: where to look for the idea, whose eyes to use, a colour, a surface, a voice for the type. It also forbids one cliché of your trade and one habit of this skill per project, and one habit for good.
 
-**It does not always pick its own favourite.** A model that chooses from its own list nearly always takes the first entry, and every project drifts to the same place. So you choose, a small script draws, or two first screens are built and compared.
+**It remembers its earlier works.** Idea, ground, typeface and layout of the last projects are kept in `~/.ux-ui-cx-ai/works.json` on your computer, so that the next one differs. `UX_WORKS=off` keeps nothing, `cards.mjs forget` empties the list.
+
+**The idea does the work.** The picture is the interface: an open washing machine door means free, a lid on a plate means checked by a second person. An idea that stops below the first screen is not finished.
+
+**Loose ends are found by a program.** For everything that changes hands, `ends.mjs` reads the flow and names states nobody sees and people who must act on something they never learn.
+
+**Somebody else reads it cold.** Where the tool has helpers, a fresh one gets the page without any explanation, says what it understands and walks the main path and the unlucky one. One author builds; helpers never build in pieces.
 
 **It looks at its work.** `look.mjs` renders the page at phone and desktop width, takes screenshots and measures contrast against what is really behind the text, target sizes, line length, sideways scrolling, missing names, fonts that never arrived, frames in frames. The model has to open the pictures.
 
-**There is an order of who wins.** Honest and accessible first, then your brief and your design system, then the job, then the look. If you ask for violet gradients and glass, you get them, well made and without a lecture.
+**There is an order of who wins.** Honest and accessible first, then your brief and your design system, then the job, then the idea. If you ask for violet gradients and glass, you get them, well made and without a lecture.
 
 **The awkward cases are designed too.** Nothing found, card declined, offline, someone else changed it, the model was wrong.
 
@@ -84,20 +96,21 @@ It answers in your language.
 skills/ux-ui-cx-ai/
   SKILL.md               the order of work, precedence, final questions
   references/
-    direction.md         choosing a look           looks/        eight recipes
+    direction.md         ideas and their dress     looks/        recipes, only on request
     craft.md             composing a screen        layouts.md    skeletons with measures
     patterns.md          known good ways to        motion.md     movement
-                         solve a need              pictures.md   photographs, objects, light
+                         solve a need              pictures.md   photographs, drawing, 3D
     flow.md              UX                        journey.md    CX
     ai.md                AI features               data.md       tables, charts, dashboards
     access.md            access, iOS, Android,     build.md      code, tokens, systems
-                         languages                 typefaces.md  68 free families
+                         languages                 typefaces.md  free families
     review.md            how to review             present.md    pitch, spec, handoff
     rules.md             100 checkable rules
     sources.md           where the numbers come from, and popular claims without evidence
-  scripts/               start, look, photo, color, draw, lint, pack: Node 22, nothing to install
+  scripts/               mood, cards, ends, start, look, photo, color, draw, lint, pack:
+                         Node 22, nothing to install
                          cutout: takes things out of their photographs, on a Mac
-  assets/                looks, parts and their script, the level sheet, a template for decisions
+  assets/                the mood board, parts and their script, a template for decisions
 evals/                   the cases it is tested with
 ```
 
@@ -118,9 +131,21 @@ node skills/ux-ui-cx-ai/scripts/color.mjs roles "#0f766e"
 ## What it cannot do
 
 - It does not replace five conversations with people who will use the thing. It says so in its answers.
+- Next to the same model without it, it is better more often than not, and not always. See below.
 - It cannot take photographs. It finds free ones and says which of them stand in for your own, or it designs without.
 - It takes longer than "make me a landing page". Thinking, looking and repairing cost time and tokens.
 - For a component in an established design system you may not need it. For a chart library, a logo or an illustration, take something else.
+
+## How it was tested
+
+Eight new subjects, each built twice from the same request by the same model, once with the skill and once without. Two judges per pair saw anonymous copies: one for the look, one who used the pages.
+
+| | With the skill | Without |
+|---|---|---|
+| Look, 8 votes | 5 | 3 |
+| Use, 8 votes | 6 | 2 |
+
+Most margins were small. The judges were models and not people, and eight subjects are few. The same trial showed that works with the skill had begun to share a colour and a typeface; the dealing described above was made after that and checked on ten further first screens, some of which you see at the top. The skill was not judged against the bare model again after that change.
 
 ## Contributing
 

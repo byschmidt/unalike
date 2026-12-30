@@ -40,7 +40,7 @@ Lines rise out of hidden edges, 90 ms apart, 880 ms each. Pictures open like a s
 
 ## On a phone
 
-The word breaks into two or three lines and stays at 22 to 28% of the width per letter group, 88 to 120 px. Columns stack, the index keeps its size at 40 px. Do not shrink the whole poster: set it again.
+The word breaks into two or three lines and stays at 22 to 28% of the width per letter group, 88 to 120 px. Columns stack, the index keeps its size at 40 px. Do not shrink the whole poster: set it again, with a `--size-display` of its own for the phone, because the token stops at about 60 px.
 
 ## Falls apart when
 

@@ -11,7 +11,7 @@
  *
  * Exit code is 0 unless --strict is given and something marked "fix" was found.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, realpathSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -115,6 +115,6 @@ const main = (argv) => {
   }
   return argv.includes('--strict') && hits.some((h) => h.weight === 'fix') ? 1 : 0;
 };
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try { process.exitCode = main(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exitCode = 2; }
 }

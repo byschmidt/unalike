@@ -2,7 +2,7 @@
 
 Open this when someone shows you a screen, a page, a flow or a file and wants to know what to do about it. A review changes nothing in the files. Its worth is measured by what gets fixed afterwards, not by the number of remarks.
 
-Contents: [Before you start](#before-you-start), [Walk it first](#walk-it-first), [Then measure](#then-measure), [Then the rules](#then-the-rules), [Rank by harm](#rank-by-harm), [Write the finding](#write-the-finding), [The report](#the-report), [Special cases](#special-cases), [How reviewers go wrong](#how-reviewers-go-wrong)
+Contents: [Before you start](#before-you-start), [Walk it first](#walk-it-first), [Then measure](#then-measure), [Then the rules](#then-the-rules), [Rank by harm](#rank-by-harm), [Write the finding](#write-the-finding), [The report](#the-report), [Special cases](#special-cases), [Read cold](#read-cold), [How reviewers go wrong](#how-reviewers-go-wrong)
 
 ## Before you start
 
@@ -40,7 +40,7 @@ If it runs, run it:
 
 Numbers end arguments: "3.1:1, needs 4.5:1" is not a matter of taste. But the scripts only point. Confirm each point in the picture before you report it.
 
-Is the question how good it looks? Put the screenshot beside [level.webp](../assets/level.webp), read the line `finish` and go down the table at the top of [craft.md](craft.md#the-level-in-numbers). It turns "looks dated" into "nine boxes with borders and shadows, the largest text is 32 px in bold, blue in fourteen places", and each of these has a value to put in its place.
+Is the question how good it looks? Read the line `finish` and go down the table [Finish in numbers](craft.md#finish-in-numbers). It turns "looks dated" into "nine boxes with borders and shadows, eleven sizes, blue in fourteen places", and each of these has a value to put in its place.
 
 ## Then the rules
 
@@ -133,6 +133,18 @@ If somebody asks for the fixes too, make them in this order and stop after each 
 **Your own work.** You are the worst reviewer for it. Hand the screenshots, the sentence of purpose and the rules to a separate agent if you can, without telling it what you think of the result.
 
 **A competitor or a well-known product.** Judge what can be seen, not what you suppose about their goals. Their numbers are unknown to you.
+
+## Read cold
+
+For a separate reader who did not build it and gets no reasons. It opens the screenshots and the running file, changes nothing, and writes before it reads any text of the project:
+
+1. **Three glances.** After one second: what is this? After five: what can I do here? After a minute: what do I remember?
+2. **The idea.** Name it in one sentence. Where on the page does it stop? With the words covered, which part could belong to somebody else?
+3. **Two walks.** First write the steps of the main job, with what should be visible after each, then do them. Then the same as the unlucky one: the person who is away, the case that turns out worse, the answer that is no. Say how sure you were at each step.
+4. **The daily work.** Who keeps this running, how often, with what device, and would they still do it in March?
+5. **Up to eight faults**, worst first, each with the place where it can be seen. Try each one a second time before you write it down; what does not happen again is struck.
+
+The builder then repairs what is true and says what was left on purpose. Two rounds at most: later rounds polish and do not improve.
 
 ## How reviewers go wrong
 

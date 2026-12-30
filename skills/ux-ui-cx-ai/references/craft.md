@@ -1,28 +1,23 @@
 # Craft: how the screen is put together
 
-Open this when you compose and build. The direction says what the screen is about and which look it wears; this file brings it to the level where people think a studio made it. Rules served: L, T, C, I and D.
+Open this when you compose and build. The direction says what the screen is about and what carries it; this file is about making it well. Rules served: L, T, C, I and D.
 
-Contents: [The level in numbers](#the-level-in-numbers), [Compose](#compose), [Ways to open a page](#ways-to-open-a-page), [Work screens](#work-screens), [Type](#type), [Numbers](#numbers), [Space](#space), [Shape and depth](#shape-and-depth), [Colour at work](#colour-at-work), [Charts as instruments](#charts-as-instruments), [Dark](#dark), [Icons](#icons), [Parts and their sizes](#parts-and-their-sizes), [The last tenth](#the-last-tenth)
+Contents: [Finish in numbers](#finish-in-numbers), [Compose](#compose), [Ways to open a page](#ways-to-open-a-page), [Work screens](#work-screens), [Type](#type), [Numbers](#numbers), [Space](#space), [Shape and depth](#shape-and-depth), [Colour at work](#colour-at-work), [Charts as instruments](#charts-as-instruments), [Dark](#dark), [Icons](#icons), [Parts and their sizes](#parts-and-their-sizes), [The last tenth](#the-last-tenth)
 
-## The level in numbers
+## Finish in numbers
 
-The distance between a decent page and a very good one is mostly a matter of values. `look.mjs` prints yours in the lines `first`, `finish` and `corners`.
+Values, not a style. They hold for a poster in one word as for a timetable. `look.mjs` prints yours in the lines `first`, `finish` and `corners`.
 
-| | Looks like everybody's | At the level |
+| | Undecided | Decided |
 |---|---|---|
-| Largest text on the first screen | 32 to 48 px, weight 700 | 64 to 250 px, weight 300 to 500, line height 0.86 to 1.05, tracking -0.035 to -0.05em |
-| The number that matters | 24 to 36 px, bold | 96 to 180 px, light, its unit a fifth of the size |
-| Sizes | 14, 16, 18, 20, 24, 32, 40 | 13, 15, 19, 28 and then a jump to 72 or more |
-| Tiles | white, border and shadow, 24 px apart | 3 to 7% lighter or darker than the ground, 4 to 10 px apart, no border, no shadow |
-| Colour | the accent on buttons, icons, links, badges and tints | one colour in one or two places, 3 to 10% of the first screen, counting only strong colour, as `look.mjs` does. Or, on a page and never in a tool, it floods one whole block |
-| Corners | 6 here, 8 there, 12, 16 | one decision for the product: 0, 14 or 28 px and more, inner ones smaller by the gap |
-| The fold | a first screen that ends neatly | something large is cut by it |
-| Pictures | several, small, rounded | one, over 50 to 100% of the screen, or none |
-| Charts | frame, grid, legend, five colours | marks 1 to 2 px wide, names on the lines, today black, the future hatched |
-| Headline | says what we are | says what is new, in two tones |
-| Buttons | three alike | one filled, near-black or in the accent, the others text |
-
-These are goals to come near, not a costume. A settings page needs the tiles, the four sizes and the single colour, and no 180 px number.
+| Largest thing on the first screen | a little larger than the rest | five times the running text or more on a tool, eight or more on a front door. It may be a picture, a plan, a word |
+| Sizes | 14, 16, 18, 20, 24, 32, 40 | four to six, with one clear gap between reading and showing |
+| Weight | 600 and 700 everywhere | chosen for the voice, thin or black, and the same on every screen |
+| Separation | border, shadow and gap at once | one means per page: space, tone, line or form |
+| Colour | the accent on buttons, icons, links and badges | as many colours as meanings, each in its places |
+| Corners | 6 here, 8 there, 12, 16 | one decision for the product, inner ones smaller by the gap |
+| Pictures | several, small, unrelated | one series, one light, or none |
+| Buttons | three alike | one leads, the others are quieter |
 
 ## Compose
 
@@ -30,9 +25,27 @@ These are goals to come near, not a costume. A settings page needs the tiles, th
 
 **One thing properly big.** Most weak screens are medium everywhere. Take the middle from the direction and make it two to ten times larger than feels normal: the number, the object, the plan, the sentence. Then make the rest quieter than feels natural. On a front door the largest text is eight to fifteen times the running text; on a work screen four to nine times.
 
-**One tile carries the screen.** In a grid the main tile takes 7 or 8 of 12 columns and twice the height of the others. Equal tiles say that nobody decided.
+**One part carries the screen.** In a grid it takes 7 or 8 of 12 columns and twice the height of the others. Equal parts say that nobody decided.
 
-**Say the news in two tones.** What is known stands in `--quiet`, what is new in `--ink`, in one sentence and one size: "Eight lanes are open. Lane three closes at noon." A second line may step in by 1.5em. This costs nothing and replaces headline, subline and badge.
+**Say what is new.** "Lane three closes at noon" beats "Welcome to our pool". One sentence, one size.
+
+**Make the idea the interface.** An idea shown in a picture above ordinary rows and buttons is decoration. Cover the picture: do the list, the choice, the state and the button still come from it? A shelf that is menu, catalogue and basket passes; a quilt lying on a common tracker does not. Understood in a second, or it is a riddle.
+
+**The idea never costs order or speed.** Dates run in date order, names in the alphabet, the next thing stands first. A tool answers its main questions in one view, without scrolling, and says what will go wrong and what to do now: "Kit is 25 minutes short, give the trousers to Maureen". Counting is not yet an answer.
+
+**What can hurt is the largest.** An allergy, a dose, a closing time, a machine that is out of order: large, heavy, never cut, on the thing itself and not only in a banner. Two dangers at once are both in view, the worse one first. What the person can meet, they can report: no list of two prepared cases.
+
+**Answer while they are still answering.** Every choice narrows real things in front of the person: 34 fit, then 4, then 1. A form that shows nothing until it is sent is the last resort. And whoever has to wait gets an hour: "You get a yes or a no by Thursday, 18:00". "We are looking into it" makes people call.
+
+**One step is the peak.** Every way has a moment it is made for: the seeds go back, the baby changes hands, the machine is free. Name it, and make it the simplest and the best drawn step of all. It starts empty and fills by what the person does.
+
+**Invented facts are marked where they stand**, price by price, so that none goes live by accident.
+
+**The phone gets its own composition.** Not one item and a sliver of the next: two or three in a row at true size, or a list. What people came to do stays in reach.
+
+**The last part is the point.** Booking, paying, sending come at the end and get as much care as the top: what was chosen is in view, the people behind it appear, no empty field of colour. What only the owner uses has its own address.
+
+**Carry the idea to the foot of the page.** Look at the scenes one by one with the words covered. A part that shows only headings, thin lines and white space has lost it: give the idea a job there (it sorts, counts, closes, points, holds the form) or take the part away.
 
 **Build on one strong edge.** One left line holds headings, text and controls. Let one element break it on purpose. If three break it, there is no edge.
 
@@ -77,17 +90,20 @@ Tables, dashboards and charts in depth: [data.md](data.md).
 
 ## Type
 
+A usual set for a neutral grotesque. Serif, slab, narrow and heavy faces have their own: look at the real words.
+
 | Role | Size on the web | Weight | Line height | Tracking |
 |---|---|---|---|---|
 | Poster | 11 to 16vw | 400 to 600 | 0.84 to 0.92 | -0.05em |
-| Display | 64 to 120 px, fluid, two lines | 300 to 500 | 0.95 to 1.05 | -0.035 to -0.045em |
-| Figure | 96 to 180 px, up to 300 on a stage | 200 to 300 | 0.92 | -0.055em |
+| Display | 64 to 120 px, fluid, two lines | 300 to 800 | 0.95 to 1.05 | -0.035 to -0.045em |
+| Figure | 72 to 180 px | 200 to 700 | 0.92 | -0.055em |
 | Title | 28 px | 400 | 1.1 to 1.2 | -0.025em |
 | Lead, titles of tiles | 19 px | 400 to 500 | 1.25 to 1.35 | -0.015em |
 | Text in a product | 15 px, 16 to 17 on phones | 400 | 1.4 to 1.5 | 0 |
 | Long reading | 17 to 19 px | 400 | 1.5 to 1.6 | 0 |
 | Small print | 13 px, never less than 12 | 400 | 1.4 | 0 |
 
+- **Set the text for its readers.** The table suits people who sit close and see well. When most of them are over 60, or read outdoors, standing, in gloves or in a hurry, text is 18 to 20 px, small print 16, buttons 56 px high. Give the tokens these values once at the top; the large sizes stay as they are, and a screen carries less.
 - **Six sizes are enough**: small, text, lead, title, display, figure. Between title and display there is a gap, and the gap is what makes it look designed.
 - **Light means large.** Weight 300 from 48 px, 200 from 120 px. Below 24 px stay at 400 and 500. Three weights at most.
 - **Tight means large.** Tracking belongs to the typeface: check pairs like "rn", "ll", "To" at the real size. Tight tracking also eats the spaces between words; give them back with `word-spacing` (the part `statement` does it).
@@ -145,7 +161,7 @@ Two scales that never mix. **Inside**: 4, 8, 12, 16, 24. **Between**: 6 or 8 for
 | `--accent`, `--on-accent`, `--accent-ink` | the one signal as area, text on it, the signal as text |
 
 - **Selected is inverted.** Black and white swap. It is stronger than a tint, needs no second colour and works without seeing colours.
-- **Buttons are black** (or white in the dark) in most looks, so that the accent stays free for the news.
+- **The main button** is the strongest thing people can press. Its colour comes from the palette, and black only if black belongs to it.
 - Text on a bright accent is near-black in the accent's own hue. White on orange, lime, pink or sky fails.
 - States come from the same colour: hover moves lightness by about 0.04 in OKLCH, pressed by 0.08. Disabled lowers contrast and says why.
 - `color-mix(in oklch, var(--accent) 12%, var(--tile))` gives tints that belong together.

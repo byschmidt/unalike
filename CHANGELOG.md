@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+The skill no longer hands out a finished look. It asks, deals, compares and remembers, so that two projects do not come out alike.
+
+- A mood board as the first step: two or three rough first screens with different ideas, then palette, typeface, form, rhythm, movement and pictures, all seen live.
+- `cards.mjs` deals starting points for ideas, a colour, a surface and a voice for the type, forbids one cliché of the trade and one habit of the skill, and compares with earlier works on your computer.
+- `ends.mjs` reads a flow and finds loose ends.
+- A cold read by a fresh helper before the hand-over.
+- `start.mjs --ground --accent --font` starts from your own palette. The eight looks are still there for whoever asks for one.
+- New advice from blind trials: the idea is the interface, answers while people are still choosing, a promised hour, the largest type for what can hurt, the last part of the page as good as the first.
+- Drawing, Blender and Three.js: when they are worth it and how to check them.
+- The level sheet and the headline in two tones are gone.
+- About forty more typefaces, all checked with Google Fonts.
+- `color.mjs`, `lint.mjs`, `photo.mjs` and `pack.mjs` did nothing when the skill was installed as a link. They work now.
+
 ## 1.0.1
 
 - Everything is in English now. The skill still answers in your language.

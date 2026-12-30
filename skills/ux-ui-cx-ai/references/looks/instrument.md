@@ -11,14 +11,14 @@ A clean bench with good tools on it. Quiet light grey, tiles a shade lighter, bl
 | Ground, tile, raised | 91, 96 and 99% light, almost neutral. The step in tone is the only separation: no frames, no shadows |
 | Seam and padding | 6 px between tiles, 24 px inside, 10 to 28 px at the window's edge |
 | Corners | tiles 28 px (squircle where the browser can), parts 12, controls round |
-| Headline | 64 to 76 px, weight 300, line height 1.02, tracking -0.04em, two tones |
+| Headline | 64 to 76 px, weight 300, line height 1.02, tracking -0.04em |
 | The figure | 120 to 150 px, weight 300, unit at 19 px beside its foot |
 | Text | 15 px, titles of tiles 19 px in weight 500, small print 13 px |
 | Hot colour | 3 to 8% of the first screen, in one lit card and in marks for what is late |
 
 ## Three first screens
 
-**News, then the bench.** Navigation as a floating bar in the middle of the top line. Below it, at the left edge, the news in two tones and two lines: what is known, quiet; what needs somebody, black. Then a seam of tiles: 8 of 12 columns, 440 to 480 px high, for the working part on its real scale (hours, metres, floors); 4 of 12 for the one lit card with a figure, one sentence and one glass pane holding the action. The next row starts above the fold and is cut by it.
+**News, then the bench.** Navigation as a floating bar in the middle of the top line. Below it, at the left edge, the news and two lines: what is known, quiet; what needs somebody, black. Then a seam of tiles: 8 of 12 columns, 440 to 480 px high, for the working part on its real scale (hours, metres, floors); 4 of 12 for the one lit card with a figure, one sentence and one glass pane holding the action. The next row starts above the fold and is cut by it.
 
 **One instrument.** A single tile over the full width, 600 to 680 px high, with the object, plan or curve in the middle and 60% of the area free. Controls stand at its edges as small raised panels 280 to 320 px wide. The news shrinks to 28 px in the tile's upper left corner, the figure stands in the lower left one.
 

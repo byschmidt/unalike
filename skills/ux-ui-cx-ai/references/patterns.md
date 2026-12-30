@@ -48,7 +48,7 @@ Where is it, and how is it? (`flag,glass`)
 
 Which of these sixty needs me? (`seam,light,press`)
 
-**Form.** One strong tile comes first: `lit`, or `deep` with `press hot`. It groups the trouble by kind: how many, since when, what happens if nobody acts, one action. The worst group is open, the others one line each. Below it "54 run normally" in plain `rows`.
+**Form.** One strong tile comes first: `lit`, or `deep` with `press hot`. It groups the trouble by kind: how many, since when, what happens if nobody acts, one action. The worst group is open, the others one line each. Below it "54 run normally" in plain rows.
 
 **Behaviour.** Sorted by harm and time left. New cases wait behind "2 new". Nothing wrong: one line with the time of the check.
 

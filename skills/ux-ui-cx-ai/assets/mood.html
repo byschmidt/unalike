@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mood board</title>
+<!-- fonts -->
+<style>
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: #111; font: 400 16px/1.45 system-ui, sans-serif; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+.board { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(400px, 1fr); }
+
+/* the sketch */
+.see { position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 16px; }
+.sketch { height: 100%; overflow: hidden; display: grid; container-type: size; background: var(--ground); color: var(--ink); border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); transition: background-color 400ms, color 400ms; }
+.sketch > div { min-width: 0; min-height: 0; padding: 5cqmin; display: grid; gap: 3cqmin; }
+.sketch h2 { font-family: var(--face); font-weight: var(--weight); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.sketch .go { justify-self: start; align-self: end; padding: 0.8em 1.4em; border-radius: var(--control); background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.sketch .big { font-family: var(--face); font-weight: var(--weight); line-height: 0.95; letter-spacing: -0.03em; white-space: nowrap; }
+.sketch .soft { color: var(--soft); }
+.pic { min-height: 0; border-radius: var(--tile-r); background: var(--tile) center / cover; display: flex; flex-direction: column; justify-content: end; gap: 0.5em; padding: 4cqmin; overflow: hidden; }
+.pic.empty { background-image: linear-gradient(to top left, transparent calc(50% - 0.5px), var(--edge) calc(50% - 0.5px), var(--edge) calc(50% + 0.5px), transparent calc(50% + 0.5px)); justify-content: space-between; }
+.pic.empty b { font: var(--weight) min(4.4cqw, 6cqh) / 1.05 var(--face); }
+.pic.empty small { align-self: end; max-width: 60%; text-align: end; font-size: 0.85em; }
+.pic.type { background: var(--accent); color: var(--on-accent); }
+.pic.type .big { font-size: min(17cqw, 26cqh); }
+.pic.type .soft { color: inherit; }
+.rows { height: 100%; display: grid; grid-auto-rows: minmax(0, 1fr); }
+.rows p { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.4em 0; border-bottom: 1px solid var(--line); }
+.rows p:last-child { border: 0; }
+.rows b { font-weight: 600; text-align: end; }
+
+.poster { grid-template-rows: 1fr auto; }
+.poster h2 { min-height: 0; line-height: 0.94; overflow-wrap: normal; }
+.poster .foot { display: flex; justify-content: space-between; align-items: end; gap: 2em; }
+.sketch > .calm { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 7cqw; }
+.calm h2 { font-size: min(6cqw, 9cqh); margin-bottom: 0.5em; }
+.calm .pic { height: 62cqh; }
+.calm .go { display: inline-block; margin-top: 2.2em; }
+.dense { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr auto; }
+.dense h2 { font-size: min(4.6cqw, 7cqh); grid-column: 1 / -1; }
+.dense .big { font-size: min(12cqw, 22cqh); }
+.dense .box { background: var(--tile); border-radius: var(--tile-r); padding: 3cqmin; min-height: 0; overflow: hidden; }
+.dense .go { grid-column: 1 / -1; }
+.magazine { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr auto; }
+.magazine .pic { grid-column: 1 / 3; }
+.magazine h2 { grid-column: 1 / 3; font-size: min(6.5cqw, 9cqh); }
+.magazine .side { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 2em; border-inline-start: 1px solid var(--line); padding-inline-start: 3cqmin; }
+.magazine .side .big { font-size: min(9cqw, 12cqh); }
+@media (prefers-reduced-motion: no-preference) {
+  .gentle > div > * { animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .lively > div > * { animation: jump 620ms cubic-bezier(0.34, 1.5, 0.5, 1) both; }
+  .sketch > div > :nth-child(2) { animation-delay: 90ms; }
+  .sketch > div > :nth-child(3) { animation-delay: 180ms; }
+  .sketch > div > :nth-child(4) { animation-delay: 270ms; }
+}
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes jump { from { opacity: 0; translate: 0 60px; rotate: 2deg; } }
+
+.sketch.idea { display: block; }
+.sketch.idea iframe, .thumb iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+.thumb { display: block; margin: -8px -8px 12px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+
+/* the questions */
+form { padding: 40px 40px 120px 24px; max-width: 760px; }
+h1 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.intro { margin-top: 10px; max-width: 46ch; color: #555; }
+fieldset { border: 0; padding: 0; margin-top: 44px; min-width: 0; }
+legend { padding: 0; margin-bottom: 14px; font-size: 20px; font-weight: 600; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.picks.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.picks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick { position: relative; display: block; min-width: 0; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick > span { display: block; height: 100%; min-height: 48px; padding: 14px; border-radius: 6px; box-shadow: inset 0 0 0 1px #8a8a8a; overflow: hidden; }
+.pick:hover > span { box-shadow: inset 0 0 0 1px #111; }
+.pick input:checked + span { box-shadow: inset 0 0 0 3px #111; }
+.pick input:focus-visible + span { outline: 3px solid #111; outline-offset: 3px; }
+.pick b { display: block; font-weight: 600; }
+.pick small { display: block; font-size: 14px; color: #555; }
+.pal i { display: flex; height: 84px; margin: -8px -8px 12px; border-radius: 3px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.pal i u { flex: 1; }
+.pal i u:first-child { flex: 3; }
+.face em { display: block; font-style: normal; font-size: 30px; line-height: 1.1; margin-bottom: 10px; overflow-wrap: anywhere; }
+.shot img { display: block; width: calc(100% + 16px); height: 150px; object-fit: cover; margin: -8px -8px 12px; border-radius: 3px; }
+.corner i { display: block; width: 40px; height: 32px; margin-bottom: 10px; border: solid #111; border-width: 3px 0 0 3px; }
+.own { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 14px; }
+.own label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.own input { width: 56px; height: 44px; padding: 0; border: 0; background: none; }
+.between { display: grid; grid-template-columns: 6.5em 1fr 6.5em; gap: 12px; align-items: center; min-height: 48px; }
+.between span:last-child { text-align: end; }
+.between input { width: 100%; height: 44px; accent-color: #111; }
+.between.open input { opacity: 0.45; }
+textarea { display: block; width: 100%; min-height: 76px; padding: 12px; border: 1px solid #767676; border-radius: 6px; resize: vertical; }
+.note { margin-top: 24px; }
+.note label { display: block; margin-bottom: 8px; font-weight: 600; }
+.end { position: fixed; z-index: 3; right: 16px; bottom: 16px; display: flex; gap: 8px; padding: 8px; background: #fff; border-radius: 10px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.22); }
+.end button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 6px; background: #ececec; font-weight: 600; }
+.end .main { background: #111; color: #fff; }
+.over { padding: 60px 24px; max-width: 60ch; margin: auto; }
+.over textarea { min-height: 220px; margin-top: 16px; }
+@media (max-width: 900px) {
+  .board { display: block; }
+  .see { z-index: 2; height: 42vh; height: 42dvh; padding: 0; }
+  .sketch { border-radius: 0; box-shadow: 0 1px 0 rgb(0 0 0 / 0.2); font-size: 13px; }
+  form { padding: 28px 16px 110px; }
+  .picks.four, .picks.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .end { left: 16px; }
+  .end button { flex: 1; }
+  .calm h2 { font-size: min(8cqw, 14cqh); }
+  .calm .pic { height: 76cqh; }
+  .calm .go { margin-top: 1em; }
+  .sketch .soft { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="see"><div class="sketch" id="sketch" aria-hidden="true"></div></div>
+  <form id="form"></form>
+</div>
+<script>
+const M = "mood", W = M.words, POST = M.post;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
+const T = (tag, className, textContent) => el(tag, { className, textContent });
+const a = {}, form = document.getElementById('form'), sketch = document.getElementById('sketch');
+const CORNERS = { sharp: ['0px', '0px'], small: ['12px', '8px'], soft: ['26px', '14px'], round: ['44px', '99px'] };
+document.title = `${W.title} ${M.name || ''}`.trim();
+let own = null;
+const frames = [];
+
+const words = (b, small) => [T('b', '', b), small && T('small', '', small)];
+const group = (key, title, fill, klass = '') => {
+  const box = T('div', `picks ${klass}`, '');
+  const add = (value, content, kind = '') => {
+    const input = el('input', { type: 'radio', name: key });
+    if (value !== undefined) input.dataset.real = '';
+    input.addEventListener('change', () => { if (value === undefined) delete a[key]; else a[key] = value; draw(); });
+    box.append(el('label', { className: `pick ${kind}` }, input, el('span', {}, ...content)));
+    return input;
+  };
+  fill(add);
+  add(undefined, words(W.you)).checked = true;
+  const field = el('fieldset', {}, T('legend', '', title), box);
+  form.append(field);
+  return field;
+};
+
+// a rough first screen of one idea, in its own colours or in the chosen ones
+const paint = ({ palette, font, form }) => {
+  const p = palette === 'own' ? own : M.palettes[palette ?? 0], f = M.fonts[font ?? 0], [tile, control] = CORNERS[form || 'small'];
+  return `:root{${p.css};--display:"${f.font}",sans-serif;--w-display:${f.weight || 500};--r-tile:${tile};--r-control:${control};--r-part:${control === '99px' ? '24px' : control}}`;
+};
+const frame = (n, choice) => {
+  const f = el('iframe', { srcdoc: M.ideas[n].html, tabIndex: -1, title: '' });
+  f.setAttribute('sandbox', 'allow-same-origin');
+  f.update = () => {
+    const d = f.contentDocument, box = f.parentElement;
+    if (!d?.head || !box) return;
+    let s = d.getElementById('chosen');
+    if (!s) { s = d.createElement('style'); s.id = 'chosen'; d.head.append(s); }
+    s.textContent = paint(choice());
+    for (const k of ['rhythm', 'motion', 'pictures']) d.documentElement.dataset[k] = k === 'pictures' ? M.pictures[a[k]]?.name || '' : a[k] || '';
+    const wide = matchMedia('(max-width: 900px)').matches && box === sketch ? 700 : 1280, k = box.clientWidth / wide;
+    Object.assign(f.style, { width: `${wide}px`, height: `${box.clientHeight / k}px`, transform: `scale(${k})` });
+  };
+  f.addEventListener('load', f.update);
+  frames.push(f);
+  return f;
+};
+
+form.append(T('h1', '', W.title), T('p', 'intro', W.intro));
+if (M.ideas.length) group('idea', W.idea, (add) => M.ideas.forEach((x, n) => {
+  const thumb = T('i', 'thumb', '');
+  thumb.append(frame(n, () => ({ palette: x.palette, font: x.font, form: x.form })));
+  add(n, [thumb, ...words(x.name, x.says)]);
+}));
+const colours = group('palette', W.palette, (add) => M.palettes.forEach((p, n) => {
+  const strip = el('i');
+  strip.style.cssText = p.css;
+  for (const role of ['ground', 'tile', 'ink', 'accent']) { const u = el('u'); u.style.background = `var(--${role})`; strip.append(u); }
+  add(n, [strip, ...words(p.name, p.why)], 'pal');
+}));
+if (POST) {
+  const ground = el('input', { type: 'color', value: '#dfe8e2' }), accent = el('input', { type: 'color', value: '#b3261e' });
+  const change = async () => {
+    const res = await fetch(`${POST}colours`, { method: 'POST', body: JSON.stringify({ ground: ground.value, accent: accent.value }) }).catch(() => null);
+    if (!res?.ok) return;
+    own = { ground: ground.value, accent: accent.value, ...(await res.json()) };
+    a.palette = 'own';
+    for (const i of form.querySelectorAll('[name=palette]')) i.checked = false;
+    draw();
+  };
+  ground.addEventListener('change', change);
+  accent.addEventListener('change', change);
+  colours.append(el('div', { className: 'own' }, T('b', '', W.ownPalette), el('label', {}, ground, W.ground), el('label', {}, accent, W.accent)));
+}
+group('font', W.font, (add) => M.fonts.forEach((f, n) => {
+  const sample = T('em', '', M.headline);
+  sample.style.fontFamily = `"${f.font}"`;
+  sample.style.fontWeight = f.weight || 500;
+  add(n, [sample, ...words(f.font, f.says)], 'face');
+}));
+group('rhythm', W.rhythm, (add) => ['poster', 'calm', 'dense', 'magazine'].forEach((k) => add(k, words(W[k], W[`${k}Says`]))));
+group('form', W.form, (add) => Object.entries(CORNERS).forEach(([k, [r]]) => {
+  const corner = el('i');
+  corner.style.borderTopLeftRadius = `min(${r}, 30px)`;
+  add(k, [corner, ...words(W[k])], 'corner');
+}), 'three');
+if (M.pictures.length) group('pictures', W.pictures, (add) => M.pictures.forEach((p, n) => add(n, [p.src && el('img', { src: p.src, alt: '' }), ...words(p.name, p.says)], 'shot')));
+group('motion', W.motion, (add) => ['still', 'gentle', 'lively'].forEach((k) => add(k, words(W[k]))), 'four');
+
+const mood = el('fieldset', {}, T('legend', '', W.character));
+for (const [left, right] of [['serious', 'playful'], ['quiet', 'loud'], ['classic', 'new'], ['plain', 'rich']]) {
+  const input = el('input', { type: 'range', min: 1, max: 5, step: 1, value: 3, ariaLabel: `${W[left]} / ${W[right]}` });
+  const row = el('div', { className: 'between open' }, T('span', '', W[left]), input, T('span', '', W[right]));
+  input.addEventListener('input', () => { (a.character ||= {})[right] = Number(input.value); row.classList.remove('open'); });
+  mood.append(row);
+}
+form.append(mood);
+for (const [key, title, hint] of [['like', W.like, W.likeHint], ['never', W.never, W.neverHint]]) {
+  const area = el('textarea', { id: key, placeholder: hint, maxLength: 600 });
+  area.addEventListener('input', () => { a[key] = area.value; });
+  form.append(el('div', { className: 'note' }, el('label', { htmlFor: key, textContent: title }), area));
+}
+
+const rows = () => el('div', { className: 'rows' }, ...(M.rows || []).slice(0, 5).map(([l, r]) => el('p', {}, T('span', '', l), T('b', '', r))));
+const shot = () => {
+  const p = M.pictures[a.pictures ?? 0], d = el('div', { className: 'pic' });
+  if (p?.src) d.style.backgroundImage = `url("${p.src}")`;
+  else if (p && !p.none) { d.classList.add('empty'); d.append(T('b', '', p.name), T('small', '', p.says || '')); }
+  else { d.classList.add('type'); d.append(...fact()); }
+  return d;
+};
+const fact = () => [T('p', 'big', M.figure || ''), T('p', 'soft', M.figureSays || '')];
+// the poster's headline is as large as the sheet allows
+const fit = (h) => {
+  let low = 16, high = 400;
+  while (high - low > 1) { const size = (low + high) / 2; h.style.fontSize = `${size}px`; if (h.scrollWidth > h.clientWidth || h.scrollHeight > h.clientHeight) high = size; else low = size; }
+  h.style.fontSize = `${low}px`;
+};
+const LAYOUT = {
+  poster: () => [T('h2', '', M.headline), el('div', { className: 'foot' }, T('span', 'go', M.button), T('p', 'soft', M.line || ''))],
+  calm: () => [el('div', {}, T('h2', '', M.headline), T('p', 'soft', M.line || ''), T('span', 'go', M.button)), shot()],
+  dense: () => [T('h2', '', M.headline), el('div', { className: 'box' }, rows()), el('div', { className: 'box' }, ...fact()), T('span', 'go', M.button)],
+  magazine: () => [shot(), T('h2', '', M.headline), el('div', { className: 'side' }, el('div', {}, ...fact()), T('p', '', M.line || ''), T('span', 'go', M.button))],
+};
+const fitAgain = () => { const h = sketch.querySelector('.poster h2'); if (h) fit(h); };
+let shown;
+const draw = () => {
+  if (M.ideas.length) {
+    const n = a.idea ?? 0, x = M.ideas[n];
+    if (shown !== n) {
+      shown = n;
+      frames.splice(M.ideas.length);
+      sketch.className = 'sketch idea';
+      sketch.replaceChildren(frame(n, () => ({ palette: a.palette ?? x.palette, font: a.font ?? x.font, form: a.form ?? x.form })));
+    }
+    frames.at(-1).update();
+    return;
+  }
+  const pal = a.palette === 'own' ? own : M.palettes[a.palette ?? 0], f = M.fonts[a.font ?? 0], [tile, control] = CORNERS[a.form || 'small'], kind = a.rhythm || 'calm';
+  sketch.style.cssText = `${pal.css};--face:"${f.font}",sans-serif;--weight:${f.weight || 500};--tile-r:${tile};--control:${control};font-family:"${f.font}",sans-serif`;
+  sketch.className = `sketch ${a.motion || ''}`;
+  sketch.replaceChildren(el('div', { className: kind }, ...LAYOUT[kind]()));
+  if (kind === 'poster') fit(sketch.querySelector('h2'));
+};
+draw();
+addEventListener('resize', () => frames.forEach((f) => f.update()));
+document.fonts.addEventListener('loadingdone', () => fitAgain());
+addEventListener('resize', () => fitAgain());
+
+const plain = () => {
+  const p = M.palettes[a.palette], f = M.fonts[a.font], line = (k, v) => `${k}: ${v || W.you}`;
+  const x = M.ideas[a.idea];
+  return [
+    M.ideas.length ? line(W.idea, x?.name) : '',
+    line(W.palette, p && `${p.name} (${[p.ground, p.ink, p.accent].filter(Boolean).join(', ')})`),
+    line(W.font, f && `${f.font} ${f.weight || ''}`.trim()),
+    line(W.rhythm, a.rhythm), line(W.form, a.form), line(W.pictures, M.pictures[a.pictures]?.name), line(W.motion, a.motion),
+    line(W.character, a.character && Object.entries(a.character).map(([k, v]) => `${W[k]} ${v}/5`).join(', ')),
+    a.like && line(W.like, a.like), a.never && line(W.never, a.never),
+  ].filter(Boolean).join('\n');
+};
+const over = (...kids) => { document.body.replaceChildren(el('main', { className: 'over' }, ...kids)); scrollTo(0, 0); };
+const finish = async () => {
+  if (POST) {
+    const body = JSON.stringify({ ...a, own: own && { ground: own.ground, accent: own.accent } });
+    const res = await fetch(`${POST}done`, { method: 'POST', body }).catch(() => null);   // gone? Then the text below still works
+    if (res?.ok) return over(T('h1', '', W.sent));
+  }
+  const text = plain(), copied = await navigator.clipboard?.writeText(text).then(() => true, () => false);
+  over(T('h1', '', copied ? W.copied : W.copyBelow), el('textarea', { value: text, readOnly: true, ariaLabel: W.copyBelow }));
+};
+const surprise = () => {
+  for (const key of ['idea', 'palette', 'font', 'rhythm', 'form', 'pictures', 'motion']) {
+    const all = form.querySelectorAll(`[name=${key}][data-real]`);
+    if (all.length) all[Math.floor(Math.random() * all.length)].click();
+  }
+};
+const luck = el('button', { type: 'button', textContent: W.surprise }), done = el('button', { type: 'button', className: 'main', textContent: W.done });
+luck.addEventListener('click', surprise);
+done.addEventListener('click', finish);
+form.append(el('div', { className: 'end' }, luck, done));
+form.addEventListener('submit', (e) => e.preventDefault());
+</script>
+</body>
+</html>

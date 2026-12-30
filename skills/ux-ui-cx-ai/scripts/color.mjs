@@ -9,6 +9,7 @@
  * (default: the accent's own hue); --tint 0..0.03 is how much of it they carry (default 0.008).
  * No dependencies. The maths is WCAG 2 contrast and the OKLCH colour space.
  */
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -83,6 +84,26 @@ export const ramp = (rgb) => {
   return STEPS.map(([name, l, share]) => { const out = toRgb({ l, c: c * share, h }); return { name, hex: toHex(out), onWhite: contrast(out, [1, 1, 1]), onBlack: contrast(out, [0, 0, 0]) }; });
 };
 
+/* A palette of your own: every role worked out from the ground, with the contrast each one needs */
+export const world = ({ ground, ink, accent }) => {
+  const g = toOklch(ground), dark = contrast(ground, [1, 1, 1]) > contrast(ground, [0.02, 0.02, 0.02]);
+  const at = (l, c = g.c, h = g.h) => toRgb({ l: clamp(l), c, h });
+  const mix = (a, b, t) => a.map((v, i) => v * (1 - t) + b[i] * t);
+  const pull = (from, end, c) => { for (let i = 0; i <= 10; i++) { const t = at(from + (end - from) * i / 10, c * (1 - i / 10)); if (i === 10 || contrast(t, ground) >= 7) return t; } };
+  const text = ink || (dark ? pull(0.97, 1, Math.min(g.c, 0.012)) : pull(0.2, 0, Math.min(g.c, 0.04)));
+  // a tile is lighter than the ground; where the text would suffer from that, it is darker
+  const step = (up, down, c) => { const l = at(g.l + up, c); return dark && contrast(text, l) < 7 && contrast(text, ground) >= 7 ? at(g.l - down) : l; };
+  const tile = dark ? step(0.045, 0.045) : g.l > 0.955 ? at(g.l - 0.028) : at(Math.min(0.99, g.l + 0.045), g.c * 0.7);
+  const raised = dark ? step(0.1, 0.08) : at(Math.min(0.995, g.l + 0.09), g.c * 0.35);
+  const well = at(g.l - 0.03), all = [ground, tile, raised, well];
+  const holds = (c, on, need) => on.every((b) => contrast(c, b) >= need);
+  const fade = (from, on, need) => { for (let s = from; s > 0; s -= 0.02) { const c = mix(text, ground, s); if (holds(c, on, need)) return c; } return text; };
+  const shift = (rgb, need) => { const k = toOklch(rgb); for (let l = k.l; l >= 0 && l <= 1; l += dark ? 0.01 : -0.01) { const c = toRgb({ ...k, l }); if (holds(c, [ground, tile, raised], need)) return c; } return text; };
+  const on = (rgb) => { const k = toOklch(rgb); return [toRgb({ l: 0.18, c: Math.min(k.c, 0.045), h: k.h }), toRgb({ l: 0.99, c: 0.004, h: k.h })].sort((a, b) => contrast(b, rgb) - contrast(a, rgb))[0]; };
+  const signal = accent || text;
+  return { dark, on, roles: { ground, tile, raised, well, line: mix(text, ground, 0.86), edge: fade(0.7, [ground, tile, raised], 3.05), faint: mix(text, ground, 0.62), ink: text, soft: fade(0.6, all, 4.6), quiet: fade(0.7, [ground, tile], 3.05), invert: text, 'on-invert': on(text), accent: signal, 'on-accent': on(signal), 'accent-ink': shift(signal, 4.55), wrong: shift(toRgb({ l: dark ? 0.7 : 0.55, c: 0.19, h: 27 }), 4.55) } };
+};
+
 /* The same names as in assets/looks.css, so the result can be pasted below any look */
 const GROUNDS = ['ground', 'tile', 'raised', 'well'];
 const ABOVE = GROUNDS.slice(0, 3);
@@ -146,6 +167,6 @@ const { themes, failures, ...own } = roles(parse(colours[0]), { neutral, tint })
   console.log('Usage:\n  node color.mjs check <text> <background>\n  node color.mjs ramp <colour>\n  node color.mjs roles <accent> [--neutral HUE] [--tint 0.008]');
   return 2;
 };
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try { process.exitCode = main(process.argv.slice(2)); } catch (e) { console.error(e.message); process.exitCode = 2; }
 }

@@ -1,14 +1,14 @@
 # Typefaces
 
-Sixty-eight free families from Google Fonts, sorted by look, job and voice. Weights, axes and scripts were read from Google Fonts' own metadata on 30 December 2026; the voices are our judgement.
+Free families from Google Fonts, sorted by job and voice. Weights, axes and scripts were read from Google Fonts' own metadata on 30 December 2026; the voices are our judgement.
 
-Contents: [How to choose](#how-to-choose), [By look](#by-look), [Large and light](#large-and-light), [Pairing](#pairing), [Loading](#loading), [Text and interface](#text-and-interface), [Display](#display-with-width-or-attitude), [Serif](#serif), [Monospace](#monospace)
+Contents: [How to choose](#how-to-choose), [By voice](#by-voice), [Large and light](#large-and-light), [Pairing](#pairing), [Loading](#loading), [Text and interface](#text-and-interface), [Display](#display-with-width-or-attitude), [Serif](#serif), [Monospace](#monospace)
 
 ## How to choose
 
 1. Write the voice as two adjectives and one "not": "exact, friendly, not cute".
 2. Check the languages first. No Cyrillic or Greek in the table means that such text silently falls back to another font.
-3. Pick three candidates: two from the row of your look, one from outside it.
+3. Take the two families of your card and one more from another voice.
 4. Set the real headline, a real number and one real paragraph in each, at the real size, and look at them side by side.
 5. Take the one you can defend in a sentence. If two are equally good, let `scripts/draw.mjs` decide: your habit would take the same one every time.
 
@@ -16,20 +16,11 @@ This list is a way out of habit and turns into a habit itself if every project u
 
 What gives a default away is less its name than its setting: a common grotesque at 48 px, weight 700 and normal spacing. The same letters at 110 px, weight 300, tracking -0.045em and line height 0.95 look like another typeface.
 
-## By look
+## By voice
 
-| Look | Latin | With Cyrillic |
-|---|---|---|
-| Instrument | Inter Tight, Host Grotesk, Geist, SUSE, Hanken Grotesk | TikTok Sans, Inter Tight, Geist, Sofia Sans, Onest |
-| Scope | Geist, Funnel Display, Hubot Sans, Mona Sans, Zalando Sans | Geist, Sofia Sans, Roboto Flex, Golos Text |
-| Window | Manrope, Instrument Sans, Albert Sans, Red Hat Display, Newsreader | Manrope, Jost, Commissioner, Playfair |
-| One hue | Bricolage Grotesque, Familjen Grotesk, Funnel Display, Rethink Sans | Onest, Geologica, Golos Text, Unbounded |
-| Paper and object | Hanken Grotesk, Schibsted Grotesk, Instrument Sans, Young Serif | Golos Text, Commissioner, Inter Tight, Source Serif 4, Literata |
-| Soft light | Figtree, Outfit, Parkinsans, Albert Sans | Mulish, Onest, Manrope, Commissioner |
-| Big voice | Archivo, Special Gothic, Mona Sans, Big Shoulders, Anybody, Boldonse | Sofia Sans Extra Condensed, Roboto Flex, Science Gothic, Oswald, Unbounded |
-| Stage | Hanken Grotesk, Zalando Sans SemiExpanded, Albert Sans, Host Grotesk | Inter Tight, Jost, Manrope, Geologica |
+`cards.mjs deal` gives every idea a voice (slab, narrow, round, book serif and seven more) with two families from about a hundred, `--script cyrillic` or `greek` when the text needs it. Start from those. Your own first thought is the same few names each time, and so is everybody else's: that is how a thousand pages get one face.
 
-A starting point, not a fence: a face from another row is fine when it suits the subject and has the weights the look needs.
+Leave a dealt family for a reason you can say in one sentence: its letters break in the real headline, a script or a weight is missing, the client has their own. "Safer" is not one. Text and figures may be set in a quiet family from the tables below.
 
 ## Large and light
 

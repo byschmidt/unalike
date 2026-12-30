@@ -1,10 +1,20 @@
 {
   "name": "ux-ui-cx-ai",
-  "version": "1.0.1",
-  "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features. Eight finished looks, tested parts, and a script that looks at the rendered page and measures it.",
+  "version": "1.1.0",
+  "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features. Starts with a live mood board, deals its starting points so that no two projects look alike, then looks at the rendered page and measures it.",
   "author": { "name": "byschmidt", "url": "https://github.com/byschmidt" },
   "homepage": "https://github.com/byschmidt/ux-ui-cx-ai",
   "repository": "https://github.com/byschmidt/ux-ui-cx-ai",
   "license": "MIT",
-  "keywords": ["design", "ux", "ui", "cx", "ai-ux", "design-review", "animation", "accessibility", "frontend"]
+  "keywords": [
+    "design",
+    "ux",
+    "ui",
+    "cx",
+    "ai-ux",
+    "design-review",
+    "animation",
+    "accessibility",
+    "frontend"
+  ]
 }

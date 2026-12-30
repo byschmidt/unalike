@@ -16,10 +16,10 @@ Decisions the project has already made come first. A brand gradient agreed for t
 
 ## B. Belonging
 
-**B1 The middle could only be theirs** (look)
-Check: cover the name and put in another company's words. Does the largest thing on the screen stop making sense?
-Why: a look may be shared, the middle may not. A page whose main element fits anybody tells the visitor nothing.
-Fix: show the subject's real object, number, scale or words as the largest thing. Take away colours, textures and ornaments that only dress up as the subject.
+**B1 It could only be theirs** (look)
+Check: cover all words. Do the first screen, the middle and the foot of the page still belong to this subject?
+Why: a page that would fit anybody after changing the words tells the visitor nothing and is forgotten.
+Fix: go back to the facts, find the one thing that carries meaning here, and give it a job in every part. Take away ornament that only dresses up as the subject.
 Unless: it is one screen inside an app. There a single trait is enough, and a utility may take its look from the platform.
 
 **B2 One thing to remember** (look)
@@ -28,10 +28,11 @@ Why: several loud ideas cancel out. A signature that carries information survive
 Fix: keep the strongest, quieten the rest. Best is a signature that works: a tide curve you book on, a fuse box you filter by.
 Unless: it is a form, a settings page or a table. Precision is their signature.
 
-**B3 It holds beside very good work** (look, compare)
-Check: put the screenshot next to `assets/level.webp` or a screen you admire. Does it hold in size, weight, spacing, picture and finish, and is it more than the cheap twin of its look?
-Why: correct and medium is what people call cheap, and they judge the firm by it before they read a word.
-Fix: go through the table at the top of craft.md value by value and repair the largest gap first. Most often it is the size of the largest thing.
+**B3 It does not repeat the last work** (look, compare)
+Check: put the first screen beside earlier works by the same hand or by this skill. Would somebody say that one was made from the other?
+Why: habits feel like quality from the inside. Two clients with the same face have none.
+Fix: change the layout first, then the ground, then the type. Changing only the accent does not count.
+Unless: both belong to one brand. Then they should look related.
 
 ## J. Journey
 

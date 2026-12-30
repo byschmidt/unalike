@@ -246,7 +246,7 @@ For an app whose answers show on the home screen at once. Otherwise ask one ques
 For software, calculators, assistants. Parts: `statement,seam,prompt,range,figure,chips,press,screen`
 
 ```
-900  claim in two tones; from 320 the tool itself, full width,
+900  claim; from 320 the tool itself, full width,
      first control above 640, cut by the fold
 640  one job up close: 7 columns live part, 5 words
 480  what goes in, where the answer comes from
@@ -361,7 +361,7 @@ For a first day, a film, a case study. Parts: `horizon,statement,seam,macro,figu
 
 ```
  900  loud   the thing, one sentence, the date
- 480  quiet  one thought in two tones
+ 480  quiet  one thought
 1000  loud   a detail larger than the window
  640  quiet  up to three figures, each with its source
  900  loud   the whole thing at work

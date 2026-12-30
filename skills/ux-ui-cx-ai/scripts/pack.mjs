@@ -9,7 +9,7 @@
  * Keep working on the original: the packed file is long and hard to read.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -51,6 +51,8 @@ const shrink = (list, width) => {
 const main = async () => {
   const argv = process.argv.slice(2), at = argv.indexOf('--width'), width = at >= 0 ? Number(argv.splice(at, 2)[1]) : 1920;
   if (argv.includes('--help') || !argv.length) { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').match(/\/\*([\s\S]*?)\*\//)[1].replace(/^ \* ?/gm, '').trim()); process.exitCode = argv.length ? 0 : 2; return; }
+  const odd = argv.find((a) => a.startsWith('--'));
+  if (odd) { console.error(`Unknown option: ${odd}. The second name is the file to write: node pack.mjs page.html handover.html`); process.exitCode = 2; return; }
   const source = resolve(argv[0]), here = dirname(source), target = resolve(argv[1] || join(here, `${basename(source, extname(source))}.packed.html`));
   if (!existsSync(source)) { console.error(`No such file: ${argv[0]}`); process.exitCode = 2; return; }
   let html = readFileSync(source, 'utf8');
@@ -78,4 +80,4 @@ const main = async () => {
   for (const o of outside) console.log(`CHECK  still loaded from outside: ${o.slice(0, 120)}`);
 };
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) await main();

@@ -2,11 +2,9 @@
 version: alpha
 name: <product>
 description: <what it is, for whom, in one sentence>
-look: instrument         # which of the eight, or "own"
-hue: 205                 # --h, the accent
-grey: 95                 # --n, the greys
+idea: ""                 # one sentence: what carries the design
 corners: small           # sharp, small, soft, round
-colors:                  # paste from the look or from color.mjs roles
+colors:                  # from start.mjs or color.mjs roles
   ground: ""             # the page
   tile: ""               # things on it
   raised: ""             # floating things
@@ -47,8 +45,8 @@ Write reasons, not adjectives. The layout follows the open DESIGN.md format, so 
 - **It worked if**: <behaviour> and <how it felt>
 - **From** <feeling on arrival> **to** <feeling on leaving>
 - **The middle**: <the subject's object, number, scale or sentence that is largest on the key screen>
-- **The look and why**: <one of the eight, what was moved away from its recipe and for which reason>
-- **Signature**: <the one element people remember, and what it does>
+- **The idea and where it comes from**: <what in the subject, which fact>
+- **What it does on every screen**: <first screen, list, form, message, end>
 - **Promises**: <two or three sentences that can be checked on a finished screen>
 
 ## Colors

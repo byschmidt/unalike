@@ -26,7 +26,7 @@
 
 @layer parts {
 
-/* ---------- STATEMENT: the headline that says the news in two tones ----------
+/* ---------- STATEMENT: a headline that says the news; a quiet half is optional ----------
    <h1 class="statement step"><span>Eleven boats are out.</span> <b>Two are late for the tide.</b></h1>
    Known part quiet, news in full ink. .step moves the second line in. A picture can sit in the
    sentence like a word: <img class="shot" src="…" alt="">, a value like a label: <em class="chip">3 days</em> */
@@ -47,7 +47,7 @@
 .seam > * { grid-column: span var(--w, 12); grid-row: span var(--high, 1); }
 .tile { position: relative; min-width: 0; padding: var(--pad); border-radius: var(--r-tile); background: var(--tile); color: var(--ink); }
 @supports (corner-shape: squircle) { .tile, .lit, .glass { corner-shape: squircle; } .tile { border-radius: calc(var(--r-tile) * 1.6); } }
-.deep { background: var(--invert); color: var(--on-invert); --tile: var(--invert); --ink: var(--on-invert); --raised: color-mix(in oklch, var(--invert), var(--on-invert) 14%); --well: color-mix(in oklch, var(--invert), var(--on-invert) 9%);
+.deep { background: var(--invert); color: var(--on-invert); --wrong: light-dark(oklch(0.76 0.15 27), oklch(0.48 0.18 27)); --tile: var(--invert); --ink: var(--on-invert); --raised: color-mix(in oklch, var(--invert), var(--on-invert) 14%); --well: color-mix(in oklch, var(--invert), var(--on-invert) 9%);
   --soft: color-mix(in oklch, var(--on-invert) 72%, var(--invert)); --quiet: color-mix(in oklch, var(--on-invert) 58%, var(--invert)); --line: color-mix(in oklch, var(--invert), var(--on-invert) 20%); --faint: color-mix(in oklch, var(--invert), var(--on-invert) 38%); }
 @media (max-width: 900px) { .seam > * { grid-column: span min(12, calc(var(--w, 12) * 2)); } }
 @media (max-width: 700px) { .seam > * { grid-column: 1 / -1; } }
@@ -287,6 +287,7 @@
    <div class="window"><div class="screen">…</div></div>   show it large and let the edge of the page cut it */
 .phone { --wide: 320px; --k: calc(var(--wide) / 390px); width: var(--wide); height: calc(var(--wide) * 2.164); position: relative; flex: none; border-radius: calc(var(--wide) * 0.145); background: var(--ground); box-shadow: 0 0 0 1px #000, 0 0 0 calc(var(--wide) * 0.024) #111113, 0 0 0 calc(var(--wide) * 0.024 + 1.5px) #5b5b60, 0 calc(var(--wide) * 0.12) calc(var(--wide) * 0.3) calc(var(--wide) * -0.1) rgb(0 0 0 / 0.45); }
 .phone > .screen { position: absolute; inset: 0 auto auto 0; width: 390px; height: 844px; overflow: hidden; border-radius: 56px; transform: scale(var(--k)); transform-origin: 0 0; }
+.phone .dock { position: absolute; z-index: 4; bottom: 22px; left: 50%; translate: -50% 0; max-width: calc(100% - 24px); box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.28); } .phone .dock > * { min-height: 48px; }
 .phone::before { content: ""; position: absolute; z-index: 5; left: 50%; top: calc(var(--wide) * 0.03); width: calc(var(--wide) * 0.31); height: calc(var(--wide) * 0.092); translate: -50% 0; border-radius: 99px; background: #000; }
 .window { border-radius: 14px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 1px color-mix(in oklch, var(--ink) 12%, transparent), 0 50px 100px -40px rgb(0 0 0 / 0.5); }
 

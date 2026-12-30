@@ -6,7 +6,7 @@ import { contrast, toRgb } from '../skills/ux-ui-cx-ai/scripts/color.mjs';
 const css = readFileSync(new URL('../skills/ux-ui-cx-ai/assets/looks.css', import.meta.url), 'utf8');
 const PAIRS = [['ink', 'ground', 7], ['ink', 'tile', 7], ['ink', 'raised', 7], ['ink', 'well', 7], ['soft', 'ground', 4.5], ['soft', 'tile', 4.5], ['soft', 'raised', 4.5], ['soft', 'well', 4.5],
   ['quiet', 'ground', 3], ['quiet', 'tile', 3], ['on-accent', 'accent', 4.5], ['accent-ink', 'ground', 4.5], ['accent-ink', 'tile', 4.5], ['accent-ink', 'raised', 4.5],
-  ['on-invert', 'invert', 7], ['edge', 'ground', 3], ['edge', 'tile', 3], ['edge', 'raised', 3]];
+  ['wrong', 'ground', 4.5], ['wrong', 'tile', 4.5], ['wrong', 'raised', 4.5], ['on-invert', 'invert', 7], ['edge', 'ground', 3], ['edge', 'tile', 3], ['edge', 'raised', 3]];
 
 test('every look keeps its contrast whatever hue somebody chooses', () => {
   const blocks = [...css.matchAll(/\[data-look="(\w+)"\] \{([^}]+)\}/g)];

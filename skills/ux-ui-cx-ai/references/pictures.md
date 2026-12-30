@@ -1,27 +1,57 @@
-# Pictures: photographs, objects, light
+# Pictures: photographs, drawings, 3D, light
 
-Open this before you choose a look that lives from pictures, and whenever a page needs one. Rules served: I1 to I4, B2, W5.
+Open this when the idea needs a picture. The idea comes first and the tool second: every tool brings its own cliché. Rules served: I1 to I4, B2, W5.
 
 A weak picture pulls down everything around it, and the most common weak picture is a drawing made of circles and rounded rectangles that is meant to be a thing. **If somebody cannot say in one second what it is, delete it.** A page without a picture is a decision; a page with a poor one is a mistake.
 
 ## Which picture
 
-Take the first step that you can do really well:
+Take the simplest that carries the idea. Each ends as an ordinary file in the page.
 
-1. **The client's own photographs or renders.** Ask for them once. Treat them as one series.
-2. **An image tool in this session**, if there is one and the client agrees. See [the prompt](#a-prompt-that-gives-a-usable-picture).
-3. **A free photograph**, found with `scripts/photo.mjs`. Good for places, food, materials, weather, tools, machines, hands at work.
-4. **A museum object**, `photo.mjs --from art`: thousands of single things on plain grounds, without copyright.
-5. **The product itself**, real interface, large, cropped or in a device: `screen`, `macro`. For software this is step 1.
-6. **Its data as an instrument**: the curve of last night, the plan of the hall, the forty berths. See the charts in [craft.md](craft.md#charts-as-instruments).
-7. **Light**: a grainy field, an orb, a horizon (`light`, `horizon`). It sets a mood and claims nothing.
-8. **Type at poster size.** Always possible, never embarrassing.
+1. **The client's own photographs.** Ask once, above all for the one thing that exists only at their place. It can also become a texture, a colour, a letter or a sign.
+2. **A free photograph or museum object**, found with `scripts/photo.mjs`. Good for places, food, materials, weather, tools, machines, hands at work.
+3. **The product itself**, real interface, large. For software this comes first.
+4. **A drawing in code**: a plan, a process, a quantity, a set of things that belong together. See [Drawing](#drawing).
+5. **A rendered still**, when the thing cannot be photographed: a section, a machine from inside, a thing that does not exist yet. See [3D](#3d).
+6. **A generated picture**, if there is a tool in this session and the client agrees. See [the prompt](#a-prompt-that-gives-a-usable-picture).
+7. **Live 3D**, only when the visitor turns, opens or assembles something and learns from it.
+8. **Type.** Always possible, never embarrassing.
 
-Steps 5 to 8 need nobody's permission and no network. They are the reliable way to a first version; change them for photographs when the client sends some.
+Never: a fake photograph presented as the client's shop, team, food or work. Icons blown up to illustrations. Hotlinked pictures. Paid services and large downloads without a yes.
 
-Never: an object, animal, person, vehicle or plate of food assembled from basic shapes. Icons blown up to illustrations. A fake photograph presented as the client's shop, team or work. Hotlinked pictures.
+## The series sheet
 
-What may be drawn in code: plans, sections, maps, curves, scales, seat charts, floor plans, wiring, routes. Things that are drawings in real life.
+Before the first picture, half a page, the same for photographs, drawings, renders and prompts. It is what makes a set look like one hand. Write it new for every project; a recipe from here would only be the next sameness.
+
+- **light**: one source, where from, how hard; **viewpoint**: height, distance, crop
+- **matter**: what things are made of, what the ground is; **colours**: from the palette, how many per picture
+- **line and form**, if drawn: one stroke, one kind of corner, what is left out
+- **one odd rule from the trade**: always seen from the ladder, always half unpacked, always with yesterday's chalk
+- **never**: three things that everybody else in this trade shows
+
+Put all pictures on one sheet, small, and throw out the single beauty that does not belong.
+
+## Drawing
+
+Models draw plans, sections, tools, plants, patterns and signs well, and people and animals badly. What raises the quality is work before the drawing:
+
+- **Proportions from a source.** Look at a photograph or a technical drawing and take the measures. Do not draw from memory.
+- **Few parts with names**, reused: the same leaf, the same screw, the same window. Forty small pictures from twelve parts look like one hand.
+- **A grid** and the few angles and radii of the series sheet.
+- **Three rounds**, each with questions: can it be named in one second at 64 px? Does everything touch what it stands on? Is anything cut, floating, or in front of what it should be behind?
+- A figure that still looks like clip art is replaced by its trace: the glove, the footprint, the empty chair.
+
+## 3D
+
+**Blender**, if `blender --version` answers. Nothing is installed for this. Write a Python script for the installed version and run it with `blender --background --python scene.py`. Good at objects with hard edges, still lifes and sections; weak at people, cloth and camera height.
+
+1. Grey clay, one light, small size: is the form right, does everything stand on the ground, is the camera where the sheet says?
+2. Matter and colour, then the light of the sheet. Metal needs something to reflect.
+3. Check the render against the list of the sheet point by point; "looks right" is not a check. Up to ten drafts, then one large picture as WebP or AVIF, with transparency if it stands on the page.
+
+A turn of two seconds in 48 pictures is often all the 3D a page needs, and it runs on every phone.
+
+**Three.js** or a shader, when the visitor steers it or when real data moves it: water at its level, heat, wind. The library alone weighs about 160 kB packed. Without exception it has a still picture before it loads and where it cannot run, a state without movement, controls for the keyboard, a stop when it is out of sight, and it is tried on a phone. If it only turns by itself, use the still.
 
 ## Finding a photograph
 
@@ -72,4 +102,4 @@ Say, in this order: the thing in five words; what it stands on and what is behin
 
 > A brass ship's bell, slightly worn. On black slate, black behind it. Camera at the height of the rim, close, the right edge cuts the bell. One narrow light from behind left that draws the edge, the front almost dark. The left half empty and dark. 16:10. No text, no hands, no smoke, no reflections of a studio.
 
-Make a series with the same sentence for light and camera and change only the thing. Look at every result at full size: letters, hands, screws and reflections betray it. Tell the client which pictures were generated.
+Take light and camera word for word from the series sheet and change only the thing. Look at every result at full size: letters, hands, screws and reflections betray it. Tell the client which pictures were generated.
