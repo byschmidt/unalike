@@ -10,7 +10,6 @@ The pages of 1.1.0 no longer looked alike, but they looked cheaper than those of
 - The idea is one thing that works in the middle, and no longer a costume for the whole page.
 - A list of what makes a page look cheap, and a question about it at the end of the work.
 - `CITATION.cff`, a list of adopters and a form for telling us how you use the skill.
-- New examples in the README.
 
 ## 1.1.0
 

@@ -2,34 +2,9 @@
 
 A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
-![The front desk of a vet practice: a German shepherd stands large in front, "Nox must not wait", four other animals wait behind it in the blue of the page](docs/vet.webp)
+![Four phone screens of a bike hire app: choosing a bicycle by height, the way to the stand, minutes left on the ride, the finished hire](docs/bikes.webp)
 
-*"Start screen for a vet practice: who is waiting, who is next, which animal must not wait."*
-
-![Four phone screens of a sleep app, joined by one line of light under a bedroom door; on the third, the shadow of two feet stands in it](docs/sleep.webp)
-
-*"An app for people on night shifts who have to sleep by day."*
-
-![A night screen for 24 cold rooms: all hang below one line, their limit; one climbs towards it in red with 26 minutes left](docs/cold.webp)
-
-*"A working screen for the one person on night duty who looks after 24 cold rooms. They have to see within a minute which room gets warm."*
-
-![A beach seen from the towel, next to a form where the water rises to the line you choose: feet, waist or shoulders](docs/swim.webp)
-
-*"Swimming lessons for adults who never learned. They are ashamed."*
-
-![Five old radios on a black floor; the one you choose is switched on, its dial glows, and its price and guarantee stand below](docs/radio.webp)
-
-*"Two people who repair and sell old radios, about 30 in the shop at a time. Each one works and has a year of guarantee."*
-
-Made by agents that worked with this skill, one attempt each; we picked five of the seven subjects of the last trial. Requests are shortened; names, prices and figures are sample data. The radios were built and rendered with Blender. The photographs are CC0: the dog by [Christoph Schmid](https://commons.wikimedia.org/wiki/File:German_Shepherd_%28Unsplash%29.jpg), the beach by [Yaoqi Lai](https://commons.wikimedia.org/?curid=61774426), the small animals from the [WordPress Photo Directory](https://wordpress.org/photos/).
-
-It covers four disciplines that usually live in separate tools:
-
-- **UX**: flows, forms, navigation, every state from empty to offline
-- **UI**: ideas, type, colour, layout, pictures, movement, code
-- **CX**: the journey around the screen, emails, support, waiting, cancelling
-- **AI**: assistants and agents that people can check, correct and stop
+*"An app for renting bikes, make a design."*
 
 ## Install
 
@@ -50,6 +25,25 @@ By hand: copy the folder `skills/ux-ui-cx-ai` to `~/.claude/skills/` or to the s
 A new version for Claude Code: `claude plugin update ux-ui-cx-ai@byschmidt`.
 
 Then just ask. If you want to be sure that it is used, begin with `/ux-ui-cx-ai`, or ask "which design skill are you following?".
+
+Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml), good or bad.
+
+## Another one
+
+![The morning screen of a manager with forty flats: a scale of the day, three late cleans first, one lit card with the next step](docs/flats.webp)
+
+*"A working screen for a manager who runs 40 short-let flats. She has to know within a minute what today brings."*
+
+Both were made by agents that worked with version 1.0.1 of this skill. The bike app was then put into English; the flats screen was translated and revised once after a remark about its colour. Requests are shortened, names and figures are sample data.
+
+## What it covers
+
+Four disciplines that usually live in separate tools:
+
+- **UX**: flows, forms, navigation, every state from empty to offline
+- **UI**: ideas, type, colour, layout, pictures, movement, code
+- **CX**: the journey around the screen, emails, support, waiting, cancelling
+- **AI**: assistants and agents that people can check, correct and stop
 
 ## What to ask for
 
