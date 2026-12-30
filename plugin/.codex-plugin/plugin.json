@@ -1,0 +1,47 @@
+{
+  "name": "unalike",
+  "version": "1.4.0",
+  "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features. Starts with a live mood board, deals finished looks and starting points so that projects do not come out alike, then looks at the rendered page and measures it.",
+  "author": {
+    "name": "byschmidt",
+    "url": "https://github.com/byschmidt"
+  },
+  "homepage": "https://github.com/byschmidt/unalike",
+  "repository": "https://github.com/byschmidt/unalike",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ux",
+    "ui",
+    "cx",
+    "ai-ux",
+    "design-review",
+    "animation",
+    "accessibility",
+    "frontend"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Unalike: UX and UI design",
+    "shortDescription": "One line in, a product out",
+    "longDescription": "Give it one line, such as \"an app for renting bikes\", and it designs the product from scratch: who it is for, the path, the words, the look, the awkward states, and a page that runs. For a new design it shows a mood board first, so that no two projects come out alike. Then it opens the page in Chrome, looks at it, measures contrast, sizes and text, and repairs what it finds. It also reviews screens that exist already. For founders, developers and designers. It needs a computer with Node 22 or newer and Google Chrome. It does not replace talking to the people who will use the product, and it names invented sample data as such.",
+    "developerName": "byschmidt",
+    "category": "Productivity",
+    "capabilities": [
+      "Design from scratch",
+      "Review a design",
+      "Write files in the project"
+    ],
+    "websiteURL": "https://byschmidt.github.io/unalike/",
+    "supportURL": "https://github.com/byschmidt/unalike/issues",
+    "privacyPolicyURL": "https://github.com/byschmidt/unalike/blob/main/plugin/README.md#what-it-runs-keeps-and-sends",
+    "defaultPrompt": [
+      "An app for people who charge their electric car on the road, make a design.",
+      "Review this checkout and repair what stops people.",
+      "This page looks AI-generated. Fix it."
+    ],
+    "brandColor": "#C8440C",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

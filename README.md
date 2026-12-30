@@ -30,7 +30,7 @@ npx skills add byschmidt/unalike
 
 The scripts need Node 22 or newer, and Google Chrome to look at the page.
 
-By hand: copy the folder `skills/unalike` to `~/.claude/skills/` or to the skills folder of your tool.
+By hand: copy the folder `plugin/skills/unalike` to `~/.claude/skills/` or to the skills folder of your tool.
 
 A new version for Claude Code: `claude plugin update unalike@byschmidt`.
 
@@ -113,7 +113,7 @@ It answers in your language.
 ## What is inside
 
 ```
-skills/unalike/
+plugin/skills/unalike/
   SKILL.md               the order of work, precedence, final questions
   references/
     direction.md         ideas and looks           looks/        eight recipes
@@ -131,21 +131,21 @@ skills/unalike/
                          Node 22, nothing to install
                          cutout: takes things out of their photographs, on a Mac
   assets/                the mood board, parts and their script, a template for decisions
-evals/                   the cases it is tested with
+plugin/evals/            the cases it is tested with
 ```
 
 The files are read one at a time, when their step comes.
 
-`look.mjs` starts a Chrome that is already on your computer; the page you show it may load its own fonts. If no browser is found it says "Not measured" and stops with an error, so nobody mistakes that for a pass. Only two scripts use the network: `photo.mjs` sends your search words to Openverse, WordPress Photos, Wikimedia Commons or a museum, and `pack.mjs` fetches the fonts and pictures that the page names. Nothing else leaves your computer.
+What the scripts run, keep and send is listed in [plugin/README.md](plugin/README.md#what-it-runs-keeps-and-sends). In short: a Chrome that is already on your computer, one small list in your home folder, searches for free photographs and typefaces from Google Fonts. If no browser is found, `look.mjs` says "Not measured" and stops with an error, so nobody mistakes that for a pass.
 
 The scripts are useful without an agent, too:
 
 ```bash
-node skills/unalike/scripts/look.mjs page.html --widths 390,1440 --dark
+node plugin/skills/unalike/scripts/look.mjs page.html --widths 390,1440 --dark
 ```
 
 ```bash
-node skills/unalike/scripts/color.mjs roles "#0f766e"
+node plugin/skills/unalike/scripts/color.mjs roles "#0f766e"
 ```
 
 ## What it cannot do
@@ -188,4 +188,4 @@ Robert Gammershmidt, [@byschmidt](https://github.com/byschmidt) on GitHub.
 
 [MIT](LICENSE).
 
-The rules about cleaning up a screen owe a lot to the video series "How to unslop your UI" by @gkurttech and to the open skill deslop-ui by Grant Evans (MIT). They were rethought, regrouped and rewritten here; mistakes are ours. Research and standards are listed in [sources.md](skills/unalike/references/sources.md).
+The rules about cleaning up a screen owe a lot to the video series "How to unslop your UI" by @gkurttech and to the open skill deslop-ui by Grant Evans (MIT). They were rethought, regrouped and rewritten here; mistakes are ours. Research and standards are listed in [sources.md](plugin/skills/unalike/references/sources.md).

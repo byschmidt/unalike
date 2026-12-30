@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { COLOURS, compare, deal, DOORS, HABITS, KINDS, LOOKS, PLACED } from '../skills/unalike/scripts/cards.mjs';
-import { FONTS, SHADES } from '../skills/unalike/scripts/start.mjs';
-import { ends, map } from '../skills/unalike/scripts/ends.mjs';
+import { COLOURS, compare, deal, DOORS, HABITS, KINDS, LOOKS, PLACED } from '../plugin/skills/unalike/scripts/cards.mjs';
+import { FONTS, SHADES } from '../plugin/skills/unalike/scripts/start.mjs';
+import { ends, map } from '../plugin/skills/unalike/scripts/ends.mjs';
 
-const at = (name) => fileURLToPath(new URL(`../skills/unalike/scripts/${name}`, import.meta.url));
+const at = (name) => fileURLToPath(new URL(`../plugin/skills/unalike/scripts/${name}`, import.meta.url));
 
 test('three ideas start from three different places, and a seed repeats them', () => {
   const seen = new Set();
@@ -80,7 +80,7 @@ test('the finish itself is never forbidden', () => {
 });
 
 test('looks, typefaces and first screens exist, and none is dealt much more often than another', () => {
-  const recipe = (l) => readFileSync(fileURLToPath(new URL(`../skills/unalike/references/looks/${l}.md`, import.meta.url)), 'utf8');
+  const recipe = (l) => readFileSync(fileURLToPath(new URL(`../plugin/skills/unalike/references/looks/${l}.md`, import.meta.url)), 'utf8');
   for (const [name, L] of Object.entries(LOOKS)) {
     for (const f of L.faces.split(', ')) assert.ok(FONTS.some((x) => x.name === f), `${f} is not in FONTS`);
     assert.equal(L.first.length, name === 'instrument' ? 16 : 5);

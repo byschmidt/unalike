@@ -1,10 +1,15 @@
 {
   "name": "unalike",
-  "version": "1.3.1",
+  "displayName": "Unalike: UX and UI design",
+  "version": "1.4.0",
   "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features. Starts with a live mood board, deals finished looks and starting points so that projects do not come out alike, then looks at the rendered page and measures it.",
   "author": { "name": "byschmidt", "url": "https://github.com/byschmidt" },
   "homepage": "https://github.com/byschmidt/unalike",
   "repository": "https://github.com/byschmidt/unalike",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/byschmidt/unalike#readme",
+  "supportUrl": "https://github.com/byschmidt/unalike/issues",
+  "privacyPolicyUrl": "https://github.com/byschmidt/unalike/blob/main/plugin/README.md#what-it-runs-keeps-and-sends",
   "license": "MIT",
   "keywords": [
     "design",

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { contrast, toRgb } from '../skills/unalike/scripts/color.mjs';
-import { shade, SHADES } from '../skills/unalike/scripts/start.mjs';
+import { contrast, toRgb } from '../plugin/skills/unalike/scripts/color.mjs';
+import { shade, SHADES } from '../plugin/skills/unalike/scripts/start.mjs';
 
-const css = readFileSync(new URL('../skills/unalike/assets/looks.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../plugin/skills/unalike/assets/looks.css', import.meta.url), 'utf8');
 const PAIRS = [['ink', 'ground', 7], ['ink', 'tile', 7], ['ink', 'raised', 7], ['ink', 'well', 7], ['soft', 'ground', 4.5], ['soft', 'tile', 4.5], ['soft', 'raised', 4.5], ['soft', 'well', 4.5],
   ['quiet', 'ground', 3], ['quiet', 'tile', 3], ['on-accent', 'accent', 4.5], ['accent-ink', 'ground', 4.5], ['accent-ink', 'tile', 4.5], ['accent-ink', 'raised', 4.5],
   ['wrong', 'ground', 4.5], ['wrong', 'tile', 4.5], ['wrong', 'raised', 4.5], ['on-invert', 'invert', 7], ['edge', 'ground', 3], ['edge', 'tile', 3], ['edge', 'raised', 3]];

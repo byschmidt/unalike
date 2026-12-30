@@ -41,7 +41,7 @@ const shrink = (list, width) => {
   if (!browser || !list.length) return new Map();
   const room = mkdtempSync(join(tmpdir(), 'pack-')), page = join(room, 'page.html');
   writeFileSync(page, `<!doctype html><body>${list.map((p, i) => `<img id="i${i}" src="${p.uri}">`).join('')}<script>onload=()=>{for(const i of [...document.images]){const k=Math.min(1,${width}/i.naturalWidth),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);const o=document.createElement('output');o.id='o'+i.id.slice(1);o.textContent=c.toDataURL('image/webp',.82);i.replaceWith(o)}}</script>`);
-  const { stdout } = spawnSync(browser, ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${join(room, 'profile')}`, '--virtual-time-budget=8000', '--dump-dom', pathToFileURL(page).href], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 60_000 });
+  const { stdout } = spawnSync(browser, ['--headless=new', '--disable-gpu', `--user-data-dir=${join(room, 'profile')}`, '--virtual-time-budget=8000', '--dump-dom', pathToFileURL(page).href], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: 60_000 });
   rmSync(room, { recursive: true, force: true });
   const small = new Map();
   for (const [, i, uri] of (stdout || '').matchAll(/<output id="o(\d+)">(data:image\/webp;base64,[^<]+)</g)) if (uri.length < list[i].uri.length) small.set(list[i].file, uri);

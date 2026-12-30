@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const script = fileURLToPath(new URL('../skills/unalike/scripts/draw.mjs', import.meta.url));
+const script = fileURLToPath(new URL('../plugin/skills/unalike/scripts/draw.mjs', import.meta.url));
 const draw = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
 
 test('the same seed gives the same draw, and every option can win', () => {

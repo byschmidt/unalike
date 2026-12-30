@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lintProject, lintText } from '../skills/unalike/scripts/lint.mjs';
+import { lintProject, lintText } from '../plugin/skills/unalike/scripts/lint.mjs';
 
 const ids = (text, ext = '.tsx') => [...new Set(lintText(text, ext).map((h) => h.rule))].sort();
 

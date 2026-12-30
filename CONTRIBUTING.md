@@ -8,7 +8,7 @@ Open an issue with the request you typed, the result (a screenshot is enough), w
 
 ## Changing a rule
 
-Rules live in one place: `skills/unalike/references/rules.md`. The other files point to them by ID.
+Rules live in one place: `plugin/skills/unalike/references/rules.md`. The other files point to them by ID.
 
 - One rule, one question, and **yes always means fine**.
 - Four lines: Check, Why, Fix, and Unless if there is an honest exception.
@@ -22,7 +22,7 @@ Rules live in one place: `skills/unalike/references/rules.md`. The other files p
 Examples become habits. A model that reads "a tide curve you book on" will start drawing tide curves. So:
 
 - keep examples short and from very different trades
-- never use an example that matches one of the cases in `evals/`
+- never use an example that matches one of the cases in `plugin/evals/`
 
 ## Changing looks and parts
 
@@ -43,9 +43,9 @@ Short sentences, ordinary words, an instruction a careful beginner could follow.
 npm test
 ```
 
-Nothing to install. You need Node 22 or newer; the browser test skips itself if there is no Chrome. The cases in `evals/` run with `claude plugin eval .` and cost real tokens.
+Nothing to install. You need Node 22 or newer; the browser test skips itself if there is no Chrome. The cases in `plugin/evals/` run with `claude plugin eval plugin` and cost real tokens.
 
 ## Releasing
 
-1. Raise the version in `package.json`, `.claude-plugin/plugin.json` and `CITATION.cff`, there with the new `date-released`, and write the entry in `CHANGELOG.md`. `npm test` fails if one of the four is forgotten.
+1. Raise the version in `package.json`, `plugin/.claude-plugin/plugin.json`, `plugin/.codex-plugin/plugin.json` and `CITATION.cff`, there with the new `date-released`, and write the entry in `CHANGELOG.md`. `npm test` fails if one of the four is forgotten.
 2. After the merge, tag that commit: `git tag -a v1.2.3 -m "Version 1.2.3"`, then `git push origin v1.2.3`.

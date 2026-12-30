@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+The skill has a name of its own: **Unalike**. Until now it was called `ux-ui-cx-ai`.
+
+- Claude Code takes people who installed the plugin over to the new name. Everyone else installs it once more and deletes the old folder. The list of earlier works is kept.
+- What is installed is now only the folder `plugin/`. The live examples, their pictures and the tests stay in the repository, so an install is much smaller.
+- [plugin/README.md](plugin/README.md) says what the scripts run, keep and send.
+- `pack.mjs` starts Chrome with its sandbox on.
+- An icon, and the description that the plugin directories ask for.
+
 ## 1.3.1
 
 An early user asked for a hairdresser's app, got pink and was never asked about colours.

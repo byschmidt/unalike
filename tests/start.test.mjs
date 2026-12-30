@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const script = fileURLToPath(new URL('../skills/unalike/scripts/start.mjs', import.meta.url));
+const script = fileURLToPath(new URL('../plugin/skills/unalike/scripts/start.mjs', import.meta.url));
 const room = mkdtempSync(join(tmpdir(), 'start-test-'));
 const start = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
 

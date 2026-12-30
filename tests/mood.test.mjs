@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { contrast, parse, world } from '../skills/unalike/scripts/color.mjs';
-import { deal } from '../skills/unalike/scripts/cards.mjs';
-import { board, brief, check, clean, page } from '../skills/unalike/scripts/mood.mjs';
+import { contrast, parse, world } from '../plugin/skills/unalike/scripts/color.mjs';
+import { deal } from '../plugin/skills/unalike/scripts/cards.mjs';
+import { board, brief, check, clean, page } from '../plugin/skills/unalike/scripts/mood.mjs';
 
-const script = fileURLToPath(new URL('../skills/unalike/scripts/mood.mjs', import.meta.url));
+const script = fileURLToPath(new URL('../plugin/skills/unalike/scripts/mood.mjs', import.meta.url));
 const example = () => JSON.parse(execFileSync(process.execPath, [script, '--example'], { encoding: 'utf8' }));
 const folder = mkdtempSync(join(tmpdir(), 'mood-'));
 for (const n of [1, 2, 3]) writeFileSync(join(folder, `idea-${n}.html`), `<title>${n}</title><style>body{background:var(--ground);font-family:var(--display)}</style><h1>Idea ${n}</h1><script>alert(1)</script>`);

@@ -1,5 +1,5 @@
 .DS_Store
 node_modules/
-evals/results/
+plugin/evals/results/
 *.log
 .look/

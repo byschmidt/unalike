@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "unalike",
-      "source": "./",
+      "source": "./plugin",
       "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features."
     }
   ],
