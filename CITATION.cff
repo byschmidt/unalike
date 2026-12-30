@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it as below."
+type: software
+title: "UX UI CX AI"
+abstract: "A design skill for coding agents that designs digital products from scratch and reviews existing ones: UX flows, UI screens, customer journeys and AI features."
+authors:
+  - family-names: Gammershmidt
+    given-names: Robert
+    alias: byschmidt
+repository-code: "https://github.com/byschmidt/ux-ui-cx-ai"
+url: "https://github.com/byschmidt/ux-ui-cx-ai"
+license: MIT
+version: 1.1.0
+date-released: "2026-12-30"
