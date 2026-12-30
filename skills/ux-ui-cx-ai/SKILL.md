@@ -7,7 +7,7 @@ license: MIT
 
 # UX UI CX AI Design
 
-You already know how to make a page that looks good. This skill brings what is easily missing: facts from the subject before any style, finished looks whose light, type and spacing are worked out, starting points from outside your head, a flow whose ends meet, a memory of earlier works, measuring, and somebody who reads the result cold. Two things count the same: it looks expensive, and no two products look related. The look brings the first, the subject and the chance inside the look bring the second. Answer in the language of the person you work with.
+You already know how to make a page that looks good. This skill brings what is easily missing: facts from the subject before any style, a finished look whose light, type and spacing are worked out, starting points from outside your head, a map of every place down to the last dialog, a memory of earlier works, measuring, and somebody who reads the result cold. Two things count the same: it looks expensive, and no two products look related. The look brings the first; the subject, its instrument and the chance inside the look bring the second. Answer in the language of the person you work with.
 
 ## What decides
 
@@ -39,13 +39,13 @@ When things pull in different directions, the higher line wins.
 
 ## Create
 
-**1. Facts.** Collect fifteen facts about this trade and this place before any style: tools, materials, units, forms, words, what goes wrong, who is annoyed by what. Search if you can. Mark each as seen, told or assumed. Then the frame, four lines: who, in which moment, wants what done, how you would notice that it worked. A product: choose the key screen and the two to four that carry its main flow. Four finished screens beat twelve sketches.
+**1. Facts.** Collect fifteen facts about this trade and this place before any style: tools, materials, units, forms, words, what goes wrong, who is annoyed by what. Search if you can. Mark each as seen, told or assumed. Then the frame, four lines: who, in which moment, wants what done, how you would notice that it worked. A product: choose the key screen and the two to four that carry its main flow; they come first and set the finish for the rest.
 
-**2. Ends.** Everything that changes hands or changes state (an order, a booking, a case, a promise) goes into a small file with the people, the places and the states. `node scripts/ends.mjs flow.json` names states nobody sees, people who must act on something they never learn, ways without a way back. `--example` shows the form. Then ask what a program cannot know: can a known case change its kind? Do people of both sorts named in the brief, those who book and those who buy, find a door on the first screen? Who does the daily work behind the page, and can they do it from a phone in one minute?
+**2. The whole map.** Before anything is drawn, list **every place** of the product, small windows included: screens, sheets, dialogs, confirmations, notices, messages, settings, the first run, and for each its cases: empty, loading, error, offline, too much. What is forgotten here is missing at the end, and people notice the missing dialog sooner than the missing idea. Write it into a small file with the people and with everything that changes its state (an order, a booking, a promise). `node scripts/ends.mjs flow.json` names places nobody can open, lists without an empty case, states nobody sees, ways without a way back, and what products of this kind usually have and yours has not. `--example` shows the form. Then ask what a program cannot know: can a known case change its kind? Do all sorts of people named in the brief find a door on the first screen? Who does the daily work behind the page, and can they do it from a phone in one minute?
 
-**3. Cards.** `node scripts/cards.mjs deal --for page --cliches "a | b | c | d | e"` with the five things everybody in this trade puts on a page; `--for tool` for something open all day, `--for app` for something in the hand. It deals three starting points for ideas. Each wears a finished look with an accent, a typeface, corners and a first screen from its recipe, and one of the clichés and one habit of this skill are forbidden for this project. The cards come from outside because your own shortlist always begins with the same entry. Add `--script cyrillic` or `greek` when the words need it. Choose the idea for the idea. If a person chooses, they choose the look too; if nobody is there, the winner wears the look of the card named under the deal. Every look needs something, a photograph, an object, data: get it, and if you cannot get it well, take the next card. Dark is wrong for daylight and long reading. A client's brand comes before every card, and only their brand or their own wish lifts the ban on yellow or orange with heavy black type.
+**3. Cards.** `node scripts/cards.mjs deal --for page --cliches "a | b | c | d | e"` with the five things everybody in this trade puts on a page; `--for tool` for something open all day, `--for app` for something in the hand. It deals three starting points for ideas. All three wear the house look, [Instrument](references/looks/instrument.md), and each differs in where things lie, shade, accent, typeface and corners. Chance decides because your own shortlist always begins with the same entry. One of the clichés and one weak habit are forbidden for this project. Add `--script cyrillic` or `greek` when the words need it. If a person chooses, they choose from the three; if nobody is there, the winning idea wears card 1. Dark is wrong for daylight and long reading: then take the shade of the next card. A client's brand comes before every card. They want something quite different, a poster, a dark stage, one colour over everything? `--style any` deals from all eight looks.
 
-**4. Ideas.** Open [direction.md](references/direction.md). Write ten ideas in one go, one line each: what somebody sees from three metres away, and what it tells them. Strike those that would fit another trade. Keep three from three different cards, with different look, layout and type. The idea is **one thing that works**: the instrument, the picture or the sentence in the middle. It is not a costume for the page. Everything around it stays quiet and is made of the look.
+**4. Ideas.** Open [direction.md](references/direction.md). Write ten ideas in one go, one line each: what somebody sees from three metres away, and what it tells them. Strike those that would fit another trade. Keep three from three different cards, with different layout, colour and type. The idea is **one thing that works**: for a tool or an app always an instrument in the unit of the trade, on a page the offer that can be tried. It is not a costume and not a riddle: whoever sees it for the first time reads it in a second. Everything around it stays quiet and is made of the look.
 
 **5. Mood board.** For something new, when a person is there to answer: build the three ideas as rough first screens with their real words, forty lines of HTML each, and let the person choose. `node scripts/mood.mjs mood.json` opens a page where the idea, colours, typeface, rhythm, form, pictures, movement and character can be picked and seen at once, and prints the answers as a brief. `--example` shows the file; write every text of it for this subject, in the person's language. Ask with it for one photograph of something that exists only at their place.
 No browser on their side? Send the page with `--file`, or ask the same questions in the chat. They said "just do it", nobody can answer, or a brand is given? Decide yourself, build the strongest idea and name the other two in the answer. Ask once, never twice.
@@ -57,20 +57,43 @@ No browser on their side? Send the page with `--file`, or ask the same questions
 **8. Build.** In a project: its stack and components. From a blank page:
 
 ```bash
-node scripts/start.mjs page.html --look instrument --hue 16 --font "Host Grotesk" --corners soft --parts statement,seam,figure,track
+node scripts/start.mjs page.html --look instrument --shade tint --hue 340 --grey 250 --font "Host Grotesk" --corners soft --parts statement,seam,figure,track
 ```
 
-Take the line from your card and **read the recipe of that look in [looks](references/looks/) first**: its sizes, its first screen, how it falls apart. It is the level the page has to reach. `--parts` adds small tested pieces, `--list` names them; what carries the idea you build yourself, as finely as the parts. A brand or a mood board with its own colours starts with `--ground "#dfe9e4" --accent "#a8380f"` in place of the look, and every other role is worked out. [craft.md](references/craft.md) for composing and finish, [typefaces.md](references/typefaces.md) when you choose the type, [build.md](references/build.md) for the native element of each job, [pictures.md](references/pictures.md) for photographs, drawing, 3D and generated images, [motion.md](references/motion.md) for movement. Every state can be reached. A control that does nothing is worse than none.
+Take the line from your card and **read the recipe of that look in [looks](references/looks/) first**: its sizes, its first screen, how it falls apart. It is the level the page has to reach. `--parts` adds small tested pieces, `--list` names them; what carries the idea you build yourself, as finely as the parts. A brand or a mood board with its own colours starts with `--ground "#dfe9e4" --accent "#a8380f"` in place of the look, and every other role is worked out. [craft.md](references/craft.md) for composing and finish, [typefaces.md](references/typefaces.md) when you choose the type, [build.md](references/build.md) for the native element of each job, [pictures.md](references/pictures.md) for photographs, drawing, 3D and generated images, [motion.md](references/motion.md) for movement.
 
-**9. Look and measure.** `node scripts/look.mjs page.html` renders the page at phone and desktop width, saves screenshots and measures. **Open the screenshots each time**, the whole page and not only its top. Then `node scripts/cards.mjs check --look … --ground … --font … --layout "…"` against the last ten works. Go on as long as you can name a fault, and stop when you cannot. Without a browser, say plainly that you have not seen it rendered.
+First the key screens at full finish, then **every other place of the map**, down to the last dialog, in the same finish: a confirmation says what will be lost and names the act on its button, an empty list says what will stand here and offers the first step. Each place opens at its own address (`#give-the-lane-back`) and carries `data-place="give-the-lane-back"`; `ends.mjs --list flow.json` prints the names. An address first puts the page back to its beginning, then opens the place, so that nothing old shows behind a dialog. No element gets the address as its `id`, or the browser scrolls by itself. A case that cannot happen here, such as sending where saving is instant, goes into `without` with its reason. A control that does nothing is worse than none.
+
+**9. Look and measure.** `node scripts/look.mjs page.html --places flow.json` opens every place and lays all of them on one sheet; what does not open is named. `node scripts/look.mjs page.html` renders the page at phone and desktop width, saves screenshots and measures. **Open the screenshots each time**, the whole page and not only its top. Then `node scripts/cards.mjs check --look … --ground … --font … --layout "…"` against the last ten works. Four rounds are normal, each with its own question:
+
+1. *Broken?* Overlaps, cut words, contrast, empty spots, the phone.
+2. *At the level?* Put it beside [level.webp](assets/level.webp). Name the largest gap (size, weight, density, spacing, picture, colour), close it, take the next one.
+3. *Does it move well?* `--film "body"` gives a strip of frames.
+4. *Is it finished?* Enlarge the best and the worst part with `--only "selector"` and go through "The last tenth" in craft.md.
+
+Without a browser, say plainly that you have not seen it rendered.
 
 **10. Read cold.** If you can start a separate agent, give it the screenshots and the file, not your reasons, and the questions under "Read cold" in [review.md](references/review.md#read-cold). It changes nothing. Repair what is true, at most two rounds. Without a second agent go through the same questions yourself and say so in the answer.
 
 **11. Gate**, then hand over as described under "How to answer". `node scripts/pack.mjs page.html` puts everything into one file. Decisions for later screens go into `DESIGN.md` ([template](assets/DESIGN.md)). `node scripts/cards.mjs remember --name … --idea … --look … --ground … --font … --layout "…"` keeps one line on this computer, so that the next work takes another way.
 
+## What makes it look expensive
+
+[assets/level.webp](assets/level.webp) shows two screens made with this skill. **Look at it before you build, and put your screenshot beside it in every round.** It is a level and not a template: take the finish, never the colour, the subject or the arrangement. Dealt the four screens side by side as well? Then let another one lead, put the tones in another order and give each another middle than there.
+
+- **The product at work is the first screen**, also on a website: the plan, the calculator, the timetable, the real list, running and with real words in it. Never a photograph with a slogan.
+- **Three to five parts in view, each in the form its content asks for**: a drawing, a map, a figure, a curve, a list. One leads and takes most of the room. An app stands on a laptop as its three or four main screens side by side, along one way, each in its own tone: pale, map, lit, deep.
+- **Real data, as much as the person needs**: names, times, prices, the late one, the odd one. Emptiness is not elegance on a screen that people came to use.
+- **One figure large and thin**, 64 to 150 px in weight 300, then a jump to 19, 15 and 13. A headline of two sentences may be pale in the first and black in the second.
+- **One instrument in the unit of the trade**: hairlines, ticks, tracks, names on the lines, the plan hatched, the present black. It says at a glance what is right and what is not.
+- **A quiet ground**, tiles a shade lighter with narrow seams, no frames, no shadows. **One hot colour** that lights one part and marks what needs somebody. Controls are black.
+- **At most one picture**, cropped hard, inside a part, and only if it is excellent.
+
+What differs from project to project: where the parts lie and which one leads, shade, accent, typeface, corners, and above all the instrument, which exists only for this trade.
+
 ## What makes it look cheap
 
-Worse than looking generated, and the usual end of a clever idea. Any of these on the screenshot: go back to the recipe.
+Any of these on the screenshot: go back to the recipe.
 
 - a strong or muddy colour over the whole page: brown, maroon, mauve, salmon, mid blue. Large areas are neutral, or one clean hue that the look has worked out
 - the subject as material: cloth, dough, fur, tiles and bandage that fill the page or carry the words
@@ -85,7 +108,6 @@ Worse than looking generated, and the usual end of a clever idea. Any of these o
 These arrive by habit. If one appears, you should be able to say why **here**. Avoiding one usually brings in the next, so go back to the idea and not to the opposite.
 
 - three or four equal cards with icon, title and grey sentence; boxes inside boxes
-- a headline in two tones, one huge thin number, pale tiles on grey and one glowing gradient card, **all together**. Two of them well made are a look, four are a uniform
 - cream with a serif and terracotta; near-black with neon; violet to blue
 - a pill or tiny capitals above the headline; one word of it in another colour; a row of logos
 - people and landscapes put together from circles and rounded rectangles; clip art; emoji as icons
@@ -101,12 +123,12 @@ Answer from the screenshots. A "no" goes back to its step. The IDs lead to [rule
 
 1. Can you say in one sentence who opens this and what they leave with, and is that the strongest thing on the first screenful? (F1, F12, L1)
 2. Is there one main action, and does its label say what will happen? (F2, F3)
-3. Do empty, loading, error and extreme content exist, and does the error say what, where and how out? (S1 to S7)
+3. Does `look.mjs --places` open every place of the map without a problem, and is every dialog, empty list and error on the sheet as well made as the first screen? Does the error say what, where and how out? (S1 to S7)
 4. Does every control do something, does typed work survive, does the main path reach its end? (F5, F9)
 5. Does every number, quote and logo have a source, or is it named as sample data in your answer? (W5)
 6. Are price, commitment and the way out visible, without pressure? (J2, J5, H1 to H3)
 7. With AI inside: can people check it, correct it, stop it, and do important steps wait for them? (A5 to A8)
-8. Put beside a page you admire, does it hold its own in light, type, spacing and picture? Nothing from the list of what looks cheap? (B3, L2, T2)
+8. Put beside level.webp, does it hold its own in light, type, density and spacing? Is the product itself at work on the first screen, in three parts or more? Nothing from the list of what looks cheap? (B3, L2, T2)
 9. With all words hidden, does the first screen still belong to this subject? And the middle and the bottom of the page? (B1, B2)
 10. Put beside the last work, would anybody say they come from the same hand? (B3)
 11. Can anybody say in one second what each picture shows? (I1)
@@ -127,8 +149,8 @@ Run from this skill's folder, with absolute paths for your own files. Node 22 or
 | Command | For |
 |---|---|
 | `ends.mjs`, `cards.mjs`, `mood.mjs` | the flow, the starting points and the memory, the mood board |
-| `start.mjs <file>` | the first file from your own ground, accent and typeface |
-| `look.mjs <file or URL>` | screenshots and measurements; `--widths 390,768,1440`, `--dark`, `--click "selector"`, `--film "selector"`, `--only "selector"`, `--out folder` |
+| `start.mjs <file>` | the first file: the look with your shade, accent and typeface, or your own ground |
+| `look.mjs <file or URL>` | screenshots and measurements; `--widths 390,768,1440`, `--dark`, `--click "selector"`, `--film "selector"`, `--only "selector"`, `--places flow.json`, `--out folder` |
 | `photo.mjs "<words>" --to pictures` | photographs and museum objects without copyright, as a sheet to choose from |
 | `swift scripts/cutout.swift photo.jpg thing.png` | the thing without its background, on a Mac |
 | `color.mjs roles <accent>` | a brand colour as a full set for both themes; `check <text> <ground>` for one pair |

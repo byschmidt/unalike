@@ -7,8 +7,9 @@
  *   node cards.mjs works | forget
  *
  * deal      three cards for three ideas: where to look, whose eyes, where the weight sits, and a finished look with its accent, typeface,
- *           corners and first screen. Also what is forbidden in this project: one cliche of the trade, one habit of this skill.
+ *           corners and first screen. Also what is forbidden in this project: one cliche of the trade, one weak habit of this skill.
  *           --for tool | app | page, --script cyrillic or greek, --seed repeats a deal.
+ *           All three wear the house look, Instrument, each laid out, coloured and set differently. --style any deals from all eight looks.
  * check     compares ground, typeface and layout with the last ten works.
  * remember  writes one line into ~/.ux-ui-cx-ai/works.json. It stays on this computer.
  *           UX_WORKS=path puts the file elsewhere, UX_WORKS=off keeps nothing.
@@ -34,17 +35,23 @@ const PLACES = [
   'it fills the whole first screen, words sit in it', 'it runs from edge to edge and cuts the screen', 'it grows from one corner', 'it stands upright through the whole page',
   'it is repeated many times, small, each one different', 'it holds the words, like a sign or a label', 'it is the control people use', 'it is cut off, only a part of it is seen, far too large',
 ];
+// The house look is one: Instrument. What differs from work to work is where things lie, the shade of the bench, accent, typeface and corners.
+export const PLACED = {
+  tool: ['News, then the bench', 'One instrument', 'List and answer', 'The scale upright', 'The long band', 'Middle and wings'],
+  app: ['Four along the way', 'One in front', 'Three and a column', 'Staggered', 'Over the instrument'],
+  page: ['The offer that runs', 'The plan over everything', 'The sentence in the tile', 'The band and the price', 'Bench of answers'],
+};
 // A look is a finish that has been worked out: light, type, spacing. Chance chooses which one, and inside it accent, typeface, corners and
 // composition. It never makes up a ground or a voice from nothing: that gives different pages, and cheap ones.
 // for: tool (open all day), app (in the hand), page (a front door). hues: OKLCH degrees, from and to; no yellow in the loud ones, see ALWAYS.
 export const LOOKS = {
-  instrument: { tone: 'light', for: ['tool', 'app', 'page'], needs: 'something to measure', hues: [[12, 45], [128, 150], [335, 360]], corners: ['small', 'soft', 'round'],
-    faces: 'Inter Tight, Host Grotesk, Geist, SUSE, Hanken Grotesk, TikTok Sans, Sofia Sans, Onest', first: ['News, then the bench', 'One instrument', 'List and answer', 'The scale upright', 'One question, one answer'] },
+  instrument: { tone: 'light', for: ['tool', 'app', 'page'], needs: 'something to measure', hues: [[12, 45], [335, 360], [300, 328], [128, 152], [168, 192], [228, 262]], corners: ['small', 'soft', 'round'],
+    faces: 'Inter Tight, Host Grotesk, Geist, SUSE, Hanken Grotesk, TikTok Sans, Sofia Sans, Onest, Figtree, Albert Sans, Manrope, Outfit, Red Hat Display, Funnel Display, Jost, Commissioner', first: Object.values(PLACED).flat() },
   light: { tone: 'light', for: ['app', 'page'], needs: 'a reason for the light to change', hues: [[5, 45], [130, 175], [200, 250], [285, 355]], corners: ['soft', 'round'],
-    faces: 'Figtree, Outfit, Parkinsans, Albert Sans, Hanken Grotesk, Mulish, Onest, Manrope, Commissioner', first: ['Somebody listens', 'The day as light', 'The page of a product', 'The light between', 'A line of light'] },
-  paper: { tone: 'light', for: ['app', 'page'], needs: 'the thing itself as a photograph or a good render', hues: [[12, 45], [130, 165], [235, 275], [335, 360]], corners: ['sharp', 'small'],
+    faces: 'Figtree, Outfit, Parkinsans, Albert Sans, Hanken Grotesk, Mulish, Onest, Manrope, Commissioner', first: ['Somebody listens', 'The day as light', 'The page of a product', 'The light between', 'Light in one tile'] },
+  paper: { tone: 'light', for: ['page'], needs: 'the thing itself as a photograph or a good render', hues: [[12, 45], [130, 165], [235, 275], [335, 360]], corners: ['sharp', 'small'],
     faces: 'Hanken Grotesk, Schibsted Grotesk, Instrument Sans, Golos Text, Commissioner, Inter Tight, Instrument Serif, Source Serif 4', first: ['One object', 'The shelf', 'The sheet', 'The detail', 'Laid out'] },
-  window: { tone: 'picture', for: ['app', 'page'], needs: 'one strong, real photograph', hues: [[12, 45], [130, 165], [200, 255], [335, 360]], corners: ['small', 'soft', 'round'],
+  window: { tone: 'picture', for: ['page'], needs: 'one strong, real photograph', hues: [[12, 45], [130, 165], [200, 255], [335, 360]], corners: ['small', 'soft', 'round'],
     faces: 'Manrope, Instrument Sans, Albert Sans, Red Hat Display, Jost, Commissioner, Newsreader', first: ['The room', 'Room and desk', 'The view below the line', 'Two pictures, one seam', 'The strip'] },
   hue: { tone: 'colour', for: ['tool', 'app', 'page'], needs: 'the nerve to leave every other colour out', hues: [[10, 38], [135, 170], [225, 268], [290, 350]], corners: ['small', 'soft', 'round'],
     faces: 'Bricolage Grotesque, Familjen Grotesk, Funnel Display, Rethink Sans, Onest, Geologica, Golos Text', first: ['The flag', 'The steps', 'The bright room', 'The split', 'The band'] },
@@ -56,18 +63,18 @@ export const LOOKS = {
     faces: 'Hanken Grotesk, Zalando Sans SemiExpanded, Albert Sans, Host Grotesk, Inter Tight, Jost, Manrope, Geologica', first: ['The horizon', 'The object', 'The number', 'The edge', 'The row'] },
 };
 export const KINDS = ['tool', 'app', 'page'];
+// First screens for a front door. A tool and an app need several parts at work, not one thing with air around it.
+export const DOORS = ['Somebody listens', 'The page of a product', 'The bright room', 'The flag', 'Front door of a technical product'];
 
+// Only what makes a page weaker stands here. Pale tiles, a thin large figure, one lit card, a ruler, phones in a row are the finish itself:
+// version 1.2.0 forbade them by turns, and its screens were worse for it. What must differ is colour, type, arrangement and the instrument.
 export const HABITS = {
-  'things on a shelf': 'a row of drawn things standing on a dark line at the foot of the first screen',
-  'headline top left': 'a heavy headline of two short sentences at the top left, everything else below it',
+  'photo with a slogan': 'one large photograph with a headline on or beside it, and nothing on the first screen that works',
+  'things on a shelf': 'a row of things standing on a dark line at the foot of the first screen',
+  'one thing and air': 'a single object or line in an empty page, where people came for several answers',
+  'riddle': 'a metaphor that has to be explained: a door for sleep, a towel for courage',
+  'coloured wall': 'one strong colour over the whole page',
   'picture in an ordinary page': 'one good picture or sign, set into rows, cards and buttons that could belong to anybody',
-  'two-tone headline': 'a headline whose first half is pale and second half dark',
-  'pale tiles': 'a pale grey ground with nearly white tiles a few pixels apart',
-  'giant number': 'one very large, very thin number as the hero',
-  'glowing card': 'a gradient card with a dark button in it',
-  'pink on grey': 'a pink, coral or orange accent on neutral grey',
-  'ruler and hatching': 'ticks, hatched bars, a floating bar of pills',
-  'phones in a row': 'phones side by side under one sentence',
   'plain lower half': 'a strong first screen, then headings, thin lines and white space',
 };
 
@@ -76,11 +83,23 @@ export const ALWAYS = ['a yellow, ochre or orange ground with heavy black sans s
 
 const pick = (list, seed) => list.map((x) => [createHash('sha256').update(`${seed}|${x}`).digest('hex'), x]).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, x]) => x);
 
-export const deal = ({ cliches = [], works = [], seed, script, kind = 'page' }) => {
+export const deal = ({ cliches = [], works = [], seed, script, kind = 'page', style }) => {
   const sources = pick(SOURCES, `${seed}s`), eyes = pick(EYES, `${seed}e`), places = pick(PLACES, `${seed}p`);
+  const banned = () => { const often = Object.keys(HABITS).map((h) => [h, works.slice(-10).filter((w) => w.habits?.includes(h)).length]).sort((a, b) => b[1] - a[1]); return [...pick(cliches, `${seed}c`).slice(0, 1), HABITS[often[0][1] > 0 ? often[0][0] : pick(Object.keys(HABITS), `${seed}h`)[0]], ...ALWAYS]; };
   const speaks = (name) => !script || FONTS.find((f) => f.name === name)?.[script];
   const chance = (k) => createHash('sha256').update(`${seed}|${k}`).digest().readUInt32BE() / 2 ** 32;
-  // Three looks in at least two tones. What the last two works wore stays in the wardrobe, as long as three others are left.
+  if (style !== 'any') {
+    const L = LOOKS.instrument, late = works.slice(-4), used = (s) => late.some((w) => (w.layout || '').toLowerCase().includes(s.toLowerCase()));
+    const fresh = (list, bad) => { const good = list.filter((x) => !bad(x)); return good.length >= 3 ? good : [...good, ...list.filter(bad)]; };
+    const first = fresh(pick(PLACED[kind], `${seed}c`), used), hues = pick(L.hues.map((r) => r.join('-')), `${seed}h`);
+    const face = fresh(pick(L.faces.split(', ').filter(speaks), `${seed}f`), (f) => late.some((w) => w.font === f));
+    // Night comes once in nine: it is wrong for daylight and long reading
+    const shades = fresh([...new Set(Array.from({ length: 40 }, (_, i) => ['mist', 'paper', 'tint', 'stone', 'mist', 'paper', 'tint', 'stone', 'night'][Math.floor(chance(`n${i}`) * 9)]))], (s) => late.slice(-1).some((w) => (w.look || '').includes(s)));
+    const dress = [0, 1, 2].map((i) => { const [from, to] = hues[i].split('-').map(Number); return { look: 'instrument', shade: shades[i], hue: Math.round(from + chance(`h${i}`) * (to - from)) % 360, grey: pick(['20', '80', '150', '250', '300'], `${seed}g${i}`)[0], font: face[i], corners: pick(L.corners, `${seed}k${i}`)[0], first: first[i], needs: L.needs }; });
+    return { ideas: dress.map((d, i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...d })), dress: '1', banned: banned() };
+  }
+  // Three looks in at least two tones. What the last two works wore stays in the wardrobe, as long as three others are left. A tool has only
+  // three looks: there the last one may lie on the table again, but it does not win.
   const fits = pick(Object.keys(LOOKS).filter((l) => LOOKS[l].for.includes(kind) && LOOKS[l].faces.split(', ').some(speaks)), `${seed}l`);
   const worn = works.slice(-2).map((w) => w.look), rest = fits.filter((l) => !worn.includes(l)), pool = rest.length >= 3 ? rest : fits, looks = pool.slice(0, 3);
   if (new Set(looks.map((l) => LOOKS[l].tone)).size < 2) { const other = pool.slice(3).find((l) => LOOKS[l].tone !== LOOKS[looks[0]].tone); if (other) looks[2] = other; }
@@ -90,11 +109,9 @@ export const deal = ({ cliches = [], works = [], seed, script, kind = 'page' }) 
     const L = LOOKS[look], [from, to] = pick(L.hues.map((r) => r.join('-')), `${seed}h${look}`)[0].split('-').map(Number);
     const face = pick(L.faces.split(', ').filter(speaks), `${seed}f${look}`), font = face.find((f) => !faces.includes(f) && !works.slice(-3).some((w) => w.font === f)) || face[0];
     faces.push(font);
-    return { look, hue: Math.round(from + chance(`h${look}`) * (to - from)) % 360, font, corners: pick(L.corners, `${seed}k${look}`)[0], first: pick(L.first, `${seed}c${look}`)[0], needs: L.needs };
+    return { look, hue: Math.round(from + chance(`h${look}`) * (to - from)) % 360, font, grey: pick(['20', '80', '150', '250', '300'], `${seed}g${look}`)[0], corners: pick(L.corners, `${seed}k${look}`)[0], first: pick(look === 'instrument' ? PLACED[kind] : L.first, `${seed}c${look}`).find((f) => kind === 'page' || !DOORS.includes(f)), needs: L.needs };
   });
-  const often = Object.keys(HABITS).map((h) => [h, works.slice(-10).filter((w) => w.habits?.includes(h)).length]).sort((a, b) => b[1] - a[1]);
-  const habit = often[0][1] > 0 ? often[0][0] : pick(Object.keys(HABITS), `${seed}h`)[0];
-  return { ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...dress[i] })), dress: pick(['1', '2', '3'], `${seed}d`)[0], banned: [...pick(cliches, `${seed}c`).slice(0, 1), HABITS[habit], ...ALWAYS] };
+  return { ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...dress[i] })), dress: (() => { const order = pick(['1', '2', '3'], `${seed}d`), last = works.at(-1)?.look; return order.find((n) => looks[n - 1] !== last) || order[0]; })(), banned: banned() };
 };
 
 export const compare = (work, works) => {
@@ -121,13 +138,12 @@ const main = () => {
   const works = read(), list = (s) => (s || '').split('|').map((x) => x.trim()).filter(Boolean);
   try { if (opt.ground) parse(opt.ground); } catch (e) { console.error(e.message); process.exitCode = 2; return; }
   if (mode === 'deal') {
-    const seed = opt.seed || randomBytes(3).toString('hex'), kind = opt.for || 'page', d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script, kind });
+    const seed = opt.seed || randomBytes(3).toString('hex'), kind = opt.for || 'page', d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script, kind, style: opt.style });
     d.ideas.forEach((c, i) => console.log(`Idea ${i + 1}
   look at   ${c.source}
   through   ${c.eyes}
-  weight    ${c.place}
-  look      ${c.look}, first screen "${c.first}" (references/looks/${c.look}.md). Needs ${c.needs}
-  start     --look ${c.look} --hue ${c.hue} --font "${c.font}" --corners ${c.corners}`));
+${kind === 'page' ? `  weight    ${c.place}\n` : ''}  look      ${c.look}, first screen "${c.first}" (references/looks/${c.look}.md). Needs ${c.needs}
+  start     --look ${c.look}${c.shade ? ` --shade ${c.shade}` : ''} --hue ${c.hue} --grey ${c.grey} --font "${c.font}" --corners ${c.corners}`));
     console.log(`
 Nobody there to choose? Then the winning idea wears the look of card ${d.dress}, whichever idea it is. Cannot give it what it needs? Take the next card.`);
     console.log(`\nForbidden in this project\n${d.banned.map((b) => `  ${b}`).join('\n')}`);

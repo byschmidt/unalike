@@ -4,7 +4,7 @@
  *   node start.mjs page.html --ground "#c9d8cf" --ink "#16241d" --accent "#b3261e" --font "Sofia Sans" --weight 700
  *        [--signs "late:#b3261e,done:#2c5b49"]   your own palette: all other roles are worked out, contrast included
  *   node start.mjs page.html --look instrument --parts statement,seam,track,figure     one of the finished looks
- *        [--hue 36] [--grey 130]
+ *        [--hue 36] [--grey 130] [--shade mist|paper|tint|stone|night]   (shades belong to instrument)
  *   both: [--parts a,b] [--font "Manrope"] [--text-font "Inter Tight"] [--corners sharp|small|soft|round]
  *        [--lang en] [--title "Harbour desk"] [--force]
  *   node start.mjs --list          the looks, the parts, the typefaces
@@ -50,6 +50,20 @@ const PLAIN = `
   --size-display: clamp(2.5rem, 1rem + 4.6vw, 5.25rem);
   --r-tile: 14px; --r-part: 8px; --r-control: 8px; --seam: 8px; --pad: 24px;
 `;
+
+// The bench of Instrument in five lights. Roles that are not named stay as they are in looks.css; tests/looks.test.mjs proves every pair.
+export const SHADES = {
+  mist: {},
+  paper: { ground: '0.955 0.004', tile: '0.985 0.002', raised: '1 0', well: '0.94 0.004', line: '0.915 0.005' },
+  tint: { ground: '0.905 0.022', tile: '0.957 0.012', raised: '0.988 0.005', well: '0.925 0.018', line: '0.875 0.024', ink: '0.2 0.02', invert: '0.22 0.035', soft: '0.465 0.03', quiet: '0.555 0.03', edge: '0.585 0.02', 'accent-ink': '0.465 0.15', wrong: '0.465 0.17' },
+  stone: { ground: '0.845 0.006', tile: '0.915 0.004', raised: '0.965 0.003', well: '0.87 0.006', line: '0.815 0.007', soft: '0.415 0.01', quiet: '0.5 0.01', edge: '0.53 0.009', 'accent-ink': '0.42 0.14', wrong: '0.42 0.16' },
+  night: { ground: '0.17 0.007', tile: '0.215 0.008', raised: '0.27 0.009', well: '0.145 0.006', line: '0.3 0.009', edge: '0.58 0.01', faint: '0.42 0.01', ink: '0.955 0.004', soft: '0.735 0.012', quiet: '0.615 0.012', invert: '0.965 0.004', 'on-invert': '0.17 0.006', 'accent-ink': '0.78 0.15', wrong: '0.76 0.15' },
+};
+export const shade = (body, name) => {
+  let out = name === 'night' ? body.replace('color-scheme: light', 'color-scheme: dark') : body;
+  for (const [role, value] of Object.entries(SHADES[name])) out = out.replace(new RegExp(`(--${role}: oklch\\()[\\d.]+ [\\d.]+`), `$1${value}`);
+  return out;
+};
 
 const looks = () => [...asset('looks.css').matchAll(/\/\* +(\d) +(\S[^.]*)\. ([\s\S]*?)\*\/\s*\[data-look="(\w+)"\] \{([^}]+)\}/g)]
   .map(([, , title, about, name, body]) => ({ name, title, about: about.replace(/\n \*/g, ' ').replace(/\s+/g, ' ').trim(), body }));
@@ -108,7 +122,9 @@ const main = () => {
   if (unknown.length) return stop(`No part "${unknown.join(', ')}". There are: ${kit.list.map((p) => p.key).join(', ')}`);
   if (opt.corners && !CORNERS[opt.corners]) return stop(`--corners is one of ${Object.keys(CORNERS).join(', ')}`);
 
-  let body = look.body;
+  if (opt.shade && (look.name !== 'instrument' || !SHADES[opt.shade])) return stop(`--shade belongs to --look instrument and is one of ${Object.keys(SHADES).join(', ')}`);
+
+  let body = opt.shade ? shade(look.body, opt.shade) : look.body;
   const set = (name, value) => { body = body.replace(new RegExp(`(--${name}:)[^;]+;`), `$1 ${value};`); };
   if (own) {
     const read = (name) => (opt[name] ? parse(opt[name]) : undefined);

@@ -21,6 +21,10 @@
  *   --json            print the full report as JSON instead of the summary
  *   --allow-no-sandbox  only for containers where Chrome refuses to start
  *
+ * Places: every screen, sheet, dialog and case of a flow on one sheet
+ *   --places FLOW     the file of ends.mjs. The page opens a place at its address (#give-the-lane-back)
+ *                     and marks it data-place="give-the-lane-back"; what does not open is named
+ *
  * Film: one sheet of pictures taken at exact moments while the page moves
  *   --film TO         from opening the page to TO milliseconds; 400:1600 starts later
  *   --every MS        time between two pictures (default: twelve pictures)
@@ -33,6 +37,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findBrowser } from './browser.mjs';
+import { address, drawn } from './ends.mjs';
 
 const fail = (message, code = 1) => { console.error(`Not measured. ${message}`); process.exit(code); };
 
@@ -49,6 +54,7 @@ for (let i = 0; i < argv.length; i += 1) {
   else if (a === '--max-shots') opt.maxShots = Number(value());
   else if (a === '--click') opt.clicks.push(value());
   else if (a === '--only') opt.only.push(value());
+  else if (a === '--places') opt.places = value();
   else if (a === '--film') opt.film = value().split(':').map(Number);
   else if (a === '--every') opt.every = Number(value());
   else if (a === '--do') opt.acts.push(value());
@@ -105,7 +111,7 @@ const cleanUp = () => {
 };
 process.on('exit', cleanUp);
 ['SIGINT', 'SIGTERM'].forEach((s) => process.on(s, () => process.exit(130)));
-const LIMIT = Number(process.env.LOOK_TIMEOUT_MS) || (opt.film ? 150_000 : 60_000);
+const LIMIT = Number(process.env.LOOK_TIMEOUT_MS) || (opt.film || opt.places ? 150_000 : 60_000);
 let stage = 'the browser to start';
 const watchdog = setTimeout(() => fail(`Gave up after ${LIMIT / 1000} seconds while waiting for ${[...pending.values()].map((p) => p.method).join(', ') || stage}.`), LIMIT);
 const began = Date.now();
@@ -300,6 +306,39 @@ const lookAt = async (width, scheme) => {
   return { width, scheme, shots, cutShort, problems: [...new Set(problems)], ...report };
 };
 
+/* ---------- many pictures on one sheet ---------- */
+const sheetOf = async (name, pictures, box, cell) => {
+  step('the contact sheet');
+  const columns = Math.min(pictures.length, Math.max(1, Math.floor(1960 / (cell + 8))));
+  const high = Math.ceil(cell * box.height / box.width);
+  const sheet = { width: columns * (cell + 8) + 8, height: Math.ceil(pictures.length / columns) * (high + 30) + 8 };
+  const table = await newTab();
+  await table.page('Emulation.setDeviceMetricsOverride', { ...sheet, deviceScaleFactor: 1, mobile: false });
+  await table.run(`document.body.style.cssText = 'margin:0;padding:8px 0 0 8px;background:#5c5c5c;font:13px/22px system-ui;color:#fff;display:flex;flex-wrap:wrap;gap:0 8px'; true`);
+  for (const [t, data] of pictures) await table.run(`(async () => { const f = document.createElement('figure'); f.style.cssText = 'margin:0;width:${cell}px;height:${high + 30}px'; const i = new Image(); i.src = 'data:image/jpeg;base64,${data}'; i.style.cssText = 'display:block;width:${cell}px;height:${high}px'; f.append(i, ${JSON.stringify(t)}); document.body.append(f); await i.decode(); return true; })()`);
+  const { data } = await table.page('Page.captureScreenshot', { format: 'png' });
+  await table.close();
+  return save(name, data);
+};
+
+/* ---------- every place ---------- */
+const visit = async (width, scheme) => {
+  const tab = await openPage(width, scheme), { page, run, height, phone, problems } = tab, pictures = [];
+  await sleep(opt.wait);
+  step('visiting the places');
+  for (const name of drawn(JSON.parse(readFileSync(opt.places, 'utf8')))) {
+    const at = address(name);
+    await run(`(() => { location.hash = ${JSON.stringify(`#${at}`)}; return true; })()`);
+    await sleep(Math.min(opt.wait, 450));
+    const there = await run(`[...document.querySelectorAll('[data-place~="${at}"]')].some((e) => { const r = e.getBoundingClientRect(); return e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; })`);
+    if (!there) problems.push(`"${name}" does not open at #${at}`);
+    pictures.push([`${there ? '' : 'MISSING  '}${name}`, (await page('Page.captureScreenshot', { format: 'jpeg', quality: 86 })).data]);
+  }
+  await tab.close();
+  const sheet = await sheetOf(`places-${width}${scheme === 'dark' ? '-dark' : ''}.png`, pictures, { width, height }, phone ? 240 : 480);
+  return { width, scheme, sheet, pictures: pictures.length, problems: [...new Set(problems)] };
+};
+
 /* ---------- filming ---------- */
 const film = async (width, scheme) => {
   const tab = await openPage(width, scheme, { clock: true });
@@ -342,31 +381,28 @@ const film = async (width, scheme) => {
   for (let t = from; t <= to + 1e-6; t += opt.every) {
     await runTo(t);
     const { data } = await page('Page.captureScreenshot', { format: 'jpeg', quality: 86, ...(part ? { captureBeyondViewport: true, clip: { ...box, scale: Math.min(2, cell * 1.5 / box.width) } } : {}) });
-    pictures.push([Math.round(t), data]);
+    pictures.push([`${Math.round(t)} ms`, data]);
   }
   await tab.close();
-  step('the contact sheet');
-  const columns = Math.min(pictures.length, Math.max(1, Math.floor(1960 / (cell + 8))));
-  const high = Math.ceil(cell * box.height / box.width);
-  const sheet = { width: columns * (cell + 8) + 8, height: Math.ceil(pictures.length / columns) * (high + 30) + 8 };
-  const table = await newTab();
-  await table.page('Emulation.setDeviceMetricsOverride', { ...sheet, deviceScaleFactor: 1, mobile: false });
-  await table.run(`document.body.style.cssText = 'margin:0;padding:8px 0 0 8px;background:#5c5c5c;font:13px/22px system-ui;color:#fff;display:flex;flex-wrap:wrap;gap:0 8px'; true`);
-  for (const [t, data] of pictures) await table.run(`(async () => { const f = document.createElement('figure'); f.style.cssText = 'margin:0;width:${cell}px;height:${high + 30}px'; const i = new Image(); i.src = 'data:image/jpeg;base64,${data}'; i.style.cssText = 'display:block;width:${cell}px;height:${high}px'; f.append(i, '${t} ms'); document.body.append(f); await i.decode(); return true; })()`);
-  const { data } = await table.page('Page.captureScreenshot', { format: 'png' });
-  await table.close();
-  return { width, scheme, sheet: save(`film-${width}${scheme === 'dark' ? '-dark' : ''}.png`, data), pictures: pictures.length, every: opt.every, problems: [...new Set(problems)] };
+  return { width, scheme, sheet: await sheetOf(`film-${width}${scheme === 'dark' ? '-dark' : ''}.png`, pictures, box, cell), pictures: pictures.length, every: opt.every, problems: [...new Set(problems)] };
 };
 
 const jobs = [...opt.widths.map((w) => [w, 'light']), ...(opt.dark ? opt.widths.map((w) => [w, 'dark']) : [])];
 const reports = [];
-try { for (const [w, s] of jobs) reports.push(await (opt.film ? film : lookAt)(w, s)); } catch (e) { fail(e.message); }
+try { for (const [w, s] of jobs) reports.push(await (opt.places ? visit : opt.film ? film : lookAt)(w, s)); } catch (e) { fail(e.message); }
 clearTimeout(watchdog);
 writeFileSync(join(out, 'report.json'), JSON.stringify(reports, null, 2));
 
 /* ---------- what the agent reads ---------- */
 if (opt.json) console.log(JSON.stringify(reports, null, 2));
-else if (opt.film) {
+else if (opt.places) {
+  for (const r of reports) {
+    console.log(`\n== ${r.width}px ${r.scheme}: ${r.pictures} places and cases\n   look at  ${r.sheet}`);
+    r.problems.forEach((p) => console.log(`   PROBLEM  ${p}`));
+  }
+  console.log('\nAsk of the sheet: is every small window as well made as the first screen, does each say what happens and how to leave it?');
+  process.exitCode = reports.some((r) => r.problems.length) ? 1 : 0;
+} else if (opt.film) {
   for (const r of reports) {
     console.log(`\n== ${r.width}px ${r.scheme}: ${r.pictures} pictures, one every ${Math.round(r.every)} ms`);
     console.log(`   look at  ${r.sheet}`);
@@ -395,4 +431,4 @@ else if (opt.film) {
   console.log('Findings are places to look, not verdicts. Open the screenshots: a ruler cannot see whether the page is good.');
 }
 socket.close();
-process.exit(0);
+process.exit();

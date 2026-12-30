@@ -25,7 +25,7 @@ A pale room and one field of light with fine grain. The light is the only colour
 
 **The light between.** Two pale columns of text, 4 of 12 each, stand at the outer edges. Between them the field of light runs from top to bottom as a tall window with corners of 36 px. Left what was, right what comes next, the button under the right column.
 
-**A line of light.** The page is almost white and nearly empty. One band of light, 120 to 160 px high, crosses it at two thirds of the height and is the control: people move along it. The sentence stands large above, the value at the place they touch.
+**Light in one tile.** A bench of pale tiles with narrow seams, each in the form its content asks for. One of them, 5 of 12 columns and the full height, holds the field of light with the figure and the act; the others stay flat and quiet and carry the data. The light moves when the value moves.
 
 ## Type
 

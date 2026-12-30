@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { contrast, toRgb } from '../skills/ux-ui-cx-ai/scripts/color.mjs';
+import { shade, SHADES } from '../skills/ux-ui-cx-ai/scripts/start.mjs';
 
 const css = readFileSync(new URL('../skills/ux-ui-cx-ai/assets/looks.css', import.meta.url), 'utf8');
 const PAIRS = [['ink', 'ground', 7], ['ink', 'tile', 7], ['ink', 'raised', 7], ['ink', 'well', 7], ['soft', 'ground', 4.5], ['soft', 'tile', 4.5], ['soft', 'raised', 4.5], ['soft', 'well', 4.5],
@@ -11,6 +12,8 @@ const PAIRS = [['ink', 'ground', 7], ['ink', 'tile', 7], ['ink', 'raised', 7], [
 test('every look keeps its contrast whatever hue somebody chooses', () => {
   const blocks = [...css.matchAll(/\[data-look="(\w+)"\] \{([^}]+)\}/g)];
   assert.equal(blocks.length, 8);
+  const bench = blocks.find((b) => b[1] === 'instrument')[2];
+  for (const s of Object.keys(SHADES)) blocks.push([null, `instrument ${s}`, shade(bench, s)]);
   for (const [, name, body] of blocks) {
     const raw = Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
     for (let h = 0; h < 360; h += 15) {

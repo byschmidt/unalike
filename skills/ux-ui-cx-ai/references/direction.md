@@ -2,7 +2,7 @@
 
 Open this when something new gets its face, when a brand has no visual language yet, or when a design works but looks cheap or like everybody else's. Rules served: B1 to B3, C4, C5, T2.
 
-Contents: [Its own face](#its-own-face), [The middle](#1-write-down-the-middle), [A sign of its own](#2-find-a-sign-of-its-own), [Ideas](#3-ten-ideas-three-sketches-one-survives), [The look](#4-the-look-and-what-makes-it-theirs), [Habits of this skill](#5-the-habits-of-this-skill), [A brand exists](#6-a-brand-exists), [An effect is wanted](#7-the-brief-asks-for-an-effect), [Cheap twins](#8-the-cheap-twins), [Write it down](#9-write-it-down), [Tests by eye](#tests-by-eye)
+Contents: [Its own face](#its-own-face), [The middle](#1-write-down-the-middle), [A sign of its own](#2-find-a-sign-of-its-own), [Ideas](#3-ten-ideas-three-sketches-one-survives), [The look](#4-the-look-and-what-makes-it-theirs), [What stays, what changes](#5-what-stays-and-what-changes), [A brand exists](#6-a-brand-exists), [An effect is wanted](#7-the-brief-asks-for-an-effect), [Cheap twins](#8-the-cheap-twins), [Write it down](#9-write-it-down), [Tests by eye](#tests-by-eye)
 
 ## Its own face
 
@@ -56,10 +56,11 @@ Then strike:
 - the one that needs an explanation
 - the one you would also have given to the next client in the same trade: picture that second brief for a moment, and if the same answer comes, it is a default and not a choice
 - the one that uses what the cards forbid
+- the one that is a riddle: a picture for a feeling, a door for sleep. A tool and an app are carried by an instrument, a page by an offer people can try on the spot
 
 If none is left, go back to the facts and not to a style. Draw the obvious idea too, if the client is sure to ask for it: seen beside the others it either wins honestly or stops being asked for.
 
-Keep three from three cards and build a rough first screen of each. They must differ in look, layout **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
+Keep three from three cards and build a rough first screen of each. They must differ in layout, colour **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
 
 A tool for all day needs this as much as a front door. Its idea is smaller and works harder: how a state looks, what stands in the middle, which form a row has. An idea never costs a click or a second look.
 
@@ -67,7 +68,7 @@ If the business has one real number that changes during the day (the tide, the f
 
 ## 4. The look, and what makes it theirs
 
-Eight looks are finished in [`assets/looks.css`](../assets/looks.css): colour roles with every contrast proven at every hue, type, corners, spacing. Each has a recipe with first screens, sizes and faults. The deal names three. Read the recipe of the one you build.
+Eight looks are finished in [`assets/looks.css`](../assets/looks.css): colour roles with every contrast proven at every hue, type, corners, spacing. Each has a recipe with first screens, sizes and faults. **Instrument is the house look**: `cards.mjs deal` gives it to every project, laid out, shaded, coloured and set differently each time. The other seven are for a client who wants something quite different, or a subject that cannot live in it: `--style any` deals from all eight.
 
 | Look | What you see | Right for | It cannot live without |
 |---|---|---|---|
@@ -89,7 +90,8 @@ Two projects in one look must not be mistaken for each other. The card brings th
 | **Accent** | Dealt with the card. If the subject has a colour of its own in its real light, take that: the orange of the lane rope, not the blue of the pool. One accent, one job. Large areas stay with the look |
 | **Typeface** | Dealt from faces that suit the look. Set the real headline and a real number in it and look. Another one from [typefaces.md](typefaces.md) if it fails, never a slab or a typewriter face for the headline of a tool |
 | **Corners** | `sharp`, `small`, `soft` or `round`, one family for everything |
-| **First screen** | Dealt: one of the five compositions in the recipe. Keep its proportions and fill it with the subject |
+| **First screen** | Dealt: one of the compositions in the recipe. Keep its proportions and fill it with the subject |
+| **Shade** | Dealt: mist, paper, tint, stone or night |
 | **Greys** | Pure, or leaning a hair towards the accent or its opposite: `--grey` |
 | **The middle** | The thing from step 1, as large as the look allows. If it does a job that could only exist here, it is the signature: the lane plan you book on, the oven curve you drag |
 
@@ -99,19 +101,18 @@ node scripts/start.mjs page.html --look instrument --hue 205 --font "Sofia Sans"
 
 One look per product. The website and the tool behind it may use two, if they share hue, typeface and wording. Inside a page one section may turn over into its dark version (`deep`), which is not a second look.
 
-## 5. The habits of this skill
+## 5. What stays and what changes
 
-These belong to the looks and are good. All at once, every time, they are the uniform:
+Pale tiles with narrow seams, a headline in two tones, a large thin figure, one lit part, a ruler with ticks, phones side by side: that is finish, and it may return in every work. Nobody mistakes two watches for each other because both have fine hands. An earlier version of this skill forbade these things by turns, and the screens became poorer and not more personal.
 
-- a headline in two tones, first half pale, second half dark
-- a pale grey ground with nearly white tiles a few pixels apart
-- one number, very large and very thin, as the hero
-- one card with a glowing gradient and a dark button in it
-- a pink, coral or orange accent on neutral grey
-- a ruler with ticks, hatched bars, a floating bar of pills
-- four phones side by side under one sentence
+What has to change every time, and is dealt or found anew:
 
-**At most two of them per product.** `cards.mjs` forbids one each time, keeps the looks of your last two works in the wardrobe and compares with the last ten.
+- **the instrument**: what is measured, in which unit, in which shape. A climbing wall, a roasting curve and a tide table have nothing in common but the care
+- **which part leads**, where it lies and what it is: a drawing, a map, a curve, a list, a sentence
+- accent, tint of the greys, typeface, corners, how much of the page is dark
+- the words and the ugly case
+
+`cards.mjs` deals colour, type, corners and arrangement, forbids one weak habit each time and compares with the last ten works. The usual weak ones: a photograph with a slogan, one object in an empty page, a metaphor that needs an explanation, a wall of colour, a plain lower half.
 
 ## 6. A brand exists
 
@@ -153,11 +154,11 @@ Turn the direction into two or three promises that can be checked on the finishe
 
 On a screenshot, not on the code.
 
-- **Level**: put it beside a page you admire. Which one looks more expensive, and because of what: size, weight, spacing, picture, colour? Repair that reason, not everything.
+- **Level**: put it beside [level.webp](../assets/level.webp) or a page you admire. Which one looks more expensive, and because of what: size, weight, spacing, picture, colour? Repair that reason, not everything.
 - **One second**: what is it, and what is the one thing? If a picture has to be explained, it goes.
 - **Cover**: hide the name and the navigation. Does the first screen still say what this is about?
 - **Swap**: put in another company's name and text. Still fits? Then the middle is not theirs yet.
-- **Neighbour**: put it beside the last project. Could they be confused? Then it wears the uniform: go to [the habits](#5-the-habits-of-this-skill).
+- **Neighbour**: put it beside the last project. Could they be confused? Then it wears the uniform: go to [what has to change](#5-what-stays-and-what-changes).
 - **No words**: blur the text until it cannot be read. What remains should still belong to this subject.
 - **Blur**: which spot remains? It should be the middle or the main action.
 - **Mute**: remove the accent colour. Does the order still stand?

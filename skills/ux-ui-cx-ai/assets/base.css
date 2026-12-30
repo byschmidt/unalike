@@ -16,7 +16,7 @@
 
 @layer base {
   body { background: var(--ground); color: var(--ink); font: var(--w-text) var(--size-text) / 1.45 var(--text); -webkit-font-smoothing: antialiased; accent-color: var(--ink); }
-  table, time, output, .num, .rows, .now, .track, .bars { font-variant-numeric: tabular-nums; }
+  table, time, output, .num, .rows, .now-line, .track, .bars { font-variant-numeric: tabular-nums; }
   h1 { font: var(--w-display) var(--size-display) / var(--lead) var(--display); letter-spacing: var(--track); text-wrap: balance; }
   h2 { font: var(--w-display) var(--size-title) / 1.12 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
   h3 { font: var(--w-strong) var(--size-lead) / 1.25 var(--text); letter-spacing: -0.015em; }

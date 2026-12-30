@@ -2,9 +2,9 @@
 
 A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
-![Four phone screens of a bike hire app: choosing a bicycle by height, the way to the stand, minutes left on the ride, the finished hire](docs/bikes.webp)
+![Four phone screens of a charging app: the way to the stop, the free bay, eleven minutes left, the drive on](docs/pictures/charge.webp)
 
-*"An app for renting bikes, make a design."*
+*"An app for people who charge their electric car on the road, make a design."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/charge/), or [see all examples](https://byschmidt.github.io/ux-ui-cx-ai/).
 
 ## Install
 
@@ -28,13 +28,21 @@ Then just ask. If you want to be sure that it is used, begin with `/ux-ui-cx-ai`
 
 Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml), good or bad.
 
-## Another one
+## More examples
 
-![The morning screen of a manager with forty flats: a scale of the day, three late cleans first, one lit card with the next step](docs/flats.webp)
+![A coffee roasting screen: the batch climbs an upright scale of degrees, what is missing to the profile is red, the lit part says 2:25 to first crack](docs/pictures/roast.webp)
 
-*"A working screen for a manager who runs 40 short-let flats. She has to know within a minute what today brings."*
+*"A working screen for the person who roasts coffee in a small roastery, 14 batches a day on one machine. They have to see while they work whether this batch is going right and what comes next."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/roast/)
 
-Both were made by agents that worked with version 1.0.1 of this skill. The bike app was then put into English; the flats screen was translated and revised once after a remark about its colour. Requests are shortened, names and figures are sample data.
+![An observatory website: the Moon in the headline tile, the chance of a clear evening, and the season as a sheet of dates and hours](docs/pictures/observatory.webp)
+
+*"Website for a small public observatory run by volunteers. People book an evening at the telescope, and they are disappointed when it is cloudy."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/observatory/)
+
+**The small windows are designed too.** These three have 67, 51 and 68 places and cases, from the refused card to the cloudy evening, and each one opens.
+
+![Six small windows: a refused card, a parking fee, a silent probe, a stopped batch, an evening that is full, a red pass for the dark](docs/pictures/windows.webp)
+
+Made by agents that worked with version 1.3.0, one request and one attempt each. Names, places, prices and figures are sample data. The Moon is by NASA's Scientific Visualization Studio.
 
 ## What it covers
 
@@ -66,7 +74,9 @@ It answers in your language.
 
 **A mood board before a page.** For a new product the skill first builds a board in your browser: two or three rough first screens, each with another idea from your subject. You choose one, then palette, typeface, form, rhythm, movement and pictures inside it, and see each change at once. The board makes a short brief, and that is what gets built. Nobody there to choose? Say "decide for me".
 
-**Finished looks, dealt by chance.** Eight looks are worked out down to light, type and spacing, each with five first screens. A model that chooses for itself takes the same one nearly every time, and a thousand pages get one face. So a small script deals: where to look for the idea, whose eyes to use, and which look, accent, typeface, corners and first screen it wears. It also forbids one cliché of your trade and one habit of this skill per project.
+**One finish, another face every time.** The look is worked out down to light, type and spacing, so that a page starts at a high level. A model that arranges by itself takes the same arrangement nearly every time, and a thousand pages get one face. So a small script deals: which of sixteen first screens, which shade, accent, typeface and corners, and where to look for the idea. The instrument in the middle is new for every trade. Seven other looks lie ready for a client who wants something quite different.
+
+**The whole map before the first picture.** Every screen, sheet, dialog, confirmation, empty list and error is listed first. A script names what is usually forgotten, and at the end another one opens every place and lays all of them on one sheet.
 
 **It remembers its earlier works.** Idea, look, ground, typeface and layout of the last projects are kept in `~/.ux-ui-cx-ai/works.json` on your computer, so that the next one differs. `UX_WORKS=off` keeps nothing, `cards.mjs forget` empties the list.
 
@@ -141,7 +151,7 @@ Eight new subjects, each built twice from the same request by the same model, on
 
 Most margins were small. The judges were models and not people, and eight subjects are few.
 
-Version 1.1.0 then dealt colours and typefaces from nothing. Its pages no longer looked alike, and they looked worse: we saw it only when we put them beside those of 1.0.1. Version 1.2.0 deals finished looks instead. Seven new screens were compared by eye with both earlier versions, four of them from the same requests as in 1.1.0, now with free photographs allowed. There was no new blind trial.
+Later versions were compared by eye, by the author. Version 1.1.0 dealt colours and typefaces from nothing: its pages no longer looked alike, and they looked worse. Version 1.2.0 dealt eight finished looks: better, but still below two screens of 1.0.1. Version 1.3.0 takes the finish of those two for every work and varies arrangement, colour and type inside it. There was no new blind trial.
 
 ## Contributing
 

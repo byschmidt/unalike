@@ -42,7 +42,7 @@
 /* ---------- SEAM: tiles that nearly touch ----------
    <div class="seam"><section class="tile" style="--w:8">…</section><section class="tile lit" style="--w:4">…</section></div>
    Twelve columns, --w says how many a tile takes, --high how many rows. The step in tone separates;
-   no frames, no shadows. .deep turns one tile, or a whole section, over, .lit is the one card with light in it */
+   no frames, no shadows. .deep turns one tile, or a whole section, over and its buttons with it (do not set the roles again inside it), .lit is the one card with light in it */
 .seam { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--seam); }
 .seam > * { grid-column: span var(--w, 12); grid-row: span var(--high, 1); }
 .tile { position: relative; min-width: 0; padding: var(--pad); border-radius: var(--r-tile); background: var(--tile); color: var(--ink); }
@@ -101,7 +101,7 @@
 /* ---------- FIGURE: one number, very large and light ----------
    <p class="figure"><b>65</b><span>minutes<br>at a closed door</span></p>
    <p class="figure"><b>4,218<i>.60</i></b><span>€</span></p>   decimals and unit stay small */
-.figure { display: flex; align-items: baseline; gap: 0.07em; font: var(--w-figure) var(--size-figure) / 0.92 var(--display); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-inline-start: -0.04em; }
+.figure { display: flex; align-items: baseline; align-items: last baseline; gap: 0.07em; font: var(--w-figure) var(--size-figure) / 0.92 var(--display); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-inline-start: -0.04em; }
 .figure b { font-weight: inherit; }
 .figure i { font-style: normal; font-size: 0.5em; letter-spacing: -0.04em; }
 .figure > span { font-size: var(--unit, var(--size-lead)); line-height: 1.2; letter-spacing: -0.01em; font-weight: var(--w-text); }
@@ -118,7 +118,7 @@
    <div class="track"><i class="span" data-is="busy" style="--from:20; --to:46; --now:38">Anna</i><i class="due" style="--at:60"></i></div>
    data-is: done, busy (solid up to --now, striped after it), plan (hatched), late (accent), off
    Too short for its words? Add class "out" and they stand to the right of it.
-   One <div class="now" style="--now:38"><b>13:20</b></div> runs through all tracks of a box */
+   One <div class="now-line" style="--now:38"><b>13:20</b></div> runs through all tracks of a box */
 .track { position: relative; height: 28px; font-size: var(--size-small); line-height: 28px; }
 .span { position: absolute; inset-block: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); padding-inline: 9px; border-radius: min(var(--r-part), 9px); overflow: hidden; white-space: nowrap; font-style: normal; background: var(--line); color: var(--soft); transition: left 700ms var(--move), width 700ms var(--move), background-color 300ms; }
 .span[data-is="plan"] { background: var(--hatch), var(--well); box-shadow: inset 0 0 0 1px var(--faint); color: var(--ink); }
@@ -127,8 +127,8 @@
 .span[data-is="off"] { background: none; box-shadow: inset 0 0 0 1px var(--faint); }
 .span.out { overflow: visible; padding: 0; text-indent: calc(100% + 8px); color: var(--ink); font-weight: var(--w-text); }
 .due { position: absolute; inset-block: -4px; left: calc(var(--at) * 1%); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
-.now { position: absolute; inset-block: 0; left: calc(var(--now) * 1%); width: 1.5px; margin-left: -0.75px; background: var(--ink); z-index: 2; pointer-events: none; }
-.now > b { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; padding: 3px 9px; border-radius: var(--r-control); background: var(--invert); color: var(--on-invert); font: var(--w-strong) var(--size-small) / 1.4 var(--text); white-space: nowrap; }
+.now-line { position: absolute; inset-block: 0; left: calc(var(--now) * 1%); width: 1.5px; margin-left: -0.75px; background: var(--ink); z-index: 2; pointer-events: none; }
+.now-line > b { position: absolute; bottom: 100%; left: 50%; translate: -50% 0; padding: 3px 9px; border-radius: var(--r-control); background: var(--invert); color: var(--on-invert); font: var(--w-strong) var(--size-small) / 1.4 var(--text); white-space: nowrap; }
 
 /* ---------- CELLS: things you can count, one mark each ----------
    <ul class="cells" style="--cell:16px"><li data-is="busy"></li>…</ul>   10 to 400 things; .dots makes them round
@@ -311,7 +311,7 @@
 
 /* ---------- NOTE: the result of an action, with the way back ----------
    <div class="note" role="status"><span>Oleg has the address and the key</span><button>Undo</button></div> */
-.note { position: fixed; z-index: 30; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 18px; min-height: 48px; padding: 6px 8px 6px 20px; border-radius: min(var(--r-control), 24px); background: var(--invert); color: var(--on-invert); translate: -50% 0; transition: opacity 200ms, transform 420ms var(--settle), visibility 0s; }
+.note { position: fixed; z-index: 30; left: 50%; bottom: 24px; width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 18px; min-height: 48px; padding: 6px 8px 6px 20px; border-radius: min(var(--r-control), 24px); background: var(--invert); color: var(--on-invert); translate: -50% 0; transition: opacity 200ms, transform 420ms var(--settle), visibility 0s; }
 .note:not(.on) { opacity: 0; visibility: hidden; transform: translateY(24px); transition-delay: 0s, 0s, 200ms; }
 .note button { min-height: 34px; padding: 0 14px; border: 0; border-radius: inherit; background: color-mix(in oklch, var(--on-invert) 16%, transparent); color: inherit; font: var(--w-strong) var(--size-text) / 1 var(--text); cursor: pointer; }
 }

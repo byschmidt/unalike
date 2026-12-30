@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0
+
+The finish of the bike app and the flats screen is now the level of every work, and no small window is forgotten.
+
+- One house look, Instrument. `cards.mjs deal` changes where things lie, shade, accent, typeface and corners from project to project: sixteen first screens for tools, apps and pages, five shades of the ground, six families of accents. `--style any` still deals from all eight looks.
+- The whole map before drawing: every screen, sheet, dialog, confirmation, empty list and error goes into one file, and `ends.mjs` names what products of the kind usually have and yours has not.
+- `look.mjs --places` opens every place of the map, puts all of them on one sheet and names what does not open.
+- `start.mjs --shade` for the five shades, every contrast tested.
+- A list of what makes a screen look expensive, with `level.webp` to put beside your own.
+- One large photograph with a slogan now counts as a weak habit. Pale tiles, a large thin figure and one lit part are no longer forbidden by turns.
+- A page with live examples.
+
 ## 1.2.0
 
 The pages of 1.1.0 no longer looked alike, but they looked cheaper than those of 1.0.1. This version brings the finish back and keeps the variety.
