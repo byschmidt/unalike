@@ -1,0 +1,62 @@
+name: I use this skill
+description: Tell us what you used it for and what came out. Two minutes.
+title: "Usage: "
+labels: ["usage-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The author wants to know how the skill is used in real work. Short answers are fine, and so are results that were not good.
+
+        **This form becomes a public issue.** Everybody can read what you write here, so leave out anything confidential.
+  - type: input
+    id: name
+    attributes:
+      label: Your name and role
+      placeholder: Name, product designer
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Company or project
+      description: Write "personal project" if there is no company behind it.
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What did you use the skill for?
+      description: The product or screen, and what you asked for. A link helps if the result is public.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What was the result?
+      description: In numbers if you have them, such as hours spent, screens shipped, or a rate before and after. If you did not measure, say so and describe what changed.
+    validations:
+      required: true
+  - type: dropdown
+    id: public
+    attributes:
+      label: May we mention you publicly?
+      description: For example in the README or in ADOPTERS.md. With "No" we will not quote or list you. The issue itself stays public.
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact
+      description: Optional, for a question about your report. It will be public, so a website or a profile is better than a private address.
+    validations:
+      required: false

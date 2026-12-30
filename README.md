@@ -151,6 +151,17 @@ Most margins were small. The judges were models and not people, and eight subjec
 
 Bad results are the most useful thing you can send. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Who uses this
+
+If you use the skill, at work or for yourself, please say so: what for, and what came of it. The author would like to know how it is used, and results that were not good count too.
+
+- [Fill in the short form](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml), about two minutes
+- or add a line to [ADOPTERS.md](ADOPTERS.md)
+
+## Author
+
+Robert Gammershmidt, [@byschmidt](https://github.com/byschmidt) on GitHub.
+
 ## Licence and thanks
 
 [MIT](LICENSE).
