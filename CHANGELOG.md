@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+
+An early user asked for a hairdresser's app, got pink and was never asked about colours.
+
+- The mood board comes before every new design when a person is there. `cards.mjs deal --mood mood.json` writes it from the three cards, so that it is no longer skipped.
+- `--avoid "pink, purple"` keeps the worn out accents of a trade out of the deal, and every card names its colour.
+- `CITATION.cff` names its format correctly again.
+- A board from the cards keeps the house look: the answer becomes a shade and an accent, not a new ground.
+
 ## 1.3.0
 
 The finish of the bike app and the flats screen is now the level of every work, and no small window is forgotten.

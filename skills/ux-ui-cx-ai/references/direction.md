@@ -60,7 +60,7 @@ Then strike:
 
 If none is left, go back to the facts and not to a style. Draw the obvious idea too, if the client is sure to ask for it: seen beside the others it either wins honestly or stops being asked for.
 
-Keep three from three cards and build a rough first screen of each. They must differ in layout, colour **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
+Keep three from three cards and build a rough first screen of each. They must differ in layout, colour **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses the idea, the colours and the typeface, not the idea alone. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
 
 A tool for all day needs this as much as a front door. Its idea is smaller and works harder: how a state looks, what stands in the middle, which form a row has. An idea never costs a click or a second look.
 

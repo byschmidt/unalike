@@ -5,7 +5,8 @@
  *   node mood.mjs mood.json                 opens the page, waits, prints the answers, writes mood.answers.json
  *   node mood.mjs mood.json --file mood.html   one page without a server: the person copies the answers into the chat
  *        [--no-open] [--minutes 30]
- *   node mood.mjs --example                 prints a mood.json to start from
+ *   node cards.mjs deal --for app --lang en --mood mood.json   writes the board from the three cards, you fill in the words
+ *   node mood.mjs --example                 prints a mood.json for a board of your own colours
  *
  * You write mood.json for this subject, in the person's language. Nothing in it is reused from another project.
  * It is refused when the choices are too much alike: a board with four beige palettes is not a choice.
@@ -17,7 +18,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrast, parse, toHex, toOklch, world } from './color.mjs';
-import { FONTS, fontLink } from './start.mjs';
+import { bench, FONTS, fontLink } from './start.mjs';
 
 const EXAMPLE = {
   lang: 'en',
@@ -66,6 +67,20 @@ const WORDS = {
   you: 'You decide', done: 'Use this', surprise: 'Surprise me', copied: 'Copied. Paste it into the chat.', sent: 'Got it. You can close this page.', copyBelow: 'Copy this text into the chat:',
 };
 
+/* A board from the three cards: every accent of the house look that is not worn out in this trade, one ground for the night */
+export const board = (cards, others, { lang = 'en', faces = [] } = {}) => {
+  const all = [...cards, ...others], dark = all.some((c) => c.shade === 'night');
+  const worn = all.map((c, i) => ({ look: 'instrument', shade: !dark && all.length > 3 && i === all.length - 1 ? 'night' : c.shade, hue: c.hue, grey: Number(c.grey), colour: c.colour }));
+  if (worn.length < 4) worn.push({ ...worn[0], shade: worn[0].shade === 'night' ? 'mist' : 'night' });
+  const fonts = [...new Set([...cards.map((c) => c.font), ...faces])].slice(0, 5);
+  return { lang, name: '', headline: '', line: '', figure: '', figureSays: '', button: '',
+    ideas: cards.map((c, i) => ({ name: '', says: '', file: `idea-${i + 1}.html`, first: c.first, palette: i, font: i, form: c.corners })),
+    rows: [['', ''], ['', ''], ['', '']],
+    palettes: worn.map((p) => { const { ground, ink, accent } = bench(p); return { name: '', why: '', ...p, ground, ink, accent }; }),
+    fonts: fonts.map((font) => ({ font, weight: 300, says: '' })),
+    pictures: EXAMPLE.pictures.map(({ src, ...p }) => p), words: lang.startsWith('en') ? {} : WORDS };
+};
+
 export const check = (mood, folder) => {
   const faults = [], P = mood.palettes || [], F = mood.fonts || [];
   if (!mood.headline || !mood.button) faults.push('headline and button are needed, in the real words of this project');
@@ -83,13 +98,20 @@ export const check = (mood, folder) => {
   }
   if (P.length < 4) faults.push(`${P.length} palettes, at least 4 are needed`);
   if (F.length < 4) faults.push(`${F.length} typefaces, at least 4 are needed`);
+  const house = P.length && P.every((p) => p.look === 'instrument');
+  if (house) {
+    if (!P.some((p) => p.shade === 'night')) faults.push('no palette stands on the night shade');
+    P.forEach((a, i) => P.slice(i + 1).forEach((b) => { if (a.shade === b.shade && Math.abs(((a.hue - b.hue + 540) % 360) - 180) < 20) faults.push(`"${a.name}" and "${b.name}" are the same colours`); }));
+  }
   let grounds = [];
   try { grounds = P.map((p) => ({ name: p.name, ...toOklch(parse(p.ground)) })); } catch (e) { faults.push(`a palette has a colour that cannot be read: ${e.message}`); return faults; }
-  if (grounds.length && !grounds.some((g) => g.l < 0.4)) faults.push('no palette has a dark ground');
-  if (grounds.length && !grounds.some((g) => g.c >= 0.07 && g.l >= 0.4)) faults.push('no palette has a ground in a strong colour');
-  if (grounds.length && !grounds.some((g) => g.l >= 0.85)) faults.push('no palette has a light ground');
+  if (!house && grounds.length && !grounds.some((g) => g.l < 0.4)) faults.push('no palette has a dark ground');
+  if (!house && grounds.length && !grounds.some((g) => g.c >= 0.07 && g.l >= 0.4)) faults.push('no palette has a ground in a strong colour');
+  if (!house && grounds.length && !grounds.some((g) => g.l >= 0.85)) faults.push('no palette has a light ground');
   const away = (a, b) => Math.hypot(a.l - b.l, a.c * Math.cos(a.h * Math.PI / 180) - b.c * Math.cos(b.h * Math.PI / 180), a.c * Math.sin(a.h * Math.PI / 180) - b.c * Math.sin(b.h * Math.PI / 180));
-  grounds.forEach((a, i) => grounds.slice(i + 1).forEach((b) => { if (away(a, b) < 0.04) faults.push(`the grounds of "${a.name}" and "${b.name}" look the same`); }));
+  if (!house) grounds.forEach((a, i) => grounds.slice(i + 1).forEach((b) => { if (away(a, b) < 0.04) faults.push(`the grounds of "${a.name}" and "${b.name}" look the same`); }));
+  for (const p of P) if (!p.name) faults.push(`the ${p.colour || p.ground} palette has no name`);
+  for (const f of F) if (!f.says) faults.push(`"${f.font}" does not say how it sounds (says)`);
   for (const p of P) if (!p.why) faults.push(`palette "${p.name}" does not say what in the subject it comes from (why)`);
   for (const f of F) if (!FONTS.some((x) => x.name === f.font)) faults.push(`"${f.font}" is not among the checked typefaces (start.mjs --list)`);
   if (new Set(F.map((f) => f.font)).size < F.length) faults.push('a typeface is offered twice');
@@ -98,6 +120,7 @@ export const check = (mood, folder) => {
 };
 
 const rolesOf = (p) => {
+  if (p.look === 'instrument') return { dark: p.shade === 'night', weak: false, css: Object.entries(bench(p)).map(([k, v]) => `--${k}:${v}`).join(';') };
   const w = world({ ground: parse(p.ground), ink: p.ink && parse(p.ink), accent: p.accent && parse(p.accent) });
   return { dark: w.dark, weak: contrast(w.roles.ink, w.roles.ground) < 4.5, css: Object.entries(w.roles).map(([k, v]) => `--${k}:${toHex(v)}`).join(';') };
 };
@@ -131,7 +154,8 @@ export const brief = (mood, a) => {
   say('character', a.character && Object.entries(a.character).map(([k, v]) => `${k} ${v}/5`).join(', '));
   if (a.like) say('likes', a.like);
   if (a.never) say('never', a.never);
-  if (pal && font) lines.push('', `node scripts/start.mjs page.html --ground "${pal.ground}"${pal.ink ? ` --ink "${pal.ink}"` : ''}${pal.accent ? ` --accent "${pal.accent}"` : ''} --font "${font.font}"${font.weight ? ` --weight ${font.weight}` : ''}${form ? ` --corners ${form}` : ''}`);
+  if (pal?.look === 'instrument' && font) lines.push('', `node scripts/start.mjs page.html --look instrument --shade ${pal.shade} --hue ${pal.hue} --grey ${pal.grey} --font "${font.font}"${form ? ` --corners ${form}` : ''}`);
+  else if (pal && font) lines.push('', `node scripts/start.mjs page.html --ground "${pal.ground}"${pal.ink ? ` --ink "${pal.ink}"` : ''}${pal.accent ? ` --accent "${pal.accent}"` : ''} --font "${font.font}"${font.weight ? ` --weight ${font.weight}` : ''}${form ? ` --corners ${form}` : ''}`);
   return lines.join('\n');
 };
 

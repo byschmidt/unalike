@@ -9,6 +9,8 @@
  * deal      three cards for three ideas: where to look, whose eyes, where the weight sits, and a finished look with its accent, typeface,
  *           corners and first screen. Also what is forbidden in this project: one cliche of the trade, one weak habit of this skill.
  *           --for tool | app | page, --script cyrillic or greek, --seed repeats a deal.
+ *           --avoid "pink, purple" leaves out the accents this trade has worn out: orange, pink, purple, green, teal, blue, three at most.
+ *           --mood mood.json --lang en writes a mood board from the three cards, for mood.mjs.
  *           All three wear the house look, Instrument, each laid out, coloured and set differently. --style any deals from all eight looks.
  * check     compares ground, typeface and layout with the last ten works.
  * remember  writes one line into ~/.ux-ui-cx-ai/works.json. It stays on this computer.
@@ -20,6 +22,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse, toOklch } from './color.mjs';
+import { board } from './mood.mjs';
 import { FONTS } from './start.mjs';
 
 const SOURCES = [
@@ -83,7 +86,12 @@ export const ALWAYS = ['a yellow, ochre or orange ground with heavy black sans s
 
 const pick = (list, seed) => list.map((x) => [createHash('sha256').update(`${seed}|${x}`).digest('hex'), x]).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, x]) => x);
 
-export const deal = ({ cliches = [], works = [], seed, script, kind = 'page', style }) => {
+/* The families an accent comes from. A trade has worn some of them out: --avoid leaves them in the box */
+export const COLOURS = { orange: [12, 45], pink: [335, 360], purple: [300, 328], green: [128, 152], teal: [168, 192], blue: [228, 262] };
+const near = (hue) => Object.keys(COLOURS).map((k) => { const mid = (COLOURS[k][0] + COLOURS[k][1]) / 2; return [Math.abs(((hue - mid + 540) % 360) - 180), k]; }).sort((a, b) => a[0] - b[0])[0][1];
+
+export const deal = ({ cliches = [], works = [], seed, script, kind = 'page', style, avoid = [] }) => {
+  const open = (hues) => { const left = hues.filter(([a, b]) => !avoid.some((k) => a < COLOURS[k][1] && b > COLOURS[k][0])); return left.length ? left : hues; };
   const sources = pick(SOURCES, `${seed}s`), eyes = pick(EYES, `${seed}e`), places = pick(PLACES, `${seed}p`);
   const banned = () => { const often = Object.keys(HABITS).map((h) => [h, works.slice(-10).filter((w) => w.habits?.includes(h)).length]).sort((a, b) => b[1] - a[1]); return [...pick(cliches, `${seed}c`).slice(0, 1), HABITS[often[0][1] > 0 ? often[0][0] : pick(Object.keys(HABITS), `${seed}h`)[0]], ...ALWAYS]; };
   const speaks = (name) => !script || FONTS.find((f) => f.name === name)?.[script];
@@ -91,12 +99,12 @@ export const deal = ({ cliches = [], works = [], seed, script, kind = 'page', st
   if (style !== 'any') {
     const L = LOOKS.instrument, late = works.slice(-4), used = (s) => late.some((w) => (w.layout || '').toLowerCase().includes(s.toLowerCase()));
     const fresh = (list, bad) => { const good = list.filter((x) => !bad(x)); return good.length >= 3 ? good : [...good, ...list.filter(bad)]; };
-    const first = fresh(pick(PLACED[kind], `${seed}c`), used), hues = pick(L.hues.map((r) => r.join('-')), `${seed}h`);
+    const first = fresh(pick(PLACED[kind], `${seed}c`), used), hues = pick(open(L.hues).map((r) => r.join('-')), `${seed}h`);
     const face = fresh(pick(L.faces.split(', ').filter(speaks), `${seed}f`), (f) => late.some((w) => w.font === f));
     // Night comes once in nine: it is wrong for daylight and long reading
     const shades = fresh([...new Set(Array.from({ length: 40 }, (_, i) => ['mist', 'paper', 'tint', 'stone', 'mist', 'paper', 'tint', 'stone', 'night'][Math.floor(chance(`n${i}`) * 9)]))], (s) => late.slice(-1).some((w) => (w.look || '').includes(s)));
-    const dress = [0, 1, 2].map((i) => { const [from, to] = hues[i].split('-').map(Number); return { look: 'instrument', shade: shades[i], hue: Math.round(from + chance(`h${i}`) * (to - from)) % 360, grey: pick(['20', '80', '150', '250', '300'], `${seed}g${i}`)[0], font: face[i], corners: pick(L.corners, `${seed}k${i}`)[0], first: first[i], needs: L.needs }; });
-    return { ideas: dress.map((d, i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...d })), dress: '1', banned: banned() };
+    const dress = hues.map((_, i) => { const [from, to] = hues[i].split('-').map(Number); return { look: 'instrument', shade: shades[i % shades.length], hue: Math.round(from + chance(`h${i}`) * (to - from)) % 360, grey: pick(['20', '80', '150', '250', '300'], `${seed}g${i}`)[0], font: face[i % face.length], corners: pick(L.corners, `${seed}k${i}`)[0], first: first[i % first.length], needs: L.needs }; }).map((x) => ({ ...x, colour: near(x.hue) }));
+    return { others: dress.slice(3), faces: face.slice(0, 5), ideas: dress.slice(0, 3).map((d, i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...d })), dress: '1', banned: banned() };
   }
   // Three looks in at least two tones. What the last two works wore stays in the wardrobe, as long as three others are left. A tool has only
   // three looks: there the last one may lie on the table again, but it does not win.
@@ -106,12 +114,12 @@ export const deal = ({ cliches = [], works = [], seed, script, kind = 'page', st
   const faces = [];
   const dress = looks.map((look) => {
     // First the family of the colour, then the colour in it: a wide range is not dealt more often, or every second page turns out teal.
-    const L = LOOKS[look], [from, to] = pick(L.hues.map((r) => r.join('-')), `${seed}h${look}`)[0].split('-').map(Number);
+    const L = LOOKS[look], [from, to] = pick(open(L.hues).map((r) => r.join('-')), `${seed}h${look}`)[0].split('-').map(Number);
     const face = pick(L.faces.split(', ').filter(speaks), `${seed}f${look}`), font = face.find((f) => !faces.includes(f) && !works.slice(-3).some((w) => w.font === f)) || face[0];
     faces.push(font);
     return { look, hue: Math.round(from + chance(`h${look}`) * (to - from)) % 360, font, grey: pick(['20', '80', '150', '250', '300'], `${seed}g${look}`)[0], corners: pick(L.corners, `${seed}k${look}`)[0], first: pick(look === 'instrument' ? PLACED[kind] : L.first, `${seed}c${look}`).find((f) => kind === 'page' || !DOORS.includes(f)), needs: L.needs };
   });
-  return { ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...dress[i] })), dress: (() => { const order = pick(['1', '2', '3'], `${seed}d`), last = works.at(-1)?.look; return order.find((n) => looks[n - 1] !== last) || order[0]; })(), banned: banned() };
+  return { others: [], ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...dress[i], colour: near(dress[i].hue) })), dress: (() => { const order = pick(['1', '2', '3'], `${seed}d`), last = works.at(-1)?.look; return order.find((n) => looks[n - 1] !== last) || order[0]; })(), banned: banned() };
 };
 
 export const compare = (work, works) => {
@@ -138,16 +146,24 @@ const main = () => {
   const works = read(), list = (s) => (s || '').split('|').map((x) => x.trim()).filter(Boolean);
   try { if (opt.ground) parse(opt.ground); } catch (e) { console.error(e.message); process.exitCode = 2; return; }
   if (mode === 'deal') {
-    const seed = opt.seed || randomBytes(3).toString('hex'), kind = opt.for || 'page', d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script, kind, style: opt.style });
+    const named = (opt.avoid || '').split(/[,|]/).map((x) => x.trim().toLowerCase()).filter(Boolean), avoid = named.filter((k) => COLOURS[k]), odd = named.filter((k) => !COLOURS[k]);
+    if (avoid.length > 3) { console.error('--avoid takes three colours at most, or nothing is left to deal'); process.exitCode = 2; return; }
+    if (opt.mood && opt.style === 'any') { console.error('--mood needs the house look: leave out --style any, or write the board by hand (mood.mjs --example)'); process.exitCode = 2; return; }
+    if (opt.mood && existsSync(opt.mood)) { console.error(`${opt.mood} is there already`); process.exitCode = 2; return; }
+    const seed = opt.seed || randomBytes(3).toString('hex'), kind = opt.for || 'page', d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script, kind, style: opt.style, avoid });
     d.ideas.forEach((c, i) => console.log(`Idea ${i + 1}
   look at   ${c.source}
   through   ${c.eyes}
-${kind === 'page' ? `  weight    ${c.place}\n` : ''}  look      ${c.look}, first screen "${c.first}" (references/looks/${c.look}.md). Needs ${c.needs}
+${kind === 'page' ? `  weight    ${c.place}\n` : ''}  colour    ${c.colour}
+  look      ${c.look}, first screen "${c.first}" (references/looks/${c.look}.md). Needs ${c.needs}
   start     --look ${c.look}${c.shade ? ` --shade ${c.shade}` : ''} --hue ${c.hue} --grey ${c.grey} --font "${c.font}" --corners ${c.corners}`));
     console.log(`
 Nobody there to choose? Then the winning idea wears the look of card ${d.dress}, whichever idea it is. Cannot give it what it needs? Take the next card.`);
     console.log(`\nForbidden in this project\n${d.banned.map((b) => `  ${b}`).join('\n')}`);
     if (!opt.cliches) console.log('\nNo cliches of the trade were given. Name five with --cliches "a | b | c" and one of them is forbidden too.');
+    if (!opt.avoid) console.log(`\nNo worn out colours were named. Which accents does everybody in this trade wear? --avoid "pink, blue", known are ${Object.keys(COLOURS).join(', ')}.`);
+    if (odd.length) console.log(`\nNot among the accents, so never dealt: ${odd.join(', ')}.`);
+    if (opt.mood) { writeFileSync(opt.mood, `${JSON.stringify(board(d.ideas, d.others, { lang: opt.lang, faces: d.faces }), null, 1)}\n`); console.log(`\n${opt.mood} is a mood board from these cards. Fill in every empty text${(opt.lang || 'en').startsWith('en') ? '' : ` and turn "words" and "pictures" into the language ${opt.lang}`}, build idea-1.html to idea-3.html, then: node scripts/mood.mjs ${opt.mood}`); }
     if (works.length) console.log(`\nLast works, stay away from them\n${works.slice(-3).map((w) => `  ${w.name}: ${[w.idea, w.look, w.ground, w.font, w.layout].filter(Boolean).join('; ')}`).join('\n')}`);
     console.log(`\nseed ${seed}`);
   } else if (mode === 'check') {

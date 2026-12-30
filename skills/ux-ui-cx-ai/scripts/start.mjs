@@ -65,6 +65,13 @@ export const shade = (body, name) => {
   return out;
 };
 
+/* The bench in one shade and one accent as plain colours, for the mood board */
+export const bench = ({ shade: name = 'mist', hue = 36, grey = 130 } = {}) => {
+  const css = readFileSync(fileURLToPath(new URL('../assets/looks.css', import.meta.url)), 'utf8'), from = css.indexOf('[data-look="instrument"] {');
+  const body = shade(css.slice(from, css.indexOf('\n}', from)), name).replace(/var\(--h\)/g, hue).replace(/var\(--n\)/g, grey);
+  return Object.fromEntries([...body.matchAll(/--([\w-]+): (oklch\([^)]+\))/g)].map(([, role, value]) => [role, toHex(parse(value))]));
+};
+
 const looks = () => [...asset('looks.css').matchAll(/\/\* +(\d) +(\S[^.]*)\. ([\s\S]*?)\*\/\s*\[data-look="(\w+)"\] \{([^}]+)\}/g)]
   .map(([, , title, about, name, body]) => ({ name, title, about: about.replace(/\n \*/g, ' ').replace(/\s+/g, ' ').trim(), body }));
 

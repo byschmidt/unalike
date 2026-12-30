@@ -9,5 +9,6 @@ test('package, plugin, citation and changelog name the same version', () => {
   const { version } = JSON.parse(read('package.json'));
   assert.equal(JSON.parse(read('.claude-plugin/plugin.json')).version, version, '.claude-plugin/plugin.json');
   assert.equal(read('CITATION.cff').match(/^version: "?([\d.]+)"?$/m)?.[1], version, 'CITATION.cff');
+  assert.match(read('CITATION.cff'), /^cff-version: 1\.2\.0$/m, 'the format of the citation file, not our version');
   assert.equal(read('CHANGELOG.md').match(/^## ([\d.]+)/m)?.[1], version, 'CHANGELOG.md, the newest entry');
 });

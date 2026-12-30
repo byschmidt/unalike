@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compare, deal, DOORS, HABITS, KINDS, LOOKS, PLACED } from '../skills/ux-ui-cx-ai/scripts/cards.mjs';
+import { COLOURS, compare, deal, DOORS, HABITS, KINDS, LOOKS, PLACED } from '../skills/ux-ui-cx-ai/scripts/cards.mjs';
 import { FONTS, SHADES } from '../skills/ux-ui-cx-ai/scripts/start.mjs';
 import { ends, map } from '../skills/ux-ui-cx-ai/scripts/ends.mjs';
 
@@ -118,4 +118,11 @@ test('forgotten places are named: small windows, empty lists, settings', () => {
   const found = map(flow).join('\n');
   for (const words of ['home: holds a list and has no case "empty"', 'stop?: nothing opens it', 'pay: kind is one of', '"shop", which is not', 'no place covers "settings"', 'no place covers "before something is lost"']) assert.ok(found.includes(words), words);
   assert.ok(!found.includes('sign in'));
+});
+
+test('worn out colours of a trade are not dealt', () => {
+  for (const avoid of [['pink'], ['pink', 'purple', 'blue']]) for (let i = 0; i < 120; i++) for (const style of [undefined, 'any']) {
+    const d = deal({ kind: 'page', style, seed: `v${i}`, avoid });
+    for (const x of d.ideas) for (const k of avoid) assert.ok(x.hue <= COLOURS[k][0] || x.hue >= COLOURS[k][1], `${x.look} ${x.hue} is ${k}`);
+  }
 });

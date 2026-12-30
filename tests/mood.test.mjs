@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { contrast, parse, world } from '../skills/ux-ui-cx-ai/scripts/color.mjs';
-import { brief, check, clean, page } from '../skills/ux-ui-cx-ai/scripts/mood.mjs';
+import { deal } from '../skills/ux-ui-cx-ai/scripts/cards.mjs';
+import { board, brief, check, clean, page } from '../skills/ux-ui-cx-ai/scripts/mood.mjs';
 
 const script = fileURLToPath(new URL('../skills/ux-ui-cx-ai/scripts/mood.mjs', import.meta.url));
 const example = () => JSON.parse(execFileSync(process.execPath, [script, '--example'], { encoding: 'utf8' }));
@@ -71,4 +72,16 @@ test('the server answers only its own page', { timeout: 20000 }, async () => {
     assert.equal(await closed, 0);
     assert.deepEqual(JSON.parse(readFileSync(join(folder, 'mood.answers.json'), 'utf8')), { rhythm: 'calm' });
   } finally { run.kill(); }
+});
+
+test('three cards become a board in the house look, and the answer keeps that look', () => {
+  for (const avoid of [[], ['pink'], ['pink', 'purple', 'orange']]) for (let i = 0; i < 40; i++) {
+    const d = deal({ kind: 'app', script: i % 2 ? 'cyrillic' : undefined, seed: `b${i}`, avoid }), mood = board(d.ideas, d.others, { faces: d.faces });
+    assert.ok(check(mood).length > 5, 'an empty board is not ready');
+    for (const x of [mood, ...mood.ideas]) x.name = 'n';
+    mood.headline = 'h'; mood.button = 'b'; mood.ideas.forEach((x) => { x.says = 's'; }); mood.palettes.forEach((p) => { p.name = 'n'; p.why = 'w'; }); mood.fonts.forEach((f) => { f.says = 's'; });
+    assert.deepEqual(check(mood, folder), []);
+    const text = brief(mood, { idea: 1, palette: 0 });
+    assert.ok(text.includes(`--look instrument --shade ${d.ideas[0].shade} --hue ${d.ideas[0].hue}`) && text.includes(`--font "${d.ideas[1].font}"`) && !text.includes('--ground'));
+  }
 });
