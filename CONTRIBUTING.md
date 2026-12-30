@@ -44,3 +44,8 @@ npm test
 ```
 
 Nothing to install. You need Node 22 or newer; the browser test skips itself if there is no Chrome. The cases in `evals/` run with `claude plugin eval .` and cost real tokens.
+
+## Releasing
+
+1. Raise the version in `package.json`, `.claude-plugin/plugin.json` and `CITATION.cff`, there with the new `date-released`, and write the entry in `CHANGELOG.md`. `npm test` fails if one of the four is forgotten.
+2. After the merge, tag that commit: `git tag -a v1.2.3 -m "Version 1.2.3"`, then `git push origin v1.2.3`.
