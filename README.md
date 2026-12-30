@@ -14,11 +14,21 @@ Claude Code:
 /plugin install ux-ui-cx-ai --marketplace byschmidt/ux-ui-cx-ai
 ```
 
-Any agent that reads `SKILL.md` (Codex, Cursor, Copilot, Gemini and others):
+Grok Build:
+
+```bash
+npx skills add byschmidt/ux-ui-cx-ai --agent grok -g
+```
+
+Start Grok again in your project folder and type `/ux-ui-cx-ai`, then your line. This is for Grok Build in the terminal, not for the Grok chat on the web or on the phone.
+
+Any other agent that reads `SKILL.md` (Codex, Cursor, Copilot, Gemini and others):
 
 ```bash
 npx skills add byschmidt/ux-ui-cx-ai
 ```
+
+The scripts need Node 22 or newer, and Google Chrome to look at the page.
 
 By hand: copy the folder `skills/ux-ui-cx-ai` to `~/.claude/skills/` or to the skills folder of your tool.
 
