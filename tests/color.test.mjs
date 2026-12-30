@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { contrast, nearest, parse, ramp, roles, toHex, toOklch, toRgb } from '../skills/ux-ui-cx-ai/scripts/color.mjs';
+import { contrast, nearest, parse, ramp, roles, toHex, toOklch, toRgb } from '../skills/unalike/scripts/color.mjs';
 
 test('contrast matches the WCAG reference values', () => {
   assert.equal(contrast(parse('#000'), parse('#fff')).toFixed(2), '21.00');

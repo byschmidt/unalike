@@ -8,7 +8,7 @@ Open an issue with the request you typed, the result (a screenshot is enough), w
 
 ## Changing a rule
 
-Rules live in one place: `skills/ux-ui-cx-ai/references/rules.md`. The other files point to them by ID.
+Rules live in one place: `skills/unalike/references/rules.md`. The other files point to them by ID.
 
 - One rule, one question, and **yes always means fine**.
 - Four lines: Check, Why, Fix, and Unless if there is an honest exception.

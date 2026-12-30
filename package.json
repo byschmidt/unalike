@@ -1,8 +1,8 @@
 {
-  "name": "ux-ui-cx-ai",
+  "name": "unalike",
   "version": "1.3.1",
   "private": true,
-  "description": "Tests for the UX UI CX AI design skill. Nothing here is needed to use the skill.",
+  "description": "Tests for the Unalike design skill. Nothing here is needed to use the skill.",
   "type": "module",
   "license": "MIT",
   "engines": {

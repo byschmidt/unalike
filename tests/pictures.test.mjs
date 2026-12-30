@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { covers } from '../skills/ux-ui-cx-ai/scripts/pack.mjs';
-import { freeLicence, SOURCES } from '../skills/ux-ui-cx-ai/scripts/photo.mjs';
+import { covers } from '../skills/unalike/scripts/pack.mjs';
+import { freeLicence, SOURCES } from '../skills/unalike/scripts/photo.mjs';
 
-const tool = (name) => fileURLToPath(new URL(`../skills/ux-ui-cx-ai/scripts/${name}`, import.meta.url));
+const tool = (name) => fileURLToPath(new URL(`../skills/unalike/scripts/${name}`, import.meta.url));
 
 test('only pictures without copyright get through', () => {
   for (const name of ['CC0', 'cc0', 'pdm', 'Public domain', 'PD-old']) assert.ok(freeLicence(name), name);

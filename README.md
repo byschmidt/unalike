@@ -1,56 +1,58 @@
-# UX UI CX AI
+# Unalike
 
-A design skill for coding agents. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
+A UX, UI, CX and AI design skill for coding agents, made so that no two projects come out alike. Give it one line, such as "an app for renting bikes", and it designs the product **from scratch**: who it is for, the path, the words, the look, the awkward states, a page that runs. Then it opens that page, looks at it, measures it and repairs what it finds.
 
 ![Four phone screens of a charging app: the way to the stop, the free bay, eleven minutes left, the drive on](docs/pictures/charge.webp)
 
-*"An app for people who charge their electric car on the road, make a design."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/charge/), or [see all examples](https://byschmidt.github.io/ux-ui-cx-ai/).
+*"An app for people who charge their electric car on the road, make a design."* [Try it](https://byschmidt.github.io/unalike/examples/charge/), or [see all examples](https://byschmidt.github.io/unalike/).
 
 ## Install
 
 Claude Code:
 
 ```bash
-/plugin install ux-ui-cx-ai --marketplace byschmidt/ux-ui-cx-ai
+/plugin install unalike --marketplace byschmidt/unalike
 ```
 
 Grok Build:
 
 ```bash
-npx skills add byschmidt/ux-ui-cx-ai --agent grok -g
+npx skills add byschmidt/unalike --agent grok -g
 ```
 
-Start Grok again in your project folder and type `/ux-ui-cx-ai`, then your line. This is for Grok Build in the terminal, not for the Grok chat on the web or on the phone.
+Start Grok again in your project folder and type `/unalike`, then your line. This is for Grok Build in the terminal, not for the Grok chat on the web or on the phone.
 
 Any other agent that reads `SKILL.md` (Codex, Cursor, Copilot, Gemini and others):
 
 ```bash
-npx skills add byschmidt/ux-ui-cx-ai
+npx skills add byschmidt/unalike
 ```
 
 The scripts need Node 22 or newer, and Google Chrome to look at the page.
 
-By hand: copy the folder `skills/ux-ui-cx-ai` to `~/.claude/skills/` or to the skills folder of your tool.
+By hand: copy the folder `skills/unalike` to `~/.claude/skills/` or to the skills folder of your tool.
 
-A new version for Claude Code: `claude plugin update ux-ui-cx-ai@byschmidt`.
+A new version for Claude Code: `claude plugin update unalike@byschmidt`.
 
-Then just ask. If you want to be sure that it is used, begin with `/ux-ui-cx-ai`, or ask "which design skill are you following?".
+Up to version 1.3.1 this skill was called `ux-ui-cx-ai`. If you copied it by hand or used `npx skills add`, install it once more under the new name and delete the old folder.
 
-Used it? [Tell us what came out](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml), good or bad.
+Then just ask. If you want to be sure that it is used, begin with `/unalike`, or ask "which design skill are you following?".
+
+Used it? [Tell us what came out](https://github.com/byschmidt/unalike/issues/new?template=usage-report.yml), good or bad.
 
 ## More examples
 
 ![A cat with orange eyes at 05:02, 38 minutes until the feeder opens, beside it the evening plan and the morning after](docs/pictures/cat.webp)
 
-*"An app for people whose cat wakes them up at five in the morning, make a design."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/cat/). Two more from the same day: [running from January to March](https://byschmidt.github.io/ux-ui-cx-ai/examples/run/) and [a weekend on the Moon](https://byschmidt.github.io/ux-ui-cx-ai/examples/moon/).
+*"An app for people whose cat wakes them up at five in the morning, make a design."* [Try it](https://byschmidt.github.io/unalike/examples/cat/). Two more from the same day: [running from January to March](https://byschmidt.github.io/unalike/examples/run/) and [a weekend on the Moon](https://byschmidt.github.io/unalike/examples/moon/).
 
 ![A coffee roasting screen: the batch climbs an upright scale of degrees, what is missing to the profile is red, the lit part says 2:25 to first crack](docs/pictures/roast.webp)
 
-*"A working screen for the person who roasts coffee in a small roastery, 14 batches a day on one machine. They have to see while they work whether this batch is going right and what comes next."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/roast/)
+*"A working screen for the person who roasts coffee in a small roastery, 14 batches a day on one machine. They have to see while they work whether this batch is going right and what comes next."* [Try it](https://byschmidt.github.io/unalike/examples/roast/)
 
 ![An observatory website: the Moon in the headline tile, the chance of a clear evening, and the season as a sheet of dates and hours](docs/pictures/observatory.webp)
 
-*"Website for a small public observatory run by volunteers. People book an evening at the telescope, and they are disappointed when it is cloudy."* [Try it](https://byschmidt.github.io/ux-ui-cx-ai/examples/observatory/)
+*"Website for a small public observatory run by volunteers. People book an evening at the telescope, and they are disappointed when it is cloudy."* [Try it](https://byschmidt.github.io/unalike/examples/observatory/)
 
 **The small windows are designed too.** The charging app, the roastery and the observatory have 67, 51 and 68 places and cases, from the refused card to the cloudy evening, and each one opens.
 
@@ -92,7 +94,7 @@ It answers in your language.
 
 **The whole map before the first picture.** Every screen, sheet, dialog, confirmation, empty list and error is listed first. A script names what is usually forgotten, and at the end another one opens every place and lays all of them on one sheet.
 
-**It remembers its earlier works.** Idea, look, ground, typeface and layout of the last projects are kept in `~/.ux-ui-cx-ai/works.json` on your computer, so that the next one differs. `UX_WORKS=off` keeps nothing, `cards.mjs forget` empties the list.
+**It remembers its earlier works.** Idea, look, ground, typeface and layout of the last projects are kept in `~/.unalike/works.json` on your computer, so that the next one differs. `UX_WORKS=off` keeps nothing, `cards.mjs forget` empties the list.
 
 **The idea works, it does not dress up.** One thing in the middle carries it: the water that rises to the line you choose, the rooms that hang below their limit. Everything around it stays quiet.
 
@@ -111,7 +113,7 @@ It answers in your language.
 ## What is inside
 
 ```
-skills/ux-ui-cx-ai/
+skills/unalike/
   SKILL.md               the order of work, precedence, final questions
   references/
     direction.md         ideas and looks           looks/        eight recipes
@@ -139,11 +141,11 @@ The files are read one at a time, when their step comes.
 The scripts are useful without an agent, too:
 
 ```bash
-node skills/ux-ui-cx-ai/scripts/look.mjs page.html --widths 390,1440 --dark
+node skills/unalike/scripts/look.mjs page.html --widths 390,1440 --dark
 ```
 
 ```bash
-node skills/ux-ui-cx-ai/scripts/color.mjs roles "#0f766e"
+node skills/unalike/scripts/color.mjs roles "#0f766e"
 ```
 
 ## What it cannot do
@@ -175,7 +177,7 @@ Bad results are the most useful thing you can send. See [CONTRIBUTING.md](CONTRI
 
 If you use the skill, at work or for yourself, please say so: what for, and what came of it. The author would like to know how it is used, and results that were not good count too.
 
-- [Fill in the short form](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml), about two minutes
+- [Fill in the short form](https://github.com/byschmidt/unalike/issues/new?template=usage-report.yml), about two minutes
 - or add a line to [ADOPTERS.md](ADOPTERS.md)
 
 ## Author
@@ -186,4 +188,4 @@ Robert Gammershmidt, [@byschmidt](https://github.com/byschmidt) on GitHub.
 
 [MIT](LICENSE).
 
-The rules about cleaning up a screen owe a lot to the video series "How to unslop your UI" by @gkurttech and to the open skill deslop-ui by Grant Evans (MIT). They were rethought, regrouped and rewritten here; mistakes are ours. Research and standards are listed in [sources.md](skills/ux-ui-cx-ai/references/sources.md).
+The rules about cleaning up a screen owe a lot to the video series "How to unslop your UI" by @gkurttech and to the open skill deslop-ui by Grant Evans (MIT). They were rethought, regrouped and rewritten here; mistakes are ours. Research and standards are listed in [sources.md](skills/unalike/references/sources.md).

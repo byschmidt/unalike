@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { FONTS } from '../skills/ux-ui-cx-ai/scripts/start.mjs';
+import { FONTS } from '../skills/unalike/scripts/start.mjs';
 
-const skill = new URL('../skills/ux-ui-cx-ai/', import.meta.url);
+const skill = new URL('../skills/unalike/', import.meta.url);
 const read = (p) => readFileSync(new URL(p, skill), 'utf8');
 const font = (name) => FONTS.find((f) => f.name === name || f.name.startsWith(`${name} `));
 const css = read('assets/kit.css') + read('assets/base.css');

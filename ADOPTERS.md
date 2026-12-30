@@ -12,7 +12,7 @@ People, companies and projects that use this skill. Everybody here added themsel
 
 Add only yourself, or an organization you may speak for. To change or remove your line, open another pull request or an issue.
 
-No time for a pull request? [Fill in the short form](https://github.com/byschmidt/ux-ui-cx-ai/issues/new?template=usage-report.yml).
+No time for a pull request? [Fill in the short form](https://github.com/byschmidt/unalike/issues/new?template=usage-report.yml).
 
 | Name | Organization | Country | Use case | Link |
 |---|---|---|---|---|

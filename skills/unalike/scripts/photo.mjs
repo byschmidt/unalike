@@ -19,7 +19,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, appendFileSync, rea
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const AGENT = { 'user-agent': 'ux-ui-cx-ai photo search' };
+const AGENT = { 'user-agent': 'unalike photo search' };
 const ask = async (url, again = true) => {
   const r = await fetch(url, { headers: AGENT, signal: AbortSignal.timeout(20_000) });
   const d = r.ok ? await r.json() : { error: { info: `${new URL(url).host} answered ${r.status}` } };

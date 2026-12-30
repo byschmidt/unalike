@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const skill = join(root, 'skills/ux-ui-cx-ai');
+const skill = join(root, 'skills/unalike');
 const read = (p) => readFileSync(p, 'utf8');
 const inside = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? inside(join(folder, e.name)) : [join(folder, e.name)]));
 const references = inside(join(skill, 'references'));

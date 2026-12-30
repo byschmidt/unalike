@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 const out = mkdtempSync(join(tmpdir(), 'look-test-'));
-const run = spawnSync(process.execPath, [path('../skills/ux-ui-cx-ai/scripts/look.mjs'), path('./fixtures/faulty.html'), '--widths', '1280', '--out', out, '--json', ...(process.env.CI ? ['--allow-no-sandbox'] : [])], { encoding: 'utf8', maxBuffer: 1e8 });
+const run = spawnSync(process.execPath, [path('../skills/unalike/scripts/look.mjs'), path('./fixtures/faulty.html'), '--widths', '1280', '--out', out, '--json', ...(process.env.CI ? ['--allow-no-sandbox'] : [])], { encoding: 'utf8', maxBuffer: 1e8 });
 const noBrowser = /No Chrome|no built-in WebSocket/.test(run.stderr);
 
 test('measures the page with planted faults', { skip: noBrowser && 'no browser here' }, () => {

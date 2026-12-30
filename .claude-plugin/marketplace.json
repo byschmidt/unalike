@@ -4,9 +4,12 @@
   "description": "Design skills for Claude Code and other coding agents",
   "plugins": [
     {
-      "name": "ux-ui-cx-ai",
+      "name": "unalike",
       "source": "./",
       "description": "Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys and AI features."
     }
-  ]
+  ],
+  "renames": {
+    "ux-ui-cx-ai": "unalike"
+  }
 }

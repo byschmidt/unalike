@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const folder = fileURLToPath(new URL('../skills/ux-ui-cx-ai/scripts', import.meta.url));
+const folder = fileURLToPath(new URL('../skills/unalike/scripts', import.meta.url));
 const link = join(mkdtempSync(join(tmpdir(), 'linked-')), 'scripts');
 symlinkSync(folder, link);
 

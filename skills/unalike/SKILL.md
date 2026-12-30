@@ -1,11 +1,11 @@
 ---
-name: ux-ui-cx-ai
+name: unalike
 description: >-
   Designs digital products from scratch and reviews existing ones: UX flows, UI screens, animation, customer journeys (CX) and AI or agent features. Use whenever someone wants to design, mock up, build, restyle, animate, critique or fix a website, landing page, app, dashboard, form, onboarding, checkout, email journey, design system, chatbot or agent interface, even from a one-line idea, and for remarks like "make it look professional", "looks AI-generated", "looks cheap", "what would a senior designer say", "add animation", "check this screen", in any language. Finds an idea in the subject, offers a live mood board, checks the flow for loose ends, writes real copy, designs every state, then looks at the rendered page, measures it and has it read cold. Not for backend work or for analysing data without an interface.
 license: MIT
 ---
 
-# UX UI CX AI Design
+# Unalike
 
 You already know how to make a page that looks good. This skill brings what is easily missing: facts from the subject before any style, a finished look whose light, type and spacing are worked out, starting points from outside your head, a map of every place down to the last dialog, a memory of earlier works, measuring, and somebody who reads the result cold. Two things count the same: it looks expensive, and no two products look related. The look brings the first; the subject, its instrument and the chance inside the look bring the second. Answer in the language of the person you work with.
 

@@ -13,7 +13,7 @@
  *           --mood mood.json --lang en writes a mood board from the three cards, for mood.mjs.
  *           All three wear the house look, Instrument, each laid out, coloured and set differently. --style any deals from all eight looks.
  * check     compares ground, typeface and layout with the last ten works.
- * remember  writes one line into ~/.ux-ui-cx-ai/works.json. It stays on this computer.
+ * remember  writes one line into ~/.unalike/works.json. It stays on this computer.
  *           UX_WORKS=path puts the file elsewhere, UX_WORKS=off keeps nothing.
  */
 import { createHash, randomBytes } from 'node:crypto';
@@ -135,8 +135,11 @@ export const compare = (work, works) => {
   });
 };
 
-const FILE = process.env.UX_WORKS || join(homedir(), '.ux-ui-cx-ai', 'works.json');
-const read = () => { try { return FILE !== 'off' && existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : []; } catch { console.error(`${FILE} cannot be read, going on without it.`); return []; } };
+/* Up to 1.3.1 the skill was called ux-ui-cx-ai. A list from then is read until the first new work is written. */
+const FILE = process.env.UX_WORKS || join(homedir(), '.unalike', 'works.json');
+const FORMER = join(homedir(), '.ux-ui-cx-ai', 'works.json');
+const SOURCE = !process.env.UX_WORKS && !existsSync(FILE) && existsSync(FORMER) ? FORMER : FILE;
+const read = () => { try { return SOURCE !== 'off' && existsSync(SOURCE) ? JSON.parse(readFileSync(SOURCE, 'utf8')) : []; } catch { console.error(`${SOURCE} cannot be read, going on without it.`); return []; } };
 
 const main = () => {
   const [mode, ...argv] = process.argv.slice(2), opt = {};
@@ -183,7 +186,7 @@ Nobody there to choose? Then the winning idea wears the look of card ${d.dress},
   } else if (mode === 'works') {
     console.log(works.length ? works.map((w) => `${w.name}: ${[w.idea, w.look, w.ground, w.font, w.layout, w.habits?.join(', ')].filter(Boolean).join('; ')}`).join('\n') : 'No works yet.');
   } else if (mode === 'forget') {
-    if (FILE !== 'off' && existsSync(FILE)) writeFileSync(FILE, '[]\n');
+    if (SOURCE !== 'off' && existsSync(SOURCE)) writeFileSync(SOURCE, '[]\n');
     console.log('The list is empty.');
   } else { console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').match(/\/\*([\s\S]*?)\*\//)[1].replace(/^ \* ?/gm, '').trim()); process.exitCode = mode === '--help' ? 0 : 2; }
 };
