@@ -18,7 +18,11 @@ A design skill for coding agents. Give it one line, such as "an app for renting 
 
 *"Swimming lessons for adults who never learned. They are ashamed."*
 
-Made by agents that worked with this skill, one attempt each; we picked four of the seven subjects of the last trial. Requests are shortened; names, prices and figures are sample data. The photographs are CC0: the dog by [Christoph Schmid](https://commons.wikimedia.org/wiki/File:German_Shepherd_%28Unsplash%29.jpg), the beach by [Yaoqi Lai](https://commons.wikimedia.org/?curid=61774426), the small animals from the [WordPress Photo Directory](https://wordpress.org/photos/).
+![Five old radios on a black floor; the one you choose is switched on, its dial glows, and its price and guarantee stand below](docs/radio.webp)
+
+*"Two people who repair and sell old radios, about 30 in the shop at a time. Each one works and has a year of guarantee."*
+
+Made by agents that worked with this skill, one attempt each; we picked five of the seven subjects of the last trial. Requests are shortened; names, prices and figures are sample data. The radios were built and rendered with Blender. The photographs are CC0: the dog by [Christoph Schmid](https://commons.wikimedia.org/wiki/File:German_Shepherd_%28Unsplash%29.jpg), the beach by [Yaoqi Lai](https://commons.wikimedia.org/?curid=61774426), the small animals from the [WordPress Photo Directory](https://wordpress.org/photos/).
 
 It covers four disciplines that usually live in separate tools:
 
