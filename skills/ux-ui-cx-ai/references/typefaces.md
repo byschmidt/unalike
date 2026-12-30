@@ -8,7 +8,7 @@ Contents: [How to choose](#how-to-choose), [By voice](#by-voice), [Large and lig
 
 1. Write the voice as two adjectives and one "not": "exact, friendly, not cute".
 2. Check the languages first. No Cyrillic or Greek in the table means that such text silently falls back to another font.
-3. Take the two families of your card and one more from another voice.
+3. Take the family of your card and two more that suit the same look.
 4. Set the real headline, a real number and one real paragraph in each, at the real size, and look at them side by side.
 5. Take the one you can defend in a sentence. If two are equally good, let `scripts/draw.mjs` decide: your habit would take the same one every time.
 
@@ -18,7 +18,7 @@ What gives a default away is less its name than its setting: a common grotesque 
 
 ## By voice
 
-`cards.mjs deal` gives every idea a voice (slab, narrow, round, book serif and seven more) with two families from about a hundred, `--script cyrillic` or `greek` when the text needs it. Start from those. Your own first thought is the same few names each time, and so is everybody else's: that is how a thousand pages get one face.
+`cards.mjs deal` gives every idea a typeface that suits its look. The groups below help when a brand or a brief asks for another voice. Slab, typewriter and round faces are for one word, a stamp or a code, not for the headline of a page that should look expensive.
 
 Leave a dealt family for a reason you can say in one sentence: its letters break in the real headline, a script or a weight is missing, the client has their own. "Safer" is not one. Text and figures may be set in a quiet family from the tables below.
 

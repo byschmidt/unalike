@@ -15,13 +15,17 @@ A single colour from almost black to almost white, and nothing beside it. People
 | Text | 15 to 17 px, deep tone on pale, pale tone on deep, never grey |
 | Buttons | the deepest tone, or the bright one with deep text. One filled per view |
 
-## Three first screens
+## Five first screens
 
 **The flag.** A deep block over 60 to 70% of the height, 8 px inside the window. In it the headline in the palest tone and one bright button. On its lower edge, half over it, the product: a phone or a panel 480 px wide in the pale tones, cut by the fold. Below, the ground.
 
 **The steps.** Four to six tiles, each one step further on the ladder, from almost white to deep. Every tile says one thing in one form: a figure, a curve, a sentence, a control that works. The bright tile holds the action.
 
 **The bright room.** The whole first screen in the bright tone at 83%, text almost black in the same hue. One object, one sentence, 120 px. Only for a brand that wants to be loud, and only on the front door.
+
+**The split.** The screen is cut upright, not in the middle but at 5 of 12. One side in the deepest step, the other in the palest. The question stands on the one, the answer on the other, and what people choose moves the cut.
+
+**The band.** A pale page. The bright step appears once, as a band over the full width whose height is the value itself: how full, how long, how much. The figure stands on its edge, half in the colour.
 
 ## Type
 

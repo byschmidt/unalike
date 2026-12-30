@@ -2,19 +2,19 @@
 
 Open this when something new gets its face, when a brand has no visual language yet, or when a design works but looks cheap or like everybody else's. Rules served: B1 to B3, C4, C5, T2.
 
-Contents: [Its own face](#its-own-face), [The middle](#1-write-down-the-middle), [A sign of its own](#2-find-a-sign-of-its-own), [Ideas](#3-ten-ideas-three-sketches-one-survives), [Palette, type, form](#4-palette-type-and-form-from-the-idea), [Habits of this skill](#5-the-habits-of-this-skill), [The finished looks](#6-the-finished-looks), [A brand exists](#7-a-brand-exists), [An effect is wanted](#8-the-brief-asks-for-an-effect), [Cheap twins](#9-the-cheap-twins), [Write it down](#10-write-it-down), [Tests by eye](#tests-by-eye)
+Contents: [Its own face](#its-own-face), [The middle](#1-write-down-the-middle), [A sign of its own](#2-find-a-sign-of-its-own), [Ideas](#3-ten-ideas-three-sketches-one-survives), [The look](#4-the-look-and-what-makes-it-theirs), [Habits of this skill](#5-the-habits-of-this-skill), [A brand exists](#6-a-brand-exists), [An effect is wanted](#7-the-brief-asks-for-an-effect), [Cheap twins](#8-the-cheap-twins), [Write it down](#9-write-it-down), [Tests by eye](#tests-by-eye)
 
 ## Its own face
 
-Many people use this skill. If it handed out a style, there would soon be a thousand products with the same face, and each would look like nobody in particular. So the face comes from the subject every time. What the skill brings is the finish: clear order, large contrast in size, exact edges, readable colour, calm movement, honest words.
+Many people use this skill. If it handed out a style, there would soon be a thousand products with the same face, and each would look like nobody in particular. And if it made up colours and type from nothing each time, there would be a thousand different pages, most of them cheap. So a page has two parents: what is on it comes from the subject, how it is made comes from a finished look, and chance keeps the looks apart.
 
 | | Comes from | For a swimming pool |
 |---|---|---|
 | **What is on it** | the subject: its real object, numbers, scale, words, moment | eight lanes, who swims in which, how warm the water is, when it gets quiet |
-| **What it looks like** | the same subject: its materials, marks, light, custom | painted depth numbers, lane ropes in two colours, wet tile |
-| **How well it is made** | [craft.md](craft.md) and measuring | sizes, spacing, contrast, states, movement |
+| **How it is made** | a finished look, with its own accent, typeface, corners and first screen | near-white tiles on grey, light figures 140 px high, one hot colour |
+| **How well** | [craft.md](craft.md) and measuring | sizes, spacing, contrast, states, movement |
 
-Two mistakes lie on either side. **Costume** decorates: wheat ears, paper texture, letters that look baked. **The uniform** is worse and harder to see, because it looks good: grey ground, pale tiles, a thin giant number, one card that glows. It would suit a bank, a gym and a graveyard.
+Two mistakes lie on either side. **Costume** dresses the page up as its subject: wheat ears, dough as a button, a wall of wool, letters that look baked. It is the most common reason why careful work looks cheap. **The uniform** is harder to see, because it looks good: grey ground, pale tiles, a thin giant number, one card that glows, all four every time. It would suit a bank, a gym and a graveyard.
 
 ## 1. Write down the middle
 
@@ -43,7 +43,7 @@ Then test it with three questions:
 2. **Does it return?** It works in at least three spots: the first screen, the control people use, a small mark in a list, the message or the package at the end.
 3. **Does it say one thing?** One colour or form, one meaning, everywhere.
 
-Without photographs this is the best answer there is: draw the things as a set, with one hand, one line and few colours.
+Keep it fine and small enough: a sign is a line, a mark, a scale, a control. It is not the wallpaper. If you cannot draw it so that it looks precise, let data, type or a real photograph carry the page.
 
 ## 3. Ten ideas, three sketches, one survives
 
@@ -54,54 +54,20 @@ Then strike:
 - the one that fits another trade after changing the words
 - the one you could describe with words from this skill alone: "big number, tiles, one accent"
 - the one that needs an explanation
+- the one you would also have given to the next client in the same trade: picture that second brief for a moment, and if the same answer comes, it is a default and not a choice
 - the one that uses what the cards forbid
 
 If none is left, go back to the facts and not to a style. Draw the obvious idea too, if the client is sure to ask for it: seen beside the others it either wins honestly or stops being asked for.
 
-Keep three from three cards and build a rough first screen of each. They must differ in ground, layout **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
+Keep three from three cards and build a rough first screen of each. They must differ in look, layout **and** type. Two versions of one layout in two colours are one idea. The mood board shows them side by side, and the person chooses. Nobody there? Take the one that tells most without words and still has something to do at the foot of the page.
 
 A tool for all day needs this as much as a front door. Its idea is smaller and works harder: how a state looks, what stands in the middle, which form a row has. An idea never costs a click or a second look.
 
 If the business has one real number that changes during the day (the tide, the free seats, the hours until the oven opens), let it drive the sign: one CSS property set once, read everywhere.
 
-## 4. Palette, type and form from the idea
+## 4. The look, and what makes it theirs
 
-| Decision | How |
-|---|---|
-| **Ground** | The first thing people see and the first that makes products alike. Take it from the material, the light or the place: it may be white, dark, strong or soft, but not pale grey out of habit |
-| **Colours** | As many as there are meanings, usually one to four, each with one meaning everywhere. An obvious colour is fine when it tells something: dark for wet, red for danger. A colour that needs a reason in the reply is the wrong one |
-| **Typeface** | A voice, not a default. Write down how the subject would speak (blunt, exact, warm, official, playful), then set the real headline and a real number in three faces that differ from each other: [typefaces.md](typefaces.md). Heavy, narrow, wide, serif and slab are as good as thin and neutral |
-| **Form** | What shape a thing has here: a ticket, a drawer, a strip, a tag, a plain line. Tiles are one form among many. Corners follow from it |
-| **Layout** | From the order of questions and the shape of the middle. [layouts.md](layouts.md) lends measures once you know what goes where |
-| **Movement** | The sign changes state in front of your eyes: it soaks, tightens, tips over, fills |
-
-Then start with your own colours. All other roles, with the contrast they need, are worked out from the ground:
-
-```bash
-node scripts/start.mjs page.html --ground "#dfe9e4" --ink "#10261f" --accent "#a8380f" --signs "deep:#0f5c6e,shallow:#8fd3d6" --font "Bricolage Grotesque" --weight 700 --corners sharp
-```
-
-## 5. The habits of this skill
-
-These come back in every project if nobody stops them. Each is good once. Together they are the uniform.
-
-- a headline in two tones, first half pale, second half dark
-- a pale grey ground with nearly white tiles a few pixels apart
-- one number, very large and very thin, as the hero
-- one card with a glowing gradient and a dark button in it
-- a pink, coral or orange accent on neutral grey
-- a ruler with ticks, hatched bars, a floating bar of pills
-- four phones side by side under one sentence
-
-**At most one of them per product**, and only if you can say what it does here that nothing else would. Two or more: change the layout first, then the ground, then the type. `cards.mjs` forbids one of them each time and compares with your last works.
-
-## 6. The finished looks
-
-Eight looks lie ready in [`assets/looks.css`](../assets/looks.css), each with a recipe. They are examples of finish and a safety net, never the starting point. Use one when
-
-- the brief names such a style, or a brand already lives in it
-- it is a small internal tool or a quick prototype where nobody asks for character
-- an honest search gave no idea, and you say so in the answer
+Eight looks are finished in [`assets/looks.css`](../assets/looks.css): colour roles with every contrast proven at every hue, type, corners, spacing. Each has a recipe with first screens, sizes and faults. The deal names three. Read the recipe of the one you build.
 
 | Look | What you see | Right for | It cannot live without |
 |---|---|---|---|
@@ -114,15 +80,44 @@ Eight looks lie ready in [`assets/looks.css`](../assets/looks.css), each with a 
 | [**Big voice**](looks/voice.md) | one grotesque at poster size, one flat colour, hard rectangles | studios, media, exhibitions, festivals, campaigns, manifestos | a sentence or a name worth the size |
 | [**Stage**](looks/stage.md) | a black room, one object, one edge of light, few words | hardware, launches, sound, cars, film | an object or a light |
 
-Strike what you cannot feed: Window without a photograph is a grey page. Strike what hurts the use: dark is wrong for daylight and long reading. If two are left, the client picks, or the draw does: `node scripts/draw.mjs "look: scope | hue | paper"`. Then move ground, hue, greys (`--n`, in `start.mjs` `--grey`), typeface, corners and density away from the recipe, at least four of the six, and still bring the sign. Big voice stays `sharp`.
+Strike what you cannot feed: Window without a photograph is a grey page, Paper without product pictures an empty grid. Strike what hurts the use: dark is wrong for daylight and long reading, poster type for a form filled in ten times a day.
+
+Two projects in one look must not be mistaken for each other. The card brings the first four, the subject brings the rest:
+
+| Decision | How |
+|---|---|
+| **Accent** | Dealt with the card. If the subject has a colour of its own in its real light, take that: the orange of the lane rope, not the blue of the pool. One accent, one job. Large areas stay with the look |
+| **Typeface** | Dealt from faces that suit the look. Set the real headline and a real number in it and look. Another one from [typefaces.md](typefaces.md) if it fails, never a slab or a typewriter face for the headline of a tool |
+| **Corners** | `sharp`, `small`, `soft` or `round`, one family for everything |
+| **First screen** | Dealt: one of the five compositions in the recipe. Keep its proportions and fill it with the subject |
+| **Greys** | Pure, or leaning a hair towards the accent or its opposite: `--grey` |
+| **The middle** | The thing from step 1, as large as the look allows. If it does a job that could only exist here, it is the signature: the lane plan you book on, the oven curve you drag |
+
+```bash
+node scripts/start.mjs page.html --look instrument --hue 205 --font "Sofia Sans" --corners small --parts statement,seam,track,figure,dock
+```
 
 One look per product. The website and the tool behind it may use two, if they share hue, typeface and wording. Inside a page one section may turn over into its dark version (`deep`), which is not a second look.
 
-## 7. A brand exists
+## 5. The habits of this skill
+
+These belong to the looks and are good. All at once, every time, they are the uniform:
+
+- a headline in two tones, first half pale, second half dark
+- a pale grey ground with nearly white tiles a few pixels apart
+- one number, very large and very thin, as the hero
+- one card with a glowing gradient and a dark button in it
+- a pink, coral or orange accent on neutral grey
+- a ruler with ticks, hatched bars, a floating bar of pills
+- four phones side by side under one sentence
+
+**At most two of them per product.** `cards.mjs` forbids one each time, keeps the looks of your last two works in the wardrobe and compares with the last ten.
+
+## 6. A brand exists
 
 Their colours, typeface and logo are fixed. Everything else on this page still applies: the middle, the sign, the three ideas. Put the brand into the roles: its colour as the ground, as `--accent` or, if it is dark and calm, as `--invert`. If white text fails on the brand colour, put near-black ink on it or use it as an area without text. `node scripts/color.mjs roles <accent>` writes both themes with every pair checked. An existing `DESIGN.md` or design system wins over everything here.
 
-## 8. The brief asks for an effect
+## 7. The brief asks for an effect
 
 Someone who asks for gradients, glass, glow or neon gets them, well made. All four exist as parts: `light`, `glass`, `horizon`, and the lit colour of Scope.
 
@@ -132,7 +127,7 @@ Someone who asks for gradients, glass, glow or neon gets them, well made. All fo
 - text on the calm part, contrast measured at the weakest spot
 - glow on one element, the one that matters; everything else flat, or the effect has nothing to stand out from
 
-## 9. The cheap twins
+## 8. The cheap twins
 
 Every look has a twin that generators hand in by the thousand. The difference is never the idea, always the values.
 
@@ -148,7 +143,7 @@ Every look has a twin that generators hand in by the thousand. The difference is
 
 Rejecting one twin usually brings in the next. Compare with the recipe, not with the list.
 
-## 10. Write it down
+## 9. Write it down
 
 Put the result into `DESIGN.md` in the project (template: [../assets/DESIGN.md](../assets/DESIGN.md)): the idea in one sentence, the sign and what each colour means, ground, type, form, agreed exceptions. If the project already has such a file, read it first and extend it. The next session, person or tool starts from there, and later "project decisions" can be told from accidents.
 

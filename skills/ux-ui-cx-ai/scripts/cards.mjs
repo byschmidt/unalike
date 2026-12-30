@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* cards.mjs: deals the starting points from outside your head and remembers earlier works.
  *
- *   node cards.mjs deal --cliches "wheat ears | brown paper | chalk board | script type"
+ *   node cards.mjs deal --for page --cliches "wheat ears | brown paper | chalk board | script type"
  *   node cards.mjs check --ground "#0b5d3b" --font "Rokkitt" --layout "plan across the screen"
- *   node cards.mjs remember --name "Pool" --idea "lane ropes" --ground "#0b5d3b" --font "Rokkitt" --layout "plan across the screen"
+ *   node cards.mjs remember --name "Pool" --idea "lane ropes" --look hue --ground "#0b5d3b" --font "Onest" --layout "plan across the screen"
  *   node cards.mjs works | forget
  *
- * deal      three cards for three ideas (where to look, whose eyes, where the weight sits, a colour for the ground,
- *           what the ground is made of, a voice with two typefaces) and two things that are forbidden in this project: one cliche of the trade,
- *           one habit of this skill. --script cyrillic or greek, --seed repeats a deal.
+ * deal      three cards for three ideas: where to look, whose eyes, where the weight sits, and a finished look with its accent, typeface,
+ *           corners and first screen. Also what is forbidden in this project: one cliche of the trade, one habit of this skill.
+ *           --for tool | app | page, --script cyrillic or greek, --seed repeats a deal.
  * check     compares ground, typeface and layout with the last ten works.
  * remember  writes one line into ~/.ux-ui-cx-ai/works.json. It stays on this computer.
  *           UX_WORKS=path puts the file elsewhere, UX_WORKS=off keeps nothing.
@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, toHex, toOklch, toRgb } from './color.mjs';
+import { parse, toOklch } from './color.mjs';
 import { FONTS } from './start.mjs';
 
 const SOURCES = [
@@ -34,33 +34,28 @@ const PLACES = [
   'it fills the whole first screen, words sit in it', 'it runs from edge to edge and cuts the screen', 'it grows from one corner', 'it stands upright through the whole page',
   'it is repeated many times, small, each one different', 'it holds the words, like a sign or a label', 'it is the control people use', 'it is cut off, only a part of it is seen, far too large',
 ];
-// Grounds, surfaces and voices are dealt evenly, because taste is not. A colour comes as a value: the word "blue" gives the same
-// light blue every time. Each card takes another depth. l, c, h: lightness, chroma, hue in OKLCH. Yellow and orange are missing, see ALWAYS.
-export const GROUNDS = {
-  light: [['white or a hair away from it', [0.97, 1], [0, 0.008], [0, 360]], ['a pale cold tint', [0.9, 0.95], [0.015, 0.045], [150, 330]], ['a pale warm tint', [0.9, 0.95], [0.015, 0.04], [-20, 60]]],
-  middle: [['a green', [0.6, 0.82], [0.06, 0.15], [125, 170]], ['a water or petrol tone', [0.58, 0.8], [0.05, 0.11], [175, 225]], ['a blue', [0.55, 0.76], [0.07, 0.15], [235, 275]], ['a violet or plum', [0.58, 0.8], [0.06, 0.14], [285, 325]],
-    ['a pink or red', [0.58, 0.82], [0.07, 0.16], [-15, 28]], ['clay or stone', [0.6, 0.8], [0.02, 0.06], [30, 80]], ['a grey with a lean', [0.62, 0.84], [0.01, 0.025], [0, 360]]],
-  dark: [['black or nearly', [0.12, 0.2], [0, 0.02], [0, 360]], ['a deep cold colour', [0.24, 0.4], [0.05, 0.13], [150, 300]], ['a deep warm colour', [0.26, 0.42], [0.05, 0.13], [-40, 50]]],
+// A look is a finish that has been worked out: light, type, spacing. Chance chooses which one, and inside it accent, typeface, corners and
+// composition. It never makes up a ground or a voice from nothing: that gives different pages, and cheap ones.
+// for: tool (open all day), app (in the hand), page (a front door). hues: OKLCH degrees, from and to; no yellow in the loud ones, see ALWAYS.
+export const LOOKS = {
+  instrument: { tone: 'light', for: ['tool', 'app', 'page'], needs: 'something to measure', hues: [[12, 45], [128, 150], [335, 360]], corners: ['small', 'soft', 'round'],
+    faces: 'Inter Tight, Host Grotesk, Geist, SUSE, Hanken Grotesk, TikTok Sans, Sofia Sans, Onest', first: ['News, then the bench', 'One instrument', 'List and answer', 'The scale upright', 'One question, one answer'] },
+  light: { tone: 'light', for: ['app', 'page'], needs: 'a reason for the light to change', hues: [[5, 45], [130, 175], [200, 250], [285, 355]], corners: ['soft', 'round'],
+    faces: 'Figtree, Outfit, Parkinsans, Albert Sans, Hanken Grotesk, Mulish, Onest, Manrope, Commissioner', first: ['Somebody listens', 'The day as light', 'The page of a product', 'The light between', 'A line of light'] },
+  paper: { tone: 'light', for: ['app', 'page'], needs: 'the thing itself as a photograph or a good render', hues: [[12, 45], [130, 165], [235, 275], [335, 360]], corners: ['sharp', 'small'],
+    faces: 'Hanken Grotesk, Schibsted Grotesk, Instrument Sans, Golos Text, Commissioner, Inter Tight, Instrument Serif, Source Serif 4', first: ['One object', 'The shelf', 'The sheet', 'The detail', 'Laid out'] },
+  window: { tone: 'picture', for: ['app', 'page'], needs: 'one strong, real photograph', hues: [[12, 45], [130, 165], [200, 255], [335, 360]], corners: ['small', 'soft', 'round'],
+    faces: 'Manrope, Instrument Sans, Albert Sans, Red Hat Display, Jost, Commissioner, Newsreader', first: ['The room', 'Room and desk', 'The view below the line', 'Two pictures, one seam', 'The strip'] },
+  hue: { tone: 'colour', for: ['tool', 'app', 'page'], needs: 'the nerve to leave every other colour out', hues: [[10, 38], [135, 170], [225, 268], [290, 350]], corners: ['small', 'soft', 'round'],
+    faces: 'Bricolage Grotesque, Familjen Grotesk, Funnel Display, Rethink Sans, Onest, Geologica, Golos Text', first: ['The flag', 'The steps', 'The bright room', 'The split', 'The band'] },
+  voice: { tone: 'colour', for: ['page'], needs: 'a sentence or a name worth the size', hues: [[10, 38], [135, 170], [225, 268], [335, 360]], corners: ['sharp'],
+    faces: 'Archivo, Special Gothic, Mona Sans, Hubot Sans, Anybody, Roboto Flex, Inter Tight, Sofia Sans Extra Condensed', first: ['The name over everything', 'One sentence', 'The index', 'The word that turns', 'The picture in the sentence'] },
+  scope: { tone: 'dark', for: ['tool', 'app'], needs: 'live data, a map or a field of lines', hues: [[20, 60], [120, 160], [185, 220], [335, 360]], corners: ['sharp', 'small', 'soft'],
+    faces: 'Geist, Funnel Display, Hubot Sans, Mona Sans, Zalando Sans, Sofia Sans, Roboto Flex, Golos Text', first: ['The field', 'The terminal', 'Front door of a technical product', 'The dial', 'The stack'] },
+  stage: { tone: 'dark', for: ['page'], needs: 'one strong object or a light', hues: [[25, 60], [150, 185], [225, 265], [335, 360]], corners: ['soft', 'round'],
+    faces: 'Hanken Grotesk, Zalando Sans SemiExpanded, Albert Sans, Host Grotesk, Inter Tight, Jost, Manrope, Geologica', first: ['The horizon', 'The object', 'The number', 'The edge', 'The row'] },
 };
-export const SURFACES = [
-  'flat colour', 'a photograph or a rendered picture, very large', 'empty, and colour only in the things that lie on it', 'light falls on it from one side, things throw real shadows',
-  'a material seen close: paper, metal, cloth, water, wood', 'a line drawing that runs over the whole width', 'two or three fields that meet, each with its own job', 'a slow change of tone that means something: heat, depth, time of day',
-];
-export const VOICES = {
-  'slab serif': 'Zilla Slab, Rokkitt, Bitter, Roboto Slab, Aleo, Alfa Slab One, Montagu Slab',
-  'sharp, high contrast serif': 'Playfair, Bodoni Moda, Noto Serif Display, DM Serif Display, Prata, Yeseva One, Old Standard TT, Cormorant, Gloock',
-  'book serif': 'Alegreya, Vollkorn, Lora, Petrona, Literata, Source Serif 4, Newsreader, Piazzolla, Brygada 1918, Spectral, Young Serif',
-  'narrow and tall': 'Barlow Condensed, Saira Condensed, Fira Sans Condensed, Antonio, League Gothic, Sofia Sans Extra Condensed, Oswald, Roboto Condensed, PT Sans Narrow, Big Shoulders',
-  'round and soft': 'Nunito, Fredoka, Baloo 2, Comfortaa, M PLUS Rounded 1c, Quicksand',
-  'typewriter or code': 'Space Mono, Courier Prime, IBM Plex Mono, Martian Mono, Geist Mono, JetBrains Mono',
-  'wide': 'Unbounded, Science Gothic, Zalando Sans Expanded, Anybody, Syne, Special Gothic Expanded One, Roboto Flex',
-  'plain and human': 'Alegreya Sans, Fira Sans, Ubuntu Sans, Overpass, Commissioner, Source Sans 3, Atkinson Hyperlegible Next, IBM Plex Sans',
-  'grotesque with a will': 'Bricolage Grotesque, Familjen Grotesk, Schibsted Grotesk, Archivo, Hubot Sans, Epilogue, Rubik, Golos Text, Onest',
-  'geometric': 'Jost, Outfit, Red Hat Display, Funnel Display, Geologica, Manrope, Sora, Stack Sans Notch',
-};
-
-// One card from each group, or three sans serifs lie side by side and nothing has been dealt.
-export const GROUPS = [['slab serif', 'sharp, high contrast serif', 'book serif'], ['narrow and tall', 'round and soft', 'typewriter or code', 'wide'], ['plain and human', 'grotesque with a will', 'geometric']];
+export const KINDS = ['tool', 'app', 'page'];
 
 export const HABITS = {
   'things on a shelf': 'a row of drawn things standing on a dark line at the foot of the first screen',
@@ -72,7 +67,6 @@ export const HABITS = {
   'glowing card': 'a gradient card with a dark button in it',
   'pink on grey': 'a pink, coral or orange accent on neutral grey',
   'ruler and hatching': 'ticks, hatched bars, a floating bar of pills',
-  'black buttons': 'near-black buttons on every screen',
   'phones in a row': 'phones side by side under one sentence',
   'plain lower half': 'a strong first screen, then headings, thin lines and white space',
 };
@@ -82,21 +76,25 @@ export const ALWAYS = ['a yellow, ochre or orange ground with heavy black sans s
 
 const pick = (list, seed) => list.map((x) => [createHash('sha256').update(`${seed}|${x}`).digest('hex'), x]).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, x]) => x);
 
-export const deal = ({ cliches = [], works = [], seed, script }) => {
+export const deal = ({ cliches = [], works = [], seed, script, kind = 'page' }) => {
   const sources = pick(SOURCES, `${seed}s`), eyes = pick(EYES, `${seed}e`), places = pick(PLACES, `${seed}p`);
   const speaks = (name) => !script || FONTS.find((f) => f.name === name)?.[script];
   const chance = (k) => createHash('sha256').update(`${seed}|${k}`).digest().readUInt32BE() / 2 ** 32;
-  const grounds = pick(Object.keys(GROUNDS), `${seed}t`).map((tone) => {
-    const [name, ...range] = GROUNDS[tone][Math.floor(chance(`g${tone}`) * GROUNDS[tone].length)], [l, c, h] = range.map(([from, to], i) => from + chance(tone + i) * (to - from));
-    return { ground: name, hex: toHex(toRgb({ l, c, h: (h + 360) % 360 })) };
-  }), surfaces = pick(SURFACES, `${seed}u`);
-  const voices = pick(GROUPS.map((group) => {
-    const [v, faces] = pick(group, `${seed}v`).map((v) => [v, pick(VOICES[v].split(', ').filter(speaks), `${seed}f`).slice(0, 2)]).find(([, f]) => f.length);
-    return { voice: v, faces };
-  }), `${seed}o`);
+  // Three looks in at least two tones. What the last two works wore stays in the wardrobe, as long as three others are left.
+  const fits = pick(Object.keys(LOOKS).filter((l) => LOOKS[l].for.includes(kind) && LOOKS[l].faces.split(', ').some(speaks)), `${seed}l`);
+  const worn = works.slice(-2).map((w) => w.look), rest = fits.filter((l) => !worn.includes(l)), pool = rest.length >= 3 ? rest : fits, looks = pool.slice(0, 3);
+  if (new Set(looks.map((l) => LOOKS[l].tone)).size < 2) { const other = pool.slice(3).find((l) => LOOKS[l].tone !== LOOKS[looks[0]].tone); if (other) looks[2] = other; }
+  const faces = [];
+  const dress = looks.map((look) => {
+    // First the family of the colour, then the colour in it: a wide range is not dealt more often, or every second page turns out teal.
+    const L = LOOKS[look], [from, to] = pick(L.hues.map((r) => r.join('-')), `${seed}h${look}`)[0].split('-').map(Number);
+    const face = pick(L.faces.split(', ').filter(speaks), `${seed}f${look}`), font = face.find((f) => !faces.includes(f) && !works.slice(-3).some((w) => w.font === f)) || face[0];
+    faces.push(font);
+    return { look, hue: Math.round(from + chance(`h${look}`) * (to - from)) % 360, font, corners: pick(L.corners, `${seed}k${look}`)[0], first: pick(L.first, `${seed}c${look}`)[0], needs: L.needs };
+  });
   const often = Object.keys(HABITS).map((h) => [h, works.slice(-10).filter((w) => w.habits?.includes(h)).length]).sort((a, b) => b[1] - a[1]);
   const habit = often[0][1] > 0 ? often[0][0] : pick(Object.keys(HABITS), `${seed}h`)[0];
-  return { ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...grounds[i], surface: surfaces[i], ...voices[i] })), dress: pick(['1', '2', '3'], `${seed}d`)[0], banned: [...pick(cliches, `${seed}c`).slice(0, 1), HABITS[habit], ...ALWAYS] };
+  return { ideas: [0, 1, 2].map((i) => ({ source: sources[i], eyes: eyes[i], place: places[i], ...dress[i] })), dress: pick(['1', '2', '3'], `${seed}d`)[0], banned: [...pick(cliches, `${seed}c`).slice(0, 1), HABITS[habit], ...ALWAYS] };
 };
 
 export const compare = (work, works) => {
@@ -119,15 +117,22 @@ const main = () => {
   const [mode, ...argv] = process.argv.slice(2), opt = {};
   for (let i = 0; i < argv.length; i += 2) opt[argv[i].replace(/^--/, '')] = argv[i + 1];
   if (opt.script && !['cyrillic', 'greek'].includes(opt.script)) { console.error('--script knows cyrillic and greek'); process.exitCode = 2; return; }
+  if (opt.for && !KINDS.includes(opt.for)) { console.error(`--for knows ${KINDS.join(', ')}`); process.exitCode = 2; return; }
   const works = read(), list = (s) => (s || '').split('|').map((x) => x.trim()).filter(Boolean);
   try { if (opt.ground) parse(opt.ground); } catch (e) { console.error(e.message); process.exitCode = 2; return; }
   if (mode === 'deal') {
-    const seed = opt.seed || randomBytes(3).toString('hex'), d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script });
-    d.ideas.forEach((c, i) => console.log(`Idea ${i + 1}\n  look at   ${c.source}\n  through   ${c.eyes}\n  weight    ${c.place}\n  ground    ${c.hex}, ${c.ground}\n  surface   ${c.surface}\n  type      ${c.voice}: ${c.faces.join(' or ')}`));
-    console.log(`\nNobody there to choose? Then the winning idea wears ground, surface and type of card ${d.dress}, whichever idea it is.`);
+    const seed = opt.seed || randomBytes(3).toString('hex'), kind = opt.for || 'page', d = deal({ cliches: list(opt.cliches), works, seed, script: opt.script, kind });
+    d.ideas.forEach((c, i) => console.log(`Idea ${i + 1}
+  look at   ${c.source}
+  through   ${c.eyes}
+  weight    ${c.place}
+  look      ${c.look}, first screen "${c.first}" (references/looks/${c.look}.md). Needs ${c.needs}
+  start     --look ${c.look} --hue ${c.hue} --font "${c.font}" --corners ${c.corners}`));
+    console.log(`
+Nobody there to choose? Then the winning idea wears the look of card ${d.dress}, whichever idea it is. Cannot give it what it needs? Take the next card.`);
     console.log(`\nForbidden in this project\n${d.banned.map((b) => `  ${b}`).join('\n')}`);
     if (!opt.cliches) console.log('\nNo cliches of the trade were given. Name five with --cliches "a | b | c" and one of them is forbidden too.');
-    if (works.length) console.log(`\nLast works, stay away from them\n${works.slice(-3).map((w) => `  ${w.name}: ${[w.idea, w.ground, w.font, w.layout].filter(Boolean).join('; ')}`).join('\n')}`);
+    if (works.length) console.log(`\nLast works, stay away from them\n${works.slice(-3).map((w) => `  ${w.name}: ${[w.idea, w.look, w.ground, w.font, w.layout].filter(Boolean).join('; ')}`).join('\n')}`);
     console.log(`\nseed ${seed}`);
   } else if (mode === 'check') {
     const near = compare(opt, works), hard = near.filter((n) => n.same.length > 1);
@@ -139,12 +144,12 @@ const main = () => {
     if (FILE === 'off') { console.log('UX_WORKS is off, nothing is kept.'); return; }
     const habits = list(opt.habits), unknown = habits.filter((h) => !HABITS[h]);
     if (unknown.length) { console.error(`Unknown habit: ${unknown.join(', ')}. Known: ${Object.keys(HABITS).join(' | ')}`); process.exitCode = 2; return; }
-    const work = { name: opt.name, idea: opt.idea, ground: opt.ground, font: opt.font, layout: opt.layout, habits };
+    const work = { name: opt.name, idea: opt.idea, look: opt.look, ground: opt.ground, font: opt.font, layout: opt.layout, habits };
     mkdirSync(dirname(FILE), { recursive: true });
     writeFileSync(FILE, `${JSON.stringify([...works.filter((w) => w.name !== opt.name), work].slice(-50), null, 1)}\n`);
     console.log(`Remembered in ${FILE}, on this computer only.`);
   } else if (mode === 'works') {
-    console.log(works.length ? works.map((w) => `${w.name}: ${[w.idea, w.ground, w.font, w.layout, w.habits?.join(', ')].filter(Boolean).join('; ')}`).join('\n') : 'No works yet.');
+    console.log(works.length ? works.map((w) => `${w.name}: ${[w.idea, w.look, w.ground, w.font, w.layout, w.habits?.join(', ')].filter(Boolean).join('; ')}`).join('\n') : 'No works yet.');
   } else if (mode === 'forget') {
     if (FILE !== 'off' && existsSync(FILE)) writeFileSync(FILE, '[]\n');
     console.log('The list is empty.');

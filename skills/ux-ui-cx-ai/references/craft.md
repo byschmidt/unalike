@@ -29,7 +29,7 @@ Values, not a style. They hold for a poster in one word as for a timetable. `loo
 
 **Say what is new.** "Lane three closes at noon" beats "Welcome to our pool". One sentence, one size.
 
-**Make the idea the interface.** An idea shown in a picture above ordinary rows and buttons is decoration. Cover the picture: do the list, the choice, the state and the button still come from it? A shelf that is menu, catalogue and basket passes; a quilt lying on a common tracker does not. Understood in a second, or it is a riddle.
+**The idea works, it does not dress up.** One place carries it: the scale people drag, the plan they book on, the curve that shows tonight, the photograph with the price in it. Lists, choices and buttons stay in the look and take one thing from the idea, its order, its unit or its mark. A row made of dough or bandage is costume. Understood in a second, or it is a riddle.
 
 **The idea never costs order or speed.** Dates run in date order, names in the alphabet, the next thing stands first. A tool answers its main questions in one view, without scrolling, and says what will go wrong and what to do now: "Kit is 25 minutes short, give the trousers to Maureen". Counting is not yet an answer.
 

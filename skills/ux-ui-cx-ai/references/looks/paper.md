@@ -15,13 +15,17 @@ Bright paper, thin lines, and the thing itself. Nothing competes with it: no col
 | Facts | 15 px, name and price on one line in the same size, never bold red |
 | Accent | 1 to 3%: the selected variant, the state of an order. The button is black |
 
-## Three first screens
+## Five first screens
 
 **One object.** The thing in the middle, as large as the height allows. Its name in 96 px behind or beside it. In the four corners four facts of one line each, such as weight, material, days to make, price. A line at the foot holds the button with the price in it.
 
 **The shelf.** A grid of hairline cells, 4 columns, 340 to 480 px high, objects at their true relative size on one floor line. One lead object takes 2 by 2 cells and is cut by the fold. Name and price under each at 15 px. The head of the page counts: "Vases" in 160 px with a small raised 48, filters as words on its baseline at the right.
 
 **The sheet.** Object on the left half on the paper itself, on the right the decision: name, price, the choice of version with its name written out, size, one button over the full width, then the hard facts as a table. Half and half, separated by a line.
+
+**The detail.** One part of the thing, three times larger than life, enters from the right edge and is cut by it: a stitch, a hinge, a crust. The words keep to the left 5 columns, small, with much paper around. The whole thing appears once, 160 px high, at the foot.
+
+**Laid out.** All parts of the thing lie apart on the paper, seen from straight above under one light, with a hairline and a word to each. The name stands small in a corner. A part that is touched gives its price or its use at the line.
 
 ## Type
 

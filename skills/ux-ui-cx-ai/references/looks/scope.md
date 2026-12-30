@@ -16,13 +16,17 @@ A dark room with one good display. Almost black, hairlines, one lit colour, and 
 | Text | 15 px at 72% lightness for the second voice, white for the first; codes and coordinates in a monospace of the same height |
 | Lit colour | under 5% of the area: the curve of today, the one selected thing, the live mark. Black text on it |
 
-## Three first screens
+## Five first screens
 
 **The field.** Map, chart or point field from edge to edge with nothing around it. A rail of 72 px on the left with named places, a line of 56 px at the top with the site and the hour. Upper left the statement of the hour in 28 to 36 px, lower left one figure, on the right a panel of 340 px for the selected thing. At the foot a strip of 104 px with a ruler for time. Keep the middle 60% free.
 
 **The terminal.** Three columns: 272 px list, the free middle with the curve, 320 px for the act. Seams of 4 px, tiles without titles where the content explains itself. Prices and rows in tabular digits, 32 px high. The act sits lower right, always in the same place.
 
 **Front door of a technical product.** Statement of two lines at the upper left on the bare ground, one light button beside it. From 46% of the height down the product runs over the full width, live, its lower edge cut by the fold. Under it four facts on one line, each with a hairline above.
+
+**The dial.** One round instrument, 560 to 640 px, in the middle: a day, a turn, a compass. Hairlines and ticks, the lit colour on what is now. Values stand at the rim where they belong, lists only at the foot in one line.
+
+**The stack.** Five to eight thin curves lie above each other over the full width, 64 to 88 px each, sharing one time axis. The one that needs attention is lit, twice as high and carries its sentence and its act.
 
 ## Type
 

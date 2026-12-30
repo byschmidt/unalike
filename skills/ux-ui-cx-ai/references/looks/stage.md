@@ -15,13 +15,17 @@ The room is black, one thing is lit. Few words, a lot of dark, and an edge of li
 | Text | 17 to 19 px at 72% light, no more than two lines at once |
 | Light | one source, one colour, at the edge of a form. 3 to 10% of the screen |
 
-## Three first screens
+## Five first screens
 
 **The horizon.** The edge of a very large dark sphere crosses the screen at 62% of its height with light behind it (`horizon`). The sentence stands above it in the middle or at the left, one white button. It needs no photograph and suits a launch, a sound, a service at night.
 
 **The object.** The thing on the axis, wider than two thirds of the screen, its foot cut by the fold. The sentence above it on the black, 120 to 140 px. One flag on the detail that makes it special. In the lower corners, on its floor, two lines of facts at the left and the act at the right: the free times, the price, one button.
 
 **The number.** One figure of 240 px, the unit small, one sentence. Then the next chapter. Good for a machine whose argument is a measure: 14 hours, 38 dB, 0.2 mm.
+
+**The edge.** The object stands at the right edge, only its outline drawn by the light from behind, two thirds in the dark. The sentence at the lower left, one button. The light goes on when somebody touches the object's name.
+
+**The row.** Three or four objects of the same family stand on one dark floor at their true sizes, one of them lit. Name and price of the lit one stand below in one line, a step to the side moves the light.
 
 ## Type
 

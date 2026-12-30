@@ -7,7 +7,7 @@ license: MIT
 
 # UX UI CX AI Design
 
-You already know how to make a page that looks good. This skill brings what is easily missing: facts from the subject before any style, starting points from outside your head, a flow whose ends meet, a memory of earlier works, measuring, and somebody who reads the result cold. It hands out no style. Thousands of people use it, and no two of their products should look related. Answer in the language of the person you work with.
+You already know how to make a page that looks good. This skill brings what is easily missing: facts from the subject before any style, finished looks whose light, type and spacing are worked out, starting points from outside your head, a flow whose ends meet, a memory of earlier works, measuring, and somebody who reads the result cold. Two things count the same: it looks expensive, and no two products look related. The look brings the first, the subject and the chance inside the look bring the second. Answer in the language of the person you work with.
 
 ## What decides
 
@@ -43,9 +43,9 @@ When things pull in different directions, the higher line wins.
 
 **2. Ends.** Everything that changes hands or changes state (an order, a booking, a case, a promise) goes into a small file with the people, the places and the states. `node scripts/ends.mjs flow.json` names states nobody sees, people who must act on something they never learn, ways without a way back. `--example` shows the form. Then ask what a program cannot know: can a known case change its kind? Do people of both sorts named in the brief, those who book and those who buy, find a door on the first screen? Who does the daily work behind the page, and can they do it from a phone in one minute?
 
-**3. Cards.** `node scripts/cards.mjs deal --cliches "a | b | c | d | e"` with the five things everybody in this trade puts on a page. It deals three starting points, each with a colour and a surface for the ground and a voice for the type, and forbids one of those clichés and one habit of this skill for this project. The cards come from outside because your own shortlist always begins with the same entry. Add `--script cyrillic` or `greek` when the words need it. A card that works against the job may be swapped once. Choose the idea for the idea. If a person chooses, they choose its dress too; if nobody is there, the winner wears the ground, surface and type of the card named under the deal, because between three cards habit always takes the same sort. Text and controls may stay in a quiet family; the dealt one speaks in headings, numbers and signs. The dealt colour is a start: move it until text reads and the subject is at home in it, and stay near. Words keep a calm place on every surface; a picture you cannot get or make honestly becomes a drawing. Ground and voice yield to a client's brand, and to a colour the thing itself has: name the thing, and never for yellow or orange with heavy black type, which is in every second trial work: only the client's brand or their own wish lifts that ban.
+**3. Cards.** `node scripts/cards.mjs deal --for page --cliches "a | b | c | d | e"` with the five things everybody in this trade puts on a page; `--for tool` for something open all day, `--for app` for something in the hand. It deals three starting points for ideas. Each wears a finished look with an accent, a typeface, corners and a first screen from its recipe, and one of the clichés and one habit of this skill are forbidden for this project. The cards come from outside because your own shortlist always begins with the same entry. Add `--script cyrillic` or `greek` when the words need it. Choose the idea for the idea. If a person chooses, they choose the look too; if nobody is there, the winner wears the look of the card named under the deal. Every look needs something, a photograph, an object, data: get it, and if you cannot get it well, take the next card. Dark is wrong for daylight and long reading. A client's brand comes before every card, and only their brand or their own wish lifts the ban on yellow or orange with heavy black type.
 
-**4. Ideas.** Open [direction.md](references/direction.md). Write ten ideas in one go, one line each: what somebody sees from three metres away, and what it tells them. Strike those that would fit another trade. Keep three from three different cards, with different ground, layout and type.
+**4. Ideas.** Open [direction.md](references/direction.md). Write ten ideas in one go, one line each: what somebody sees from three metres away, and what it tells them. Strike those that would fit another trade. Keep three from three different cards, with different look, layout and type. The idea is **one thing that works**: the instrument, the picture or the sentence in the middle. It is not a costume for the page. Everything around it stays quiet and is made of the look.
 
 **5. Mood board.** For something new, when a person is there to answer: build the three ideas as rough first screens with their real words, forty lines of HTML each, and let the person choose. `node scripts/mood.mjs mood.json` opens a page where the idea, colours, typeface, rhythm, form, pictures, movement and character can be picked and seen at once, and prints the answers as a brief. `--example` shows the file; write every text of it for this subject, in the person's language. Ask with it for one photograph of something that exists only at their place.
 No browser on their side? Send the page with `--file`, or ask the same questions in the chat. They said "just do it", nobody can answer, or a brand is given? Decide yourself, build the strongest idea and name the other two in the answer. Ask once, never twice.
@@ -57,26 +57,36 @@ No browser on their side? Send the page with `--file`, or ask the same questions
 **8. Build.** In a project: its stack and components. From a blank page:
 
 ```bash
-node scripts/start.mjs page.html --ground "#dfe9e4" --accent "#a8380f" --font "Bricolage Grotesque" --weight 700 --corners sharp
+node scripts/start.mjs page.html --look instrument --hue 16 --font "Host Grotesk" --corners soft --parts statement,seam,figure,track
 ```
 
-This works out every colour role with its contrast and writes the base. `--parts` adds small tested pieces, `--list` names them; what carries the idea you build yourself. [craft.md](references/craft.md) for composing and finish, [typefaces.md](references/typefaces.md) when you choose the type, [build.md](references/build.md) for the native element of each job, [pictures.md](references/pictures.md) for photographs, drawing, 3D and generated images, [motion.md](references/motion.md) for movement. Every state can be reached. A control that does nothing is worse than none.
+Take the line from your card and **read the recipe of that look in [looks](references/looks/) first**: its sizes, its first screen, how it falls apart. It is the level the page has to reach. `--parts` adds small tested pieces, `--list` names them; what carries the idea you build yourself, as finely as the parts. A brand or a mood board with its own colours starts with `--ground "#dfe9e4" --accent "#a8380f"` in place of the look, and every other role is worked out. [craft.md](references/craft.md) for composing and finish, [typefaces.md](references/typefaces.md) when you choose the type, [build.md](references/build.md) for the native element of each job, [pictures.md](references/pictures.md) for photographs, drawing, 3D and generated images, [motion.md](references/motion.md) for movement. Every state can be reached. A control that does nothing is worse than none.
 
-Somebody asks for a style by name, such as glass, a black stage or one single hue? Then, and only then, a finished recipe from [looks](references/looks/) saves time: `start.mjs --look`, see [direction.md](references/direction.md#6-the-finished-looks).
-
-**9. Look and measure.** `node scripts/look.mjs page.html` renders the page at phone and desktop width, saves screenshots and measures. **Open the screenshots each time**, the whole page and not only its top. Then `node scripts/cards.mjs check --ground … --font … --layout "…"` against the last ten works. Go on as long as you can name a fault, and stop when you cannot. Without a browser, say plainly that you have not seen it rendered.
+**9. Look and measure.** `node scripts/look.mjs page.html` renders the page at phone and desktop width, saves screenshots and measures. **Open the screenshots each time**, the whole page and not only its top. Then `node scripts/cards.mjs check --look … --ground … --font … --layout "…"` against the last ten works. Go on as long as you can name a fault, and stop when you cannot. Without a browser, say plainly that you have not seen it rendered.
 
 **10. Read cold.** If you can start a separate agent, give it the screenshots and the file, not your reasons, and the questions under "Read cold" in [review.md](references/review.md#read-cold). It changes nothing. Repair what is true, at most two rounds. Without a second agent go through the same questions yourself and say so in the answer.
 
-**11. Gate**, then hand over as described under "How to answer". `node scripts/pack.mjs page.html` puts everything into one file. Decisions for later screens go into `DESIGN.md` ([template](assets/DESIGN.md)). `node scripts/cards.mjs remember --name … --idea … --ground … --font … --layout "…"` keeps one line on this computer, so that the next work takes another way.
+**11. Gate**, then hand over as described under "How to answer". `node scripts/pack.mjs page.html` puts everything into one file. Decisions for later screens go into `DESIGN.md` ([template](assets/DESIGN.md)). `node scripts/cards.mjs remember --name … --idea … --look … --ground … --font … --layout "…"` keeps one line on this computer, so that the next work takes another way.
+
+## What makes it look cheap
+
+Worse than looking generated, and the usual end of a clever idea. Any of these on the screenshot: go back to the recipe.
+
+- a strong or muddy colour over the whole page: brown, maroon, mauve, salmon, mid blue. Large areas are neutral, or one clean hue that the look has worked out
+- the subject as material: cloth, dough, fur, tiles and bandage that fill the page or carry the words
+- things drawn or modelled by hand that look like clay, plastic or clip art. A real photograph, a fine line, a chart or type alone is better than a poor object
+- a headline in typewriter letters or a slab, heavy type everywhere, several typefaces with a character
+- text laid into a picture where it is hard to read
+- controls that belong to no system: loose boxes, thin outlines, dotted lines, three kinds of button
+- everything the same strength. An expensive screen is quiet, with one place that is not
 
 ## What makes it look generated
 
 These arrive by habit. If one appears, you should be able to say why **here**. Avoiding one usually brings in the next, so go back to the idea and not to the opposite.
 
 - three or four equal cards with icon, title and grey sentence; boxes inside boxes
-- a headline in two tones; one huge thin number with a small label; pale tiles on a grey ground; one glowing gradient card
-- cream with a serif and terracotta; near-black with neon; violet to blue; pink or coral on neutral grey
+- a headline in two tones, one huge thin number, pale tiles on grey and one glowing gradient card, **all together**. Two of them well made are a look, four are a uniform
+- cream with a serif and terracotta; near-black with neon; violet to blue
 - a pill or tiny capitals above the headline; one word of it in another colour; a row of logos
 - people and landscapes put together from circles and rounded rectangles; clip art; emoji as icons
 - costume: ornament that illustrates the subject and tells nobody anything
@@ -96,12 +106,13 @@ Answer from the screenshots. A "no" goes back to its step. The IDs lead to [rule
 5. Does every number, quote and logo have a source, or is it named as sample data in your answer? (W5)
 6. Are price, commitment and the way out visible, without pressure? (J2, J5, H1 to H3)
 7. With AI inside: can people check it, correct it, stop it, and do important steps wait for them? (A5 to A8)
-8. With all words hidden, does the first screen still belong to this subject? And the middle and the bottom of the page? (B1, B2)
-9. Put beside the last work, would anybody say they come from the same hand? (B3)
-10. Can anybody say in one second what each picture shows? (I1)
-11. Do edges, sizes, corners and gaps follow a system you could write down? (L2, L3, L6)
-12. Does text reach 4.5:1, are targets large enough, is focus visible, does it work at 320px, with the keyboard alone and without movement? (C2, X1, X2, X5, M2, M3)
-13. Did you look at it, rendered, at two widths, after the last change?
+8. Put beside a page you admire, does it hold its own in light, type, spacing and picture? Nothing from the list of what looks cheap? (B3, L2, T2)
+9. With all words hidden, does the first screen still belong to this subject? And the middle and the bottom of the page? (B1, B2)
+10. Put beside the last work, would anybody say they come from the same hand? (B3)
+11. Can anybody say in one second what each picture shows? (I1)
+12. Do edges, sizes, corners and gaps follow a system you could write down? (L2, L3, L6)
+13. Does text reach 4.5:1, are targets large enough, is focus visible, does it work at 320px, with the keyboard alone and without movement? (C2, X1, X2, X5, M2, M3)
+14. Did you look at it, rendered, at two widths, after the last change?
 
 ## Review and Fix in short
 

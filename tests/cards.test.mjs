@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { compare, deal, GROUNDS, GROUPS, HABITS, SURFACES, VOICES } from '../skills/ux-ui-cx-ai/scripts/cards.mjs';
-import { parse, toOklch } from '../skills/ux-ui-cx-ai/scripts/color.mjs';
+import { compare, deal, HABITS, KINDS, LOOKS } from '../skills/ux-ui-cx-ai/scripts/cards.mjs';
 import { FONTS } from '../skills/ux-ui-cx-ai/scripts/start.mjs';
 import { ends } from '../skills/ux-ui-cx-ai/scripts/ends.mjs';
 
@@ -53,21 +52,34 @@ test('loose ends of a flow are named, a complete one passes', () => {
   for (const words of ['cook should move it from "sent" to "cooking" but never sees', '"cooking" has no way out', 'nobody can bring it to "lost"', 'nobody sees that it is "lost"', 'owner: sees nothing', 'poster: shows nothing']) assert.ok(found.includes(words), words);
 });
 
-test('the three cards bring a serif, a sans and a stranger, and the dress is not always the same card', () => {
+test('the three cards wear three looks in two tones or more, and any of them can win', () => {
   const dress = new Set();
-  for (let i = 0; i < 100; i++) { const d = deal({ seed: `s${i}` }); dress.add(d.dress); for (const g of GROUPS) assert.equal(d.ideas.filter((c) => g.includes(c.voice)).length, 1); }
+  for (const kind of KINDS) for (let i = 0; i < 200; i++) {
+    const d = deal({ seed: `s${i}`, kind }); dress.add(d.dress);
+    for (const k of ['look', 'font']) assert.equal(new Set(d.ideas.map((x) => x[k])).size, 3);
+    assert.ok(new Set(d.ideas.map((x) => LOOKS[x.look].tone)).size >= 2);
+    for (const c of d.ideas) assert.ok(LOOKS[c.look].for.includes(kind));
+  }
   assert.equal(dress.size, 3);
-  assert.deepEqual(GROUPS.flat().sort(), Object.keys(VOICES).sort());
 });
 
-test('no typeface and no ground is dealt much more often than another', () => {
-  const faces = {}, grounds = {}, surfaces = {}, colours = [];
-  for (const name of Object.values(VOICES).flatMap((v) => v.split(', '))) assert.ok(FONTS.some((f) => f.name === name), `${name} is not in FONTS`);
-  for (let i = 0; i < 1000; i++) for (const c of deal({ seed: `s${i}` }).ideas) { grounds[c.ground] = (grounds[c.ground] || 0) + 1; surfaces[c.surface] = (surfaces[c.surface] || 0) + 1; colours.push(toOklch(parse(c.hex))); for (const f of c.faces) faces[f] = (faces[f] || 0) + 1; }
-  assert.equal(Object.keys(grounds).length, Object.values(GROUNDS).flat().length);
-  assert.ok(Math.max(...Object.values(grounds)) < 1000 / 3 * 1.2);
-  assert.ok(Math.max(...Object.values(surfaces)) < 3000 / SURFACES.length * 1.2);
-  assert.deepEqual(colours.filter(({ l, c, h }) => l > 0.6 && c > 0.09 && h > 45 && h < 115), [], 'yellow or orange was dealt');
-  assert.ok(Math.max(...Object.values(faces)) < 6000 * 0.045, 'one family is dealt too often');
-  for (const script of ['cyrillic', 'greek']) for (let i = 0; i < 50; i++) for (const c of deal({ seed: `s${i}`, script }).ideas) for (const f of c.faces) assert.ok(FONTS.find((x) => x.name === f)[script], `${f}: ${script}`);
+test('what the last works wore is not dealt again', () => {
+  const works = [{ name: 'a', look: 'hue', font: 'Onest' }, { name: 'b', look: 'light', font: 'Geist' }];
+  for (let i = 0; i < 200; i++) for (const c of deal({ seed: `s${i}`, works }).ideas) { assert.ok(!['hue', 'light'].includes(c.look)); assert.ok(!['Onest', 'Geist'].includes(c.font)); }
+});
+
+test('looks, typefaces and first screens exist, and none is dealt much more often than another', () => {
+  const recipe = (l) => readFileSync(fileURLToPath(new URL(`../skills/ux-ui-cx-ai/references/looks/${l}.md`, import.meta.url)), 'utf8');
+  for (const [name, L] of Object.entries(LOOKS)) {
+    for (const f of L.faces.split(', ')) assert.ok(FONTS.some((x) => x.name === f), `${f} is not in FONTS`);
+    assert.equal(L.first.length, 5);
+    for (const f of L.first) assert.ok(recipe(name).includes(`**${f}.**`), `${name} has no first screen "${f}"`);
+  }
+  const worn = {}, faces = {};
+  for (let i = 0; i < 2000; i++) { const d = deal({ seed: `s${i}` }), c = d.ideas[d.dress - 1]; worn[c.look] = (worn[c.look] || 0) + 1; faces[c.font] = (faces[c.font] || 0) + 1; assert.ok(LOOKS[c.look].hues.some(([a, b]) => c.hue >= a % 360 - 1 && c.hue <= b || c.hue === 0), `${c.look} ${c.hue}`); }
+  assert.ok(Math.max(...Object.values(worn)) < 2000 / Object.keys(worn).length * 1.4, JSON.stringify(worn));
+  assert.ok(Math.max(...Object.values(faces)) < 2000 * 0.1, JSON.stringify(faces));
+  const cold = Array.from({ length: 2000 }, (_, i) => deal({ seed: `c${i}` })).filter((d) => { const { hue } = d.ideas[d.dress - 1]; return hue > 165 && hue < 280; }).length;
+  assert.ok(cold < 2000 * 0.4, `${cold} of 2000 are teal or blue`);
+  for (const script of ['cyrillic', 'greek']) for (const kind of KINDS) for (let i = 0; i < 50; i++) for (const c of deal({ seed: `s${i}`, script, kind }).ideas) assert.ok(FONTS.find((x) => x.name === c.font)[script], `${c.font}: ${script}`);
 });

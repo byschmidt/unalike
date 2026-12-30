@@ -15,13 +15,17 @@ You stand in the place. One photograph is the room; the interface is a pane of g
 | Cards | near white, 24 px padding, corners 32, seams of 8 px |
 | Accent | small: one mark, one button. The picture brings the colour |
 
-## Three first screens
+## Five first screens
 
 **The room.** The picture fills the window inside a margin of 10 px. Name and three or four places stand directly on it in the top line. The headline takes the calm part, usually sky or fog in the upper left, in dark ink if that part is light. Lower left three facts as large light figures, lower right a pane of glass 360 to 400 px wide with the decision itself: the dates, the price, the free table, one button with the result in its label. Nothing else.
 
 **Room and desk.** The picture takes 7 of 12 columns over the full height. On the ground beside it stand the name, one paragraph, the facts as large light numbers (area, guests, minutes to the sea) and the decision, always visible while the pictures scroll.
 
 **The view below the line.** Headline on the bare ground, two lines, 96 px. Under it the picture over the full width, cut by the fold, and across its lower edge two or three white cards with live content: the weather there today, the next free hour, the way.
+
+**Two pictures, one seam.** The window is divided by a seam of 8 px into a tall picture of 5 columns and a wide one of 7: the place and the hand at work, or before and after. The headline stands on the calmer one, the decision is a solid white strip under the wide one.
+
+**The strip.** The picture is a band of 38 to 44% of the height across the middle, from edge to edge. Above it only name and places, below it the headline at the left and the decision at the right on the bare ground. Good for a long subject: a shelf, a shore, a street, a table.
 
 ## Type
 

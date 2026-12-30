@@ -16,13 +16,17 @@ A clean bench with good tools on it. Quiet light grey, tiles a shade lighter, bl
 | Text | 15 px, titles of tiles 19 px in weight 500, small print 13 px |
 | Hot colour | 3 to 8% of the first screen, in one lit card and in marks for what is late |
 
-## Three first screens
+## Five first screens
 
 **News, then the bench.** Navigation as a floating bar in the middle of the top line. Below it, at the left edge, the news and two lines: what is known, quiet; what needs somebody, black. Then a seam of tiles: 8 of 12 columns, 440 to 480 px high, for the working part on its real scale (hours, metres, floors); 4 of 12 for the one lit card with a figure, one sentence and one glass pane holding the action. The next row starts above the fold and is cut by it.
 
 **One instrument.** A single tile over the full width, 600 to 680 px high, with the object, plan or curve in the middle and 60% of the area free. Controls stand at its edges as small raised panels 280 to 320 px wide. The news shrinks to 28 px in the tile's upper left corner, the figure stands in the lower left one.
 
 **List and answer.** 7 of 12 columns of rows, 56 px each, with the deciding value set in black. 5 of 12 the selected thing in a `deep` tile with a figure and its action. The row stays marked while its detail is open.
+
+**The scale upright.** The trade's scale stands upright through the whole height at the left third: floors, degrees, hours from morning to night. What happens hangs on it to the right as short lines of text with one figure each. No tiles at all, the bench itself is the surface. The act stands at the foot on a black bar.
+
+**One question, one answer.** A quiet page with 70% air. One figure of 150 px at the lower left, the sentence that explains it beside its foot, the control that changes it under both over 8 of 12 columns. The hot colour is only on the handle. The table with the details starts at the fold.
 
 ## Type
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+The pages of 1.1.0 no longer looked alike, but they looked cheaper than those of 1.0.1. This version brings the finish back and keeps the variety.
+
+- `cards.mjs deal` gives each idea one of the eight finished looks, with accent, typeface, corners and a first screen from its recipe, in place of a colour and a typeface from nothing. `--for tool`, `app` or `page` keeps out what does not suit the job.
+- The looks of your last two works are not dealt again. Warm, green, blue and violet accents come up about equally often.
+- Every look has five first screens in place of three.
+- The idea is one thing that works in the middle, and no longer a costume for the whole page.
+- A list of what makes a page look cheap, and a question about it at the end of the work.
+- `CITATION.cff`, a list of adopters and a form for telling us how you use the skill.
+- New examples in the README.
+
 ## 1.1.0
 
 The skill no longer hands out a finished look. It asks, deals, compares and remembers, so that two projects do not come out alike.

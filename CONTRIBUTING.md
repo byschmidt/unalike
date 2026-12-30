@@ -28,7 +28,7 @@ Examples become habits. A model that reads "a tide curve you book on" will start
 
 A look is a set of values that hold together, and a part is a small piece of tested code. What a page shows still has to come from its subject, so no finished pages.
 
-- A new look needs a reason that the other eight do not cover, all roles from the top of `looks.css`, contrast that passes at every hue (`tests/looks.test.mjs`), and a recipe in `references/looks/` with values, three first screens, movement, the phone and the ways it falls apart.
+- A new look needs a reason that the other eight do not cover, all roles from the top of `looks.css`, contrast that passes at every hue (`tests/looks.test.mjs`), and a recipe in `references/looks/` with values, five first screens, movement, the phone and the ways it falls apart.
 - A new part must be useful in at least three trades, take colour, corner and type from the tokens, work with the keyboard and with reduced motion, and carry its markup in the comment above it. Show it in two looks, a light one and a dark one.
 - Judge by the picture. Attach the output of `look.mjs`.
 - Take values from your own work or from measuring, never a palette, layout or picture from somebody else's design.

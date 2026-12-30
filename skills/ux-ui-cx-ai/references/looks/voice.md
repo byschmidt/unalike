@@ -14,13 +14,17 @@ Type is the picture. One grotesque at the size of a poster, one flat colour, pho
 | Colour | white, black and one flat colour that takes whole sections: 0% here, 100% there, never 20% |
 | Gaps | 140 to 200 px between chapters, none between pictures |
 
-## Three first screens
+## Five first screens
 
 **The name over everything.** The name or the title of the season runs over the full width, cut by nothing, at the top or at the foot. A photograph in a hard rectangle, 5 to 7 columns wide, overlaps it. In the remaining columns three or four facts at 17 px: dates, place, price, how to come.
 
 **One sentence.** The whole screen is a sentence of 8 to 14 words at 112 to 140 px. The last words are the link. No picture, no button beside it. The colour floods the ground.
 
 **The index.** A list of 6 to 10 lines at 72 to 96 px: works, films, speakers. The line under the pointer is black, the others rest in grey at 3:1 or better, and its picture appears in a fixed place. On touch the pictures stand in the list.
+
+**The word that turns.** One word of 5 to 9 letters stands upright along the left edge over the full height. The other 9 columns hold what people came for in 24 px on the flat colour, on three lines of the grid.
+
+**The picture in the sentence.** A sentence at 96 to 120 px fills the screen, and in place of one word stands a photograph, as high as the letters and sharp at the corners. Without a photograph that place holds a live number.
 
 ## Type
 

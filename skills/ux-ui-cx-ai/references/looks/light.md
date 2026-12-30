@@ -15,13 +15,17 @@ A pale room and one field of light with fine grain. The light is the only colour
 | Figure on the light | 96 to 144 px, weight 300, almost black in the accent's hue |
 | Space | generous: 28 px inside tiles, half of the screen may stay empty |
 
-## Three first screens
+## Five first screens
 
 **Somebody listens.** An orb of 420 to 560 px, right of the middle or behind the lower half of the headline. Left the sentence. At the foot, in the middle, the prompt, 640 px wide, with three ready questions above it. The orb answers: calm while waiting, tighter while listening, brighter when the answer comes.
 
 **The day as light.** The field fills the screen as a sky (`light dawn`) and stands for the hour or the result. On its calm part one figure and one sentence, below it a curve over the day, a white tile hanging over the edge with the next step.
 
 **The page of a product.** Headline and one button on the pale ground at the upper left. The field lies in a panel of 36 px corners over the full width, 520 px high, and carries a phone or a prompt cut by its lower edge.
+
+**The light between.** Two pale columns of text, 4 of 12 each, stand at the outer edges. Between them the field of light runs from top to bottom as a tall window with corners of 36 px. Left what was, right what comes next, the button under the right column.
+
+**A line of light.** The page is almost white and nearly empty. One band of light, 120 to 160 px high, crosses it at two thirds of the height and is the control: people move along it. The sentence stands large above, the value at the place they touch.
 
 ## Type
 
